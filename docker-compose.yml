@@ -89,6 +89,7 @@ services:
       - '2206-2209:2206-2209/tcp'
       - '2207-2209:2207-2209/udp'
       - '8080:8080/tcp'
+      - '2221:2221/tcp'
     networks: [exam, exam-ingress]
 
 networks:

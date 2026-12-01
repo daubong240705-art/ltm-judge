@@ -39,6 +39,6 @@ Dùng `docker compose config --quiet` với `.env` đã cấu hình để kiểm
 ## Kết nối từ Internet
 
 - Đặt `EXAM_PUBLIC_HOST` thành IPv4 công khai hoặc tên DNS trỏ trực tiếp tới router, không bật Cloudflare Proxy; không thêm giao thức hay số cổng. RMI stub và WSDL dùng đúng địa chỉ này.
-- Chuyển tiếp cùng số cổng ngoài/vào máy chủ: **TCP `807`, `809`, `1099`, `1100`, `1604–1606`, `2206–2209`, `8080`**; **UDP `2207–2209`**. Mở tương ứng trong firewall. Đối chiếu danh sách daemon in khi khởi động; nếu danh mục thêm cổng, cập nhật Compose, firewall và router.
+- Chuyển tiếp cùng số cổng ngoài/vào máy chủ: **TCP `1099`, `1100`, `1604–1606`, `2206–2209`, `2221`, `8080`**; **UDP `2207–2209`**. Mở tương ứng trong firewall. Đối chiếu danh sách daemon in khi khởi động; nếu danh mục thêm cổng, cập nhật Compose, firewall và router.
 - Web có thể đi qua Cloudflare Tunnel trỏ vào `http://127.0.0.1:3000` của gateway. **Không** publish container `web` hoặc URL `/api/internal/*`, hoặc chuyển tiếp router vào web, Docker hay PostgreSQL. API nội bộ chỉ gọi trên mạng Docker `exam` tại `http://web:3000`, dùng `X-Exam-Server-Token`.
 - Kiểm tra từ mạng ngoài trước khi cho người dùng truy cập. Giao thức thi gốc không mã hóa, không dùng MSV/qCode của kỳ thi thật và không gửi dữ liệu nhạy cảm. Nếu dùng CGNAT, chuyển tiếp trên router thôi có thể không đủ.
