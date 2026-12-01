@@ -8708,7 +8708,9 @@
   {
     "id": "tcp-byte-jnp-1511",
     "title": "Tổng kiểm các byte không dấu theo modulo 256",
-    "qcodes": [],
+    "qcodes": [
+      "sq55gpRt"
+    ],
     "sources": [
       {
         "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
@@ -8720,16 +8722,46 @@
     "port": 2206,
     "service": null,
     "model": null,
-    "flow": [],
+    "flow": [
+      {
+        "dir": "C->S",
+        "name": "identity",
+        "value": "studentCode;qCode",
+        "type": "raw-text"
+      },
+      {
+        "dir": "S->C",
+        "name": "input",
+        "type": "raw-text"
+      },
+      {
+        "dir": "C->S",
+        "name": "result",
+        "type": "raw-text"
+      },
+      {
+        "dir": "C->S",
+        "name": "close",
+        "type": "close"
+      }
+    ],
     "task": "Tổng kiểm các byte không dấu theo modulo 256",
-    "examples": [],
-    "knowledge": [],
+    "examples": [
+      {
+        "input": "75,68,12,158,115,63,175,113,189,91,158,56,29,215,122",
+        "output": "103"
+      }
+    ],
+    "knowledge": [
+      "TCP",
+      "InputStream",
+      "OutputStream"
+    ],
     "difficulty": "medium",
     "has_reference_solution": null,
     "issues": [],
     "scope": "v1",
-    "status": "draft",
-    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+    "status": "published"
   },
   {
     "id": "tcp-data-jnp-1521",
@@ -8864,7 +8896,9 @@
   {
     "id": "tcp-byte-jnp-1811",
     "title": "Tổng tại vị trí nguyên tố và XOR toàn dãy",
-    "qcodes": [],
+    "qcodes": [
+      "Tpg4D4fP"
+    ],
     "sources": [
       {
         "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
@@ -8876,16 +8910,46 @@
     "port": 2206,
     "service": null,
     "model": null,
-    "flow": [],
+    "flow": [
+      {
+        "dir": "C->S",
+        "name": "identity",
+        "value": "studentCode;qCode",
+        "type": "raw-text"
+      },
+      {
+        "dir": "S->C",
+        "name": "input",
+        "type": "raw-text"
+      },
+      {
+        "dir": "C->S",
+        "name": "result",
+        "type": "raw-text"
+      },
+      {
+        "dir": "C->S",
+        "name": "close",
+        "type": "close"
+      }
+    ],
     "task": "Tổng tại vị trí nguyên tố và XOR toàn dãy",
-    "examples": [],
-    "knowledge": [],
+    "examples": [
+      {
+        "input": "12,45,255,8,19,20",
+        "output": "primeSum=319;xor=209"
+      }
+    ],
+    "knowledge": [
+      "TCP",
+      "InputStream",
+      "OutputStream"
+    ],
     "difficulty": "hard",
     "has_reference_solution": null,
     "issues": [],
     "scope": "v1",
-    "status": "draft",
-    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+    "status": "published"
   },
   {
     "id": "tcp-data-jnp-1821",
@@ -9326,7 +9390,9 @@
   {
     "id": "tcp-byte-jnp-700",
     "title": "Tổng dãy số phân tách bằng dấu gạch đứng",
-    "qcodes": [],
+    "qcodes": [
+      "HfMYDjOb"
+    ],
     "sources": [
       {
         "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
@@ -9338,21 +9404,53 @@
     "port": 2206,
     "service": null,
     "model": null,
-    "flow": [],
+    "flow": [
+      {
+        "dir": "C->S",
+        "name": "identity",
+        "value": "studentCode;qCode",
+        "type": "raw-text"
+      },
+      {
+        "dir": "S->C",
+        "name": "input",
+        "type": "raw-text"
+      },
+      {
+        "dir": "C->S",
+        "name": "result",
+        "type": "raw-text"
+      },
+      {
+        "dir": "C->S",
+        "name": "close",
+        "type": "close"
+      }
+    ],
     "task": "Tổng dãy số phân tách bằng dấu gạch đứng",
-    "examples": [],
-    "knowledge": [],
+    "examples": [
+      {
+        "input": "2|5|9|11",
+        "output": "27"
+      }
+    ],
+    "knowledge": [
+      "TCP",
+      "InputStream",
+      "OutputStream"
+    ],
     "difficulty": "easy",
     "has_reference_solution": null,
     "issues": [],
     "scope": "v1",
-    "status": "draft",
-    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server. Gần `tcp-1604-tong-cac-so` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý."
+    "status": "published"
   },
   {
     "id": "tcp-byte-jnp-704",
     "title": "Dãy con tăng ngặt dài nhất không cần liên tiếp",
-    "qcodes": [],
+    "qcodes": [
+      "m8C88GFJ"
+    ],
     "sources": [
       {
         "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
@@ -9364,16 +9462,46 @@
     "port": 2206,
     "service": null,
     "model": null,
-    "flow": [],
+    "flow": [
+      {
+        "dir": "C->S",
+        "name": "identity",
+        "value": "studentCode;qCode",
+        "type": "raw-text"
+      },
+      {
+        "dir": "S->C",
+        "name": "input",
+        "type": "raw-text"
+      },
+      {
+        "dir": "C->S",
+        "name": "result",
+        "type": "raw-text"
+      },
+      {
+        "dir": "C->S",
+        "name": "close",
+        "type": "close"
+      }
+    ],
     "task": "Dãy con tăng ngặt dài nhất không cần liên tiếp",
-    "examples": [],
-    "knowledge": [],
+    "examples": [
+      {
+        "input": "5,10,20,25,50,40,30,35",
+        "output": "5,10,20,25,30,35;6"
+      }
+    ],
+    "knowledge": [
+      "TCP",
+      "InputStream",
+      "OutputStream"
+    ],
     "difficulty": "medium",
     "has_reference_solution": null,
     "issues": [],
     "scope": "v1",
-    "status": "draft",
-    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+    "status": "published"
   },
   {
     "id": "tcp-data-jnp-800",

@@ -1,6 +1,6 @@
 # Tổng các số nguyên tố
 
-- Trạng thái: `verified`
+- Trạng thái: `published`
 - Cổng: 2206
 
 Chuẩn 10/10 (4 public, 6 hidden); 3 lời giải sai đúng verdict; 2 lượt cùng seed.

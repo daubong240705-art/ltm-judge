@@ -1,6 +1,6 @@
 # Tổng gấp đôi trung bình
 
-- Trạng thái: `verified`
+- Trạng thái: `published`
 - Cổng: 2206
 
 Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed.
