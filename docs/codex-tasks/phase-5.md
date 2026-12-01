@@ -35,3 +35,6 @@ flow DSL, lớp `ProblemSpec` (generator có seed + lời giải chuẩn tính e
 - Cập nhật `docs/IMPLEMENTATION_CHECKLIST.md`.
 
 Báo cáo theo mẫu trong `AGENTS.md`.
+
+## Lưu ý chạy song song
+Bạn đang chạy trong git worktree riêng E:\GIT\ltm-judge-p5 (nhánh phase-5-wip) song song với agent khác làm giai đoạn 4 ở E:\GIT\ltm-judge. KHÔNG sửa judge/sandbox/, worker/, web/, docker-compose.yml, docs/IMPLEMENTATION_CHECKLIST.md. Chỉ sửa problems/, judge/src (nếu phải sửa lỗi harness thì ghi rõ trong báo cáo), judge/tools/, docs/verify/, docs/VERIFY_REPORT.md, scripts/. Cổng 2206–2209 trên 127.0.0.1 chỉ mình bạn dùng.

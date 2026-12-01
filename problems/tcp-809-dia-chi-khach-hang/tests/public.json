@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"addressLine":"123   nGuYEN!!! van cu","city":"Hanoi","code":"DC","id":277,"postalCode":"abc123-631"}},"expected":{"result":{"addressLine":"123 Nguyen Van Cu","city":"Hanoi","code":"DC","id":277,"postalCode":"123-631"}}},
+  {"ordinal":2,"input":{"input":{"addressLine":"123   nGuYEN!!! van cu","city":"Hanoi","code":"DC","id":486,"postalCode":"abc123-455"}},"expected":{"result":{"addressLine":"123 Nguyen Van Cu","city":"Hanoi","code":"DC","id":486,"postalCode":"123-455"}}},
+  {"ordinal":3,"input":{"input":{"addressLine":"123   nGuYEN!!! van cu","city":"Hanoi","code":"DC","id":229,"postalCode":"abc123-149"}},"expected":{"result":{"addressLine":"123 Nguyen Van Cu","city":"Hanoi","code":"DC","id":229,"postalCode":"123-149"}}},
+  {"ordinal":4,"input":{"input":{"addressLine":"123   nGuYEN!!! van cu","city":"Hanoi","code":"DC","id":90,"postalCode":"abc123-602"}},"expected":{"result":{"addressLine":"123 Nguyen Van Cu","city":"Hanoi","code":"DC","id":90,"postalCode":"123-602"}}}
+]

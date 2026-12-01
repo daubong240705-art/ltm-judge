@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"short  abcdefghijklm end"},"expected":{"index":"7","longest":"abcdefghijklm"}},
+  {"ordinal":2,"input":{"input":"short  abcdefghijk end"},"expected":{"index":"7","longest":"abcdefghijk"}},
+  {"ordinal":3,"input":{"input":"short  abcdefghijklmnopq end"},"expected":{"index":"7","longest":"abcdefghijklmnopq"}},
+  {"ordinal":4,"input":{"input":"short  abcdefghijklmno end"},"expected":{"index":"7","longest":"abcdefghijklmno"}}
+]

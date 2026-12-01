@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "problemId": "tcp-807-doi-chieu-va-bien-thien",
+  "variant": "tcp-data",
+  "port": 807,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "timeoutMs": 2500,
+      "type": "utf"
+    },
+    {
+      "op": "send",
+      "name": "numbers",
+      "timeoutMs": 2000,
+      "type": "utf",
+      "value": {
+        "ref": "numbers"
+      }
+    },
+    {
+      "op": "expect",
+      "name": "turns",
+      "timeoutMs": 2000,
+      "type": "int",
+      "value": {
+        "ref": "turns"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expect",
+      "name": "variation",
+      "timeoutMs": 2000,
+      "type": "int",
+      "value": {
+        "ref": "variation"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expectClose",
+      "name": "close",
+      "timeoutMs": 2000
+    }
+  ]
+}

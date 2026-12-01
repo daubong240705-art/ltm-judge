@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "problemId": "udp-2208-dem-so-lan-xuat-hien",
+  "variant": "udp-text",
+  "port": 2208,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "timeoutMs": 2500,
+      "type": "udpText"
+    },
+    {
+      "op": "send",
+      "name": "payload",
+      "timeoutMs": 2000,
+      "type": "udpText",
+      "value": {
+        "ref": "payload"
+      },
+      "requestId": {
+        "mode": "capture",
+        "key": "request",
+        "delimiter": ";"
+      }
+    },
+    {
+      "op": "expect",
+      "name": "result",
+      "timeoutMs": 2000,
+      "type": "udpText",
+      "value": {
+        "ref": "result"
+      },
+      "requestId": {
+        "mode": "echo",
+        "key": "request",
+        "delimiter": ";"
+      },
+      "compare": "exact"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"payload":"yyyyB!Ba;yax","request":"i20rmazr6sbe"},"expected":{"result":"B!B"}},
+  {"ordinal":2,"input":{"payload":"yyyyB!Ba;yav","request":"2h3a2hr2ewlju"},"expected":{"result":"B!B"}},
+  {"ordinal":3,"input":{"payload":"yyyyB!Ba;yae","request":"g352x6eirztj"},"expected":{"result":"B!B"}},
+  {"ordinal":4,"input":{"payload":"yyyyB!Ba;yak","request":"12zdhnm6pv840"},"expected":{"result":"B!B"}}
+]

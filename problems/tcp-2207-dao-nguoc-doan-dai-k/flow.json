@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "problemId": "tcp-2207-dao-nguoc-doan-dai-k",
+  "variant": "tcp-data",
+  "port": 2207,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "timeoutMs": 2500,
+      "type": "utf"
+    },
+    {
+      "op": "send",
+      "name": "k",
+      "timeoutMs": 2000,
+      "type": "int",
+      "value": {
+        "ref": "k"
+      }
+    },
+    {
+      "op": "send",
+      "name": "list",
+      "timeoutMs": 2000,
+      "type": "utf",
+      "value": {
+        "ref": "list"
+      }
+    },
+    {
+      "op": "expect",
+      "name": "result",
+      "timeoutMs": 2000,
+      "type": "utf",
+      "value": {
+        "ref": "result"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expectClose",
+      "name": "close",
+      "timeoutMs": 2000
+    }
+  ]
+}

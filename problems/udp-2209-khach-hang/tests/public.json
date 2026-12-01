@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"code":"KH","dayOfBirth":"10-16-2012","id":"K486","name":"ngUYEn van hAi dUOnG","userName":""},"request":"mnycrL5P+yA="},"expected":{"result":{"code":"KH","dayOfBirth":"16/10/2012","id":"K486","name":"DUONG, Nguyen Van Hai","userName":"nvhduong"}}},
+  {"ordinal":2,"input":{"input":{"code":"KH","dayOfBirth":"10-13-2012","id":"K90","name":"ngUYEn van hAi dUOnG","userName":""},"request":"akS8oho79p0="},"expected":{"result":{"code":"KH","dayOfBirth":"13/10/2012","id":"K90","name":"DUONG, Nguyen Van Hai","userName":"nvhduong"}}},
+  {"ordinal":3,"input":{"input":{"code":"KH","dayOfBirth":"10-11-2012","id":"K734","name":"ngUYEn van hAi dUOnG","userName":""},"request":"F9jc8LBy4vc="},"expected":{"result":{"code":"KH","dayOfBirth":"11/10/2012","id":"K734","name":"DUONG, Nguyen Van Hai","userName":"nvhduong"}}},
+  {"ordinal":4,"input":{"input":{"code":"KH","dayOfBirth":"10-20-2012","id":"K392","name":"ngUYEn van hAi dUOnG","userName":""},"request":"VInolbUDBpM="},"expected":{"result":{"code":"KH","dayOfBirth":"20/10/2012","id":"K392","name":"DUONG, Nguyen Van Hai","userName":"nvhduong"}}}
+]

@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"inputBytes":23,"numbers":"11,13,91,37,95,47,59,42"},"expected":{"sum":"167"}},
+  {"ordinal":2,"input":{"inputBytes":23,"numbers":"11,62,29,84,64,30,56,88"},"expected":{"sum":"40"}},
+  {"ordinal":3,"input":{"inputBytes":23,"numbers":"11,94,29,17,67,45,46,16"},"expected":{"sum":"124"}},
+  {"ordinal":4,"input":{"inputBytes":23,"numbers":"11,68,87,26,89,78,85,76"},"expected":{"sum":"100"}}
+]

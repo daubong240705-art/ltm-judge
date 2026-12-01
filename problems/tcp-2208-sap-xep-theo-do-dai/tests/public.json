@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"zebra  apple b a rt word"},"expected":{"result":"b, a, rt, word, zebra, apple"}},
+  {"ordinal":2,"input":{"input":"zebra  apple b a rt word"},"expected":{"result":"b, a, rt, word, zebra, apple"}},
+  {"ordinal":3,"input":{"input":"zebra  apple b a rt word"},"expected":{"result":"b, a, rt, word, zebra, apple"}},
+  {"ordinal":4,"input":{"input":"zebra  apple b a t word"},"expected":{"result":"b, a, t, word, zebra, apple"}}
+]

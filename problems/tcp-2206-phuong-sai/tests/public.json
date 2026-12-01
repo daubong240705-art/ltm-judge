@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"n":13,"numbers":[-13,-40,-18,-21,18,-35,-6,24,-20,14,-38,-21,-25]},"expected":{"mean":-13.923077,"sum":-181,"variance":406.22485}},
+  {"ordinal":2,"input":{"n":12,"numbers":[24,-33,-19,-5,-4,-25,-9,28,3,39,28,17]},"expected":{"mean":3.6666667,"sum":44,"variance":499.8889}},
+  {"ordinal":3,"input":{"n":9,"numbers":[-5,27,-17,-28,-22,40,-37,-36,-38]},"expected":{"mean":-12.888889,"sum":-116,"variance":724.9877}},
+  {"ordinal":4,"input":{"n":8,"numbers":[25,8,-27,16,37,24,27,2]},"expected":{"mean":14.0,"sum":112,"variance":348.0}}
+]

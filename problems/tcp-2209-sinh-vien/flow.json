@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "problemId": "tcp-2209-sinh-vien",
+  "variant": "tcp-object",
+  "port": 2209,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "timeoutMs": 2500,
+      "type": "object"
+    },
+    {
+      "op": "send",
+      "name": "input",
+      "timeoutMs": 2000,
+      "type": "object",
+      "value": {
+        "ref": "input"
+      },
+      "model": "TCP.Student"
+    },
+    {
+      "op": "expect",
+      "name": "result",
+      "timeoutMs": 2000,
+      "type": "object",
+      "value": {
+        "ref": "result"
+      },
+      "model": "TCP.Student",
+      "compare": {
+        "mode": "custom",
+        "checker": "fields"
+      }
+    },
+    {
+      "op": "expectClose",
+      "name": "close",
+      "timeoutMs": 2000
+    }
+  ]
+}

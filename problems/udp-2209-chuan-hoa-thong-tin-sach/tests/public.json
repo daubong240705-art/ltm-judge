@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"author":"nguYEN VAN NAM","id":"B486","isbn":"2485368573116","publishDate":"2007-05-16","title":"nETwork proGRAMMING"},"request":"mnycrL5P+yA="},"expected":{"result":{"author":"NGUYEN, Van Nam","id":"B486","isbn":"248-5-36-857311-6","publishDate":"05/2007","title":"Network Programming"}}},
+  {"ordinal":2,"input":{"input":{"author":"nguYEN VAN NAM","id":"B698","isbn":"2485368573116","publishDate":"2007-05-16","title":"nETwork proGRAMMING"},"request":"B8T/smpEvKI="},"expected":{"result":{"author":"NGUYEN, Van Nam","id":"B698","isbn":"248-5-36-857311-6","publishDate":"05/2007","title":"Network Programming"}}},
+  {"ordinal":3,"input":{"input":{"author":"nguYEN VAN NAM","id":"B40","isbn":"2485368573116","publishDate":"2007-05-16","title":"nETwork proGRAMMING"},"request":"5NrTu/ygYh0="},"expected":{"result":{"author":"NGUYEN, Van Nam","id":"B40","isbn":"248-5-36-857311-6","publishDate":"05/2007","title":"Network Programming"}}},
+  {"ordinal":4,"input":{"input":{"author":"nguYEN VAN NAM","id":"B261","isbn":"2485368573116","publishDate":"2007-05-16","title":"nETwork proGRAMMING"},"request":"sHLi90jVNEc="},"expected":{"result":{"author":"NGUYEN, Van Nam","id":"B261","isbn":"248-5-36-857311-6","publishDate":"05/2007","title":"Network Programming"}}}
+]

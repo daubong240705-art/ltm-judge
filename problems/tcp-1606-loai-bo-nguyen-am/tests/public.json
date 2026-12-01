@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"bcaeiour"},"expected":{"result":"bcr"}},
+  {"ordinal":2,"input":{"input":"bcaeioup"},"expected":{"result":"bcp"}},
+  {"ordinal":3,"input":{"input":"bcaeiouw"},"expected":{"result":"bcw"}},
+  {"ordinal":4,"input":{"input":"bcaeiout"},"expected":{"result":"bct"}}
+]

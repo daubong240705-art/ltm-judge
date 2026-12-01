@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "problemId": "tcp-1605-ucln-bcnn",
+  "variant": "tcp-data",
+  "port": 1605,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "timeoutMs": 2500,
+      "type": "utf"
+    },
+    {
+      "op": "send",
+      "name": "a",
+      "timeoutMs": 2000,
+      "type": "int",
+      "value": {
+        "ref": "a"
+      }
+    },
+    {
+      "op": "send",
+      "name": "b",
+      "timeoutMs": 2000,
+      "type": "int",
+      "value": {
+        "ref": "b"
+      }
+    },
+    {
+      "op": "expect",
+      "name": "gcd",
+      "timeoutMs": 2000,
+      "type": "int",
+      "value": {
+        "ref": "gcd"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expect",
+      "name": "lcm",
+      "timeoutMs": 2000,
+      "type": "int",
+      "value": {
+        "ref": "lcm"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expectClose",
+      "name": "close",
+      "timeoutMs": 2000
+    }
+  ]
+}

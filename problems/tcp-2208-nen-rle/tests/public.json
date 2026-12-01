@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"hello  abbbbbbbbbbbc book"},"expected":{"result":"ol2eh cb11a ko2b"}},
+  {"ordinal":2,"input":{"input":"hello  abbbbbbc book"},"expected":{"result":"ol2eh cb6a ko2b"}},
+  {"ordinal":3,"input":{"input":"hello  abbbbbbbbbbc book"},"expected":{"result":"ol2eh cb10a ko2b"}},
+  {"ordinal":4,"input":{"input":"hello  abbbbbc book"},"expected":{"result":"ol2eh cb5a ko2b"}}
+]

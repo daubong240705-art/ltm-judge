@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"34,42,35,46,42"},"expected":{"result":"42,1"}},
+  {"ordinal":2,"input":{"input":"52,60,53,64,60"},"expected":{"result":"60,1"}},
+  {"ordinal":3,"input":{"input":"58,66,59,70,66"},"expected":{"result":"66,1"}},
+  {"ordinal":4,"input":{"input":"56,64,57,68,64"},"expected":{"result":"64,1"}}
+]

@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"baB2bb aa22!3"},"expected":{"result":"b:3,a:3,2:3,"}},
+  {"ordinal":2,"input":{"input":"baB2bb aa22!1"},"expected":{"result":"b:3,a:3,2:3,"}},
+  {"ordinal":3,"input":{"input":"baB2bb aa22!7"},"expected":{"result":"b:3,a:3,2:3,"}},
+  {"ordinal":4,"input":{"input":"baB2bb aa22!5"},"expected":{"result":"b:3,a:3,2:3,"}}
+]

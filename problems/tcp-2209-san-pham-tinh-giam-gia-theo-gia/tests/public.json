@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"product":{"discount":0,"id":379,"name":"PTIT 17833","price":17833.75}},"expected":{"updatedProduct":{"discount":22,"id":379,"name":"PTIT 17833","price":17833.75}}},
+  {"ordinal":2,"input":{"product":{"discount":0,"id":212,"name":"PTIT 93277","price":93277.75}},"expected":{"updatedProduct":{"discount":28,"id":212,"name":"PTIT 93277","price":93277.75}}},
+  {"ordinal":3,"input":{"product":{"discount":0,"id":356,"name":"PTIT 90137","price":90137.75}},"expected":{"updatedProduct":{"discount":20,"id":356,"name":"PTIT 90137","price":90137.75}}},
+  {"ordinal":4,"input":{"product":{"discount":0,"id":251,"name":"PTIT 88962","price":88962.75}},"expected":{"updatedProduct":{"discount":33,"id":251,"name":"PTIT 88962","price":88962.75}}}
+]

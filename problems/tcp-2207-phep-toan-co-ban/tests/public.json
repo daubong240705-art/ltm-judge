@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"a":384,"b":1044},"expected":{"gcd":12,"lcm":33408,"product":400896,"sum":1428}},
+  {"ordinal":2,"input":{"a":171,"b":603},"expected":{"gcd":9,"lcm":11457,"product":103113,"sum":774}},
+  {"ordinal":3,"input":{"a":360,"b":456},"expected":{"gcd":24,"lcm":6840,"product":164160,"sum":816}},
+  {"ordinal":4,"input":{"a":46,"b":188},"expected":{"gcd":2,"lcm":4324,"product":8648,"sum":234}}
+]

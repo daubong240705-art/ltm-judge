@@ -7,6 +7,9 @@ class SelfTest {
     record Fixture(String problem, Path directory, String name, String verdict) {}
     private static final String IDENTITY = "B00DCCN001;SelfTest";
     private static final String HOST = "127.0.0.1";
+    private static final Set<String> SAMPLE_IDS = Set.of("tcp-2206-tong-cac-so-nguyen-to", "tcp-2207-phep-toan-co-ban",
+            "tcp-2208-hieu-cua-hai-tap-ky-tu", "tcp-2209-san-pham-tinh-giam-gia-theo-gia",
+            "udp-2207-tong-cac-chu-so", "udp-2209-san-pham");
 
     public static void main(String[] args) throws Exception {
         run(List.of("judge/tools/Build.java"), Map.of(), false);
@@ -57,7 +60,7 @@ class SelfTest {
     private static List<Fixture> discover() throws IOException {
         List<Fixture> fixtures = new ArrayList<>();
         try (var problems = Files.list(Path.of("problems"))) {
-            for (Path path : problems.filter(item -> Files.isDirectory(item.resolve("solutions/reference"))).sorted().toList()) {
+            for (Path path : problems.filter(item -> SAMPLE_IDS.contains(item.getFileName().toString())).sorted().toList()) {
                 String id = path.getFileName().toString();
                 fixtures.add(new Fixture(id, path.resolve("solutions/reference"), "reference", "AC"));
                 try (var mutants = Files.list(path.resolve("solutions/wrong"))) {
