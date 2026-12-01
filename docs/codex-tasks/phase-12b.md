@@ -14,3 +14,10 @@ thêm 2221 vào danh sách cổng mà Exam Server lắng nghe (tính từ metada
 
 Cuối lượt: chạy `VerifyProblems --only {{VARIANT}}`, `SelfTest`, `python scripts/check_statements.py`, `python scripts/check_flows.py` (chạy thật).
 Chỉ sửa `problems/`, `judge/src`, `judge/tools`, `docs/`, `scripts/`. Không commit. Báo cáo ngắn: đề đã published / còn draft (lý do).
+
+## LUỒNG SONG SONG (bắt buộc)
+Một agent khác đang chạy song song ở worktree khác và dùng các cổng của dạng bài khác trên 127.0.0.1.
+- **KHÔNG chạy** `judge/tools/SelfTest.java` và `judge/tools/ExamServerTest.java` (người kiểm tra sẽ chạy khi ghép).
+- Chỉ chạy `VerifyProblems --only <id hoặc dạng của lượt này>`, `python scripts/check_statements.py`, `python scripts/check_flows.py`.
+- Khi đăng ký đề mới vào registry (vd `judge/src/judge/Registry.java`, `RpcProblems.java`), chỉ **thêm dòng** cho đề mới, giữ nguyên thứ tự
+  các dòng sẵn có, không định dạng lại file — để việc ghép hai luồng không xung đột.
