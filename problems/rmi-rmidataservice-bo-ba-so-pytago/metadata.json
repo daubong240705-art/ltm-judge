@@ -1,0 +1,78 @@
+{
+  "id": "rmi-rmidataservice-bo-ba-so-pytago",
+  "title": "Bộ ba số pytago",
+  "qcodes": [
+    "NMATI6Zw"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+      "ref": "ĐỀ SỐ 1 [B21DCCN319] · Bài 1 · dòng 87"
+    }
+  ],
+  "protocol": "RMI",
+  "variant": "rmi-data",
+  "port": 1099,
+  "service": "RMIDataService",
+  "model": null,
+  "flow": [
+    {
+      "dir": "S->C",
+      "type": "rpc-return",
+      "name": "input",
+      "method": "requestData",
+      "args": [
+        "studentCode",
+        "qCode"
+      ],
+      "javaType": "Integer",
+      "declaredType": "Object"
+    },
+    {
+      "dir": "C->S",
+      "type": "rpc-submit",
+      "name": "result",
+      "method": "submitData",
+      "args": [
+        "studentCode",
+        "qCode",
+        "result"
+      ],
+      "javaType": "List<List<Integer>>",
+      "declaredType": "Object"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Liệt kê mọi bộ a<b<c≤N thỏa định lý Pytago.",
+  "examples": [
+    {
+      "input": "20",
+      "output": "[(3,4,5),(5,12,13),(8,15,17)]"
+    }
+  ],
+  "knowledge": [
+    "RMI",
+    "Data"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": "RMI/B21DCCN319/BoBaPytago.java",
+  "issues": [
+    "Ví dụ N=20 trong nguồn chỉ minh họa các bộ nguyên thủy; yêu cầu tính tất cả các bộ."
+  ],
+  "scope": "later",
+  "status": "published",
+  "version": 1,
+  "publishOnVerify": true,
+  "originalStatement": "[Mã câu hỏi (qCode): NMATI6Zw].  Một chương trình (tạm gọi là RMI Server) cung cấp giao diện \ncho phép triệu gọi từ xa để xử lý dữ liệu. \nGiao diện từ xa: \npublic interface DataService extends Remote { \npublic Object requestData(String studentCode, String qCode) throws RemoteException; \npublic void submitData(String studentCode, String qCode, Object data) throws \nRemoteException; \n} \nTrong đó: \n• Interface DataService được viết trong package RMI. \n• Đối tượng cài đặt giao diện từ xa DataService được đăng ký với RegistryServer với tên là: \nRMIDataService. \nYêu cầu: Viết chương trình tại máy trạm (RMI client) để thực hiện các công việc sau với dữ liệu \nnhận được từ RMI Server: \na. Triệu gọi phương thức requestData để nhận một số nguyên dương N từ server, đại diện cho giới \nhạn trên của khoảng cần kiểm tra. \nb. Xác định tất cả các bộ ba số nguyên (a, b, c) sao cho a² + b² = c² và a < b < c ≤ N. Kết quả trả về \nlà danh sách các bộ ba số Pythagore thỏa mãn yêu cầu. \nVí dụ: Với N = 20, kết quả là [(3, 4, 5), (5, 12, 13), (8, 15, 17)]. \nc. Triệu gọi phương thức submitData để gửi đối tượng List<List<Integer>> danh sách các bộ ba số \nPytago đã tìm được trở lại server. \nd. Kết thúc chương trình client.",
+  "assumptions": [
+    "GIẢ ĐỊNH: Ưu tiên yêu cầu liệt kê tất cả; không đòi thứ tự giữa các bộ ba vì nguồn không quy định."
+  ],
+  "hints": [],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "statementMarkdown": "Viết chương trình RMI client kết nối tới registry tại cổng 1099 và tra cứu dịch vụ `RMIDataService` trong package `RMI`.\n\n**Giao diện từ xa:**\n\n```java\npackage RMI;\nimport java.rmi.*;\npublic interface DataService extends Remote {\n    public java.lang.Object requestData(String studentCode, String qCode) throws RemoteException;\n    public void submitData(String studentCode, String qCode, java.lang.Object data) throws RemoteException;\n}\n```\n\na. Gọi `requestData(studentCode, qCode)`. Nhận số nguyên dương `N` kiểu `Integer`.\n\nb. Tìm mọi bộ ba số nguyên dương `(a, b, c)` thỏa `a < b < c ≤ N` và `a² + b² = c²`.\n\n**Ví dụ:** Với `N = 20`, đề gốc minh họa `[(3,4,5),(5,12,13),(8,15,17)]` nhưng còn thiếu các bộ nhân bội. Kết quả đầy đủ theo điều kiện là `[(3,4,5),(5,12,13),(6,8,10),(8,15,17),(9,12,15),(12,16,20)]`.\n\nc. Gọi `submitData(studentCode, qCode, data)`. Gửi danh sách các bộ ba kiểu `List<List<Integer>>`.\n\nd. Kết thúc chương trình client.\n\n> Ghi chú: Không yêu cầu thứ tự giữa các bộ ba."
+}

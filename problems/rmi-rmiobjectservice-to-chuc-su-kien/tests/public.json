@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"eventCode":null,"eventDate":"2024-10-12","eventName":"Charity Run","expectedAttendance":499,"id":"E8333"}},"expected":{"result":{"eventCode":"SCN1210","eventDate":"2024-10-12","eventName":"Charity Run","expectedAttendance":499,"id":"E8333"}}},
+  {"ordinal":2,"input":{"input":{"eventCode":null,"eventDate":"2024-11-28","eventName":"spring Festival","expectedAttendance":500,"id":"E9949"}},"expected":{"result":{"eventCode":"MSL2811","eventDate":"2024-11-28","eventName":"spring Festival","expectedAttendance":500,"id":"E9949"}}},
+  {"ordinal":3,"input":{"input":{"eventCode":null,"eventDate":"2024-11-19","eventName":"spring Festival","expectedAttendance":125,"id":"E2404"}},"expected":{"result":{"eventCode":"SSL1911","eventDate":"2024-11-19","eventName":"spring Festival","expectedAttendance":125,"id":"E2404"}}},
+  {"ordinal":4,"input":{"input":{"eventCode":null,"eventDate":"2024-04-28","eventName":"Network Day","expectedAttendance":125,"id":"E319"}},"expected":{"result":{"eventCode":"SNY2804","eventDate":"2024-04-28","eventName":"Network Day","expectedAttendance":125,"id":"E319"}}}
+]

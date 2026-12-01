@@ -4,12 +4,7 @@
   "qcodes": [
     "BDF0CKv5"
   ],
-  "sources": [
-    {
-      "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
-      "ref": "Acc 3. B22DCCN007 · Bài 1 · dòng 105"
-    }
-  ],
+  "sources": [{"file":"ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx","ref":"Acc 3. B22DCCN007 · Bài 1 · dòng 105"},{"file":"sources/external/dbpshit-client/master_jnp_questions_bank.json","ref":"JNP-994"},{"file":"sources/external/manhvu-CODE/README.md","ref":"1. TCP - Byte Stream"}],
   "protocol": "TCP",
   "variant": "tcp-byte",
   "port": 2206,

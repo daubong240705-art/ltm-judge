@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"751; 907"},"expected":{"result":[757,767,777,787,797,808,818,828,838,848,858,868,878,888,898]}},
+  {"ordinal":2,"input":{"input":"271; 292"},"expected":{"result":[272,282]}},
+  {"ordinal":3,"input":{"input":"128; 179"},"expected":{"result":[131,141,151,161,171]}},
+  {"ordinal":4,"input":{"input":"951; 1017"},"expected":{"result":[959,969,979,989,999,1001]}}
+]

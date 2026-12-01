@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"author":"Mark Twain","code":null,"genre":"History","id":"B8333","title":"Pride and Prejudice","yearPublished":1938}},"expected":{"result":{"author":"Mark Twain","code":"Mn3879","genre":"History","id":"B8333","title":"Pride and Prejudice","yearPublished":1938}}},
+  {"ordinal":2,"input":{"input":{"author":"MaRy Shelley","code":null,"genre":"Science","id":"B9949","title":"Network Programming","yearPublished":1855}},"expected":{"result":{"author":"MaRy Shelley","code":"My5579","genre":"Science","id":"B9949","title":"Network Programming","yearPublished":1855}}},
+  {"ordinal":3,"input":{"input":{"author":"MaRy Shelley","code":null,"genre":"Fiction","id":"B2404","title":"Network Programming","yearPublished":1932}},"expected":{"result":{"author":"MaRy Shelley","code":"My3279","genre":"Fiction","id":"B2404","title":"Network Programming","yearPublished":1932}}},
+  {"ordinal":4,"input":{"input":{"author":"Mark Twain","code":null,"genre":"Fiction","id":"B319","title":"A Study in Scarlet","yearPublished":1891}},"expected":{"result":{"author":"Mark Twain","code":"Mn9178","genre":"Fiction","id":"B319","title":"A Study in Scarlet","yearPublished":1891}}}
+]

@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"code":null,"enrollmentYear":2019,"id":"S8333","name":"  nguYEn  van tAi  tUAN  "}},"expected":{"result":{"code":"B19TUAN_NVT","enrollmentYear":2019,"id":"S8333","name":"Nguyen Van Tai TUAN"}}},
+  {"ordinal":2,"input":{"input":{"code":null,"enrollmentYear":1999,"id":"S3155","name":"TRan thi  hOa"}},"expected":{"result":{"code":"B99HOA_TT","enrollmentYear":1999,"id":"S3155","name":"Tran Thi HOA"}}},
+  {"ordinal":3,"input":{"input":{"code":null,"enrollmentYear":2008,"id":"S1762","name":"TRan thi  hOa"}},"expected":{"result":{"code":"B08HOA_TT","enrollmentYear":2008,"id":"S1762","name":"Tran Thi HOA"}}},
+  {"ordinal":4,"input":{"input":{"code":null,"enrollmentYear":2026,"id":"S6424","name":"  nguYEn  van tAi  tUAN  "}},"expected":{"result":{"code":"B26TUAN_NVT","enrollmentYear":2026,"id":"S6424","name":"Nguyen Van Tai TUAN"}}}
+]

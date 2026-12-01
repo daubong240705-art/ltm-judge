@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"444"},"expected":{"result":"CDXLIV"}},
+  {"ordinal":2,"input":{"input":"944"},"expected":{"result":"CMXLIV"}},
+  {"ordinal":3,"input":{"input":"944"},"expected":{"result":"CMXLIV"}},
+  {"ordinal":4,"input":{"input":"9"},"expected":{"result":"IX"}}
+]

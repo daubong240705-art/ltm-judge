@@ -4,12 +4,7 @@
   "qcodes": [
     "wAKCZwjj"
   ],
-  "sources": [
-    {
-      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
-      "ref": "Bài 1 · dòng 24"
-    }
-  ],
+  "sources": [{"file":"MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf","ref":"Bài 1 · dòng 24"},{"file":"sources/external/dbpshit-client/master_jnp_questions_bank.json","ref":"JNP-802"},{"file":"sources/external/dbpshit-client/all_jnp_public_questions.json","ref":"JNP-802"},{"file":"sources/external/nvbangg-DBPTIT/README.md","ref":"UDP_DATA1"}],
   "protocol": "UDP",
   "variant": "udp-text",
   "port": 2207,

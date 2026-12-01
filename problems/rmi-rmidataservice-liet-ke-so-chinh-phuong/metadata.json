@@ -1,0 +1,76 @@
+{
+  "id": "rmi-rmidataservice-liet-ke-so-chinh-phuong",
+  "title": "Liệt kê số chính phương",
+  "qcodes": [
+    "eTHcAYZh"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+      "ref": "ĐỀ SỐ 10 [B21DCCN028] · Bài 1 · dòng 956"
+    }
+  ],
+  "protocol": "RMI",
+  "variant": "rmi-data",
+  "port": 1099,
+  "service": "RMIDataService",
+  "model": null,
+  "flow": [
+    {
+      "dir": "S->C",
+      "type": "rpc-return",
+      "name": "input",
+      "method": "requestData",
+      "args": [
+        "studentCode",
+        "qCode"
+      ],
+      "javaType": "Integer",
+      "declaredType": "Object"
+    },
+    {
+      "dir": "C->S",
+      "type": "rpc-submit",
+      "name": "result",
+      "method": "submitData",
+      "args": [
+        "studentCode",
+        "qCode",
+        "result"
+      ],
+      "javaType": "List<Integer>",
+      "declaredType": "Object"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Liệt kê số chính phương dương nhỏ hơn N.",
+  "examples": [
+    {
+      "input": "20",
+      "output": "[1,4,9,16]"
+    }
+  ],
+  "knowledge": [
+    "RMI",
+    "Data"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": "RMI/B21DCCN028/LietKeSoCP.java",
+  "issues": [],
+  "scope": "later",
+  "status": "published",
+  "version": 1,
+  "publishOnVerify": true,
+  "originalStatement": "[Mã câu hỏi (qCode): eTHcAYZh].  Một chương trình (tạm gọi là RMI Server) cung cấp giao diện \ncho phép triệu gọi từ xa để xử lý dữ liệu. \nGiao diện từ xa: \npublic interface DataService extends Remote { \npublic Object requestData(String studentCode, String qCode) throws RemoteException; \npublic void submitData(String studentCode, String qCode, Object data) throws RemoteException; \n} \nTrong đó: \n• Interface DataService được viết trong package RMI. \n• Đối tượng cài đặt giao diện từ xa DataService được đăng ký với RegistryServer với tên là: \nRMIDataService. \nYêu cầu: Viết chương trình tại máy trạm (RMI client) để thực hiện các công việc sau với dữ liệu \nnhận được từ RMI Server: \na. Triệu gọi phương thức requestData để nhận một số nguyên dương N từ server. \nb. Xác định tất cả các số chính phương nhỏ hơn N. Kết quả trả về là danh sách các số chính phương \nthỏa mãn yêu cầu. \nVí dụ: Với N = 20, kết quả là [1, 4, 9, 16]. \nc. Triệu gọi phương thức submitData để gửi đối tượng List<Integer> danh sách các số chính phương \nđã tìm được trở lại server. \nd. Kết thúc chương trình client.",
+  "assumptions": [
+    "GIẢ ĐỊNH: Bỏ số 0 theo ví dụ gốc."
+  ],
+  "hints": [],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "statementMarkdown": "Viết chương trình RMI client kết nối tới registry tại cổng 1099 và tra cứu dịch vụ `RMIDataService` trong package `RMI`.\n\n**Giao diện từ xa:**\n\n```java\npackage RMI;\nimport java.rmi.*;\npublic interface DataService extends Remote {\n    public java.lang.Object requestData(String studentCode, String qCode) throws RemoteException;\n    public void submitData(String studentCode, String qCode, java.lang.Object data) throws RemoteException;\n}\n```\n\na. Gọi `requestData(studentCode, qCode)`. Nhận số nguyên dương `N` kiểu `Integer`.\n\nb. Tìm tất cả số chính phương dương nhỏ hơn `N`.\n\n**Ví dụ:** `N = 20` → `[1,4,9,16]`.\n\nc. Gọi `submitData(studentCode, qCode, data)`. Gửi `List<Integer>` các số chính phương theo thứ tự tăng dần.\n\nd. Kết thúc chương trình client.\n\n> Ghi chú: Không tính số 0, theo ví dụ đề gốc."
+}

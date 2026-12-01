@@ -18,6 +18,8 @@ final class RmiServer implements RpcSession.Server {
     private RmiServer(Remote registry) { this.registry = registry; }
     static Class<?> contract(String service) { return CONTRACTS.get(service); }
     static Class<?> forVariant(String variant) { return CONTRACTS.get(binding(variant)); }
+    static int exportPort(int registryPort) { return registryPort == 1099 ? 1100 : registryPort; }
+
     static String binding(String variant) {
         return switch (variant) {
             case "rmi-byte" -> "RMIByteService";
@@ -43,7 +45,7 @@ final class RmiServer implements RpcSession.Server {
                 throw error;
             }
         };
-        var registry = LocateRegistry.createRegistry(1099, null, sockets);
+        var registry = LocateRegistry.createRegistry(problem.port(), null, sockets);
         var server = new RmiServer(registry);
         try {
             String name = binding(problem.variant());
@@ -60,12 +62,14 @@ final class RmiServer implements RpcSession.Server {
                             yield null;
                         }
                     });
-            Remote stub = UnicastRemoteObject.exportObject(server.implementation, 1100, null, sockets, info -> {
+            Remote stub = UnicastRemoteObject.exportObject(server.implementation, exportPort(problem.port()), null, sockets, info -> {
                 if (info.depth() > 8 || info.references() > 128 || info.streamBytes() > Flow.FRAME || info.arrayLength() > Flow.FRAME)
                     return ObjectInputFilter.Status.REJECTED;
                 Class<?> type = info.serialClass();
                 if (type == null) return ObjectInputFilter.Status.UNDECIDED;
-                return type == byte[].class || type == String.class || type == Integer.class || type == Number.class
+                boolean list = problem.variant().equals("rmi-data") && (type == java.util.ArrayList.class
+                        || type == Object[].class && info.arrayLength() >= 0);
+                return list || type == byte[].class || type == String.class || type == Integer.class || type == Number.class
                         || type == problem.model() ? ObjectInputFilter.Status.ALLOWED : ObjectInputFilter.Status.REJECTED;
             });
             registry.rebind(name, stub);

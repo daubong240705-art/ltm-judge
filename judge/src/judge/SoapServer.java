@@ -37,9 +37,9 @@ final class SoapServer implements RpcSession.Server {
         };
     }
 
-    static SoapServer open(InetAddress bind, RpcSession session, String service) throws IOException {
+    static SoapServer open(InetAddress bind, int port, RpcSession session, String service) throws IOException {
         var endpoint = endpoint(session::invoke, service);
-        var http = HttpServer.create(new InetSocketAddress(bind, 8080), 16);
+        var http = HttpServer.create(new InetSocketAddress(bind, port), 16);
         var workers = Executors.newFixedThreadPool(4, Thread.ofVirtual().factory());
         var server = new SoapServer(http, endpoint, workers);
         try {

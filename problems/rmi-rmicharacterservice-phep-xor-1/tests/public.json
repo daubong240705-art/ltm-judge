@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"LPLHL;^j`8%?_Ber@4&Sx\"5)n4qc?4"},"expected":{"result":"\u0012:,pis\u000f\u000e->\u000cdj\u001b4nee&x=3s|"}},
+  {"ordinal":2,"input":{"input":"KWGPJR;]$vWr$X`"},"expected":{"result":"\u0016s1\u00078v\u00137"}},
+  {"ordinal":3,"input":{"input":"HETAI; C%i@u@5%XU7\\1"},"expected":{"result":"h\u0006q(\u0009=\u0005ad\u0011\u001dr\u0008p"}},
+  {"ordinal":4,"input":{"input":"CERFJ;Dh6Wa;qey!R8A~<m"},"expected":{"result":"\u0007-d\u0011+x47?k\u0011}\u00138v."}}
+]

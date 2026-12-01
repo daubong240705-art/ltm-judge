@@ -1,0 +1,71 @@
+{
+  "id": "rmi-rmidataservice-sinh-to-hop",
+  "title": "Sinh tổ hợp",
+  "qcodes": [
+    "juC3u7C6"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+      "ref": "ĐỀ SỐ 16 [B21DCCN053] · Bài 1 · dòng 1274"
+    }
+  ],
+  "protocol": "RMI",
+  "variant": "rmi-data",
+  "port": 1099,
+  "service": "RMIDataService",
+  "model": null,
+  "flow": [
+    {
+      "dir": "S->C",
+      "type": "rpc-return",
+      "name": "input",
+      "method": "requestData",
+      "args": [
+        "studentCode",
+        "qCode"
+      ],
+      "javaType": "String",
+      "declaredType": "Object"
+    },
+    {
+      "dir": "C->S",
+      "type": "rpc-submit",
+      "name": "result",
+      "method": "submitData",
+      "args": [
+        "studentCode",
+        "qCode",
+        "result"
+      ],
+      "javaType": "List<List<Integer>>",
+      "declaredType": "Object"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Sinh mọi tổ hợp k phần tử, giữ trật tự mảng ban đầu; gửi danh sách lồng, không gửi String.",
+  "examples": [],
+  "knowledge": [
+    "RMI",
+    "Data"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": "RMI/B21DCCN053/SinhToHop.java",
+  "issues": [
+    "Chú thích sửa yêu cầu gửi chuỗi thành List<List<Integer>>."
+  ],
+  "scope": "later",
+  "status": "published",
+  "version": 1,
+  "publishOnVerify": true,
+  "originalStatement": "[Mã câu hỏi (qCode): juC3u7C6].  Một chương trình (tạm gọi là RMI Server) cung c ấp giao diện \ncho phép triệu gọi từ xa để xử lý dữ liệu. \nGiao diện từ xa: \npublic interface DataService extends Remote { \npublic Object requestData(String studentCode, String qCode) throws RemoteException; \npublic void submitData(String studentCode, String qCode, Object data) throws RemoteException; \n} \nTrong đó: \n• Interface DataService được viết trong package RMI. \n• Đối tượng cài đặt giao diện từ xa DataService được đăng ký với RegistryServer với tên là: \nRMIDataService. \nYêu cầu: Viết chương trình t ại máy trạm (RMI client) đ ể thực hiện các công vi ệc sau với dữ liệu \nnhận được từ RMI Server: \na. Triệu gọi phương thức requestData để nhận một chuỗi gồm tập hợp số nguyên và một số nguyên \nK từ server với định dạng: “mảng; số nguyên K”. \nb. Sử dụng thuật toán sinh tổ hợp để tạo ra tất cả các tổ hợp kích thước K của tập hợp đã cho. Kết \nquả trả về là danh sách các tổ hợp con có K phần tử. \nVí dụ: Với tập hợp [1, 2, 3, 4] và K = 2, kết quả là danh sách các tổ hợp [[1, 2], [1, 3], [1, 4], [2, 3], \n[2, 4], [3, 4]]. \nc. Triệu gọi phương thức submitData để gửi chuỗi chứa danh sách các tổ hợp đã sinh được trở lại \nserver. \nd. Kết thúc chương trình client. \nChú ý:  \n1. Định d ạng input là String như đ ề bài đã mô t ả. Đ ịnh d ạng Output là \nArrayList<ArrayList<Integer>>(Mỗi list bên trong là một tổ hợp chập k của n, list bên ngoài \nđể chứa các tổ hợp). Bạn nào cố tạo String thì output cho dù đúng nhưng máy chấm vẫn là \nsai (Được tính là không gửi gì) \n2. Khi sinh tổ hợp cần bảo toàn trật tự ban đầu của mảng, không sắp xếp",
+  "assumptions": [],
+  "hints": [],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "statementMarkdown": "Viết chương trình RMI client kết nối tới registry tại cổng 1099 và tra cứu dịch vụ `RMIDataService` trong package `RMI`.\n\n**Giao diện từ xa:**\n\n```java\npackage RMI;\nimport java.rmi.*;\npublic interface DataService extends Remote {\n    public java.lang.Object requestData(String studentCode, String qCode) throws RemoteException;\n    public void submitData(String studentCode, String qCode, java.lang.Object data) throws RemoteException;\n}\n```\n\na. Gọi `requestData(studentCode, qCode)`. Nhận chuỗi `String` dạng `mảng; K`, trong đó các số trong mảng phân tách bằng dấu phẩy.\n\nb. Sinh tất cả tổ hợp kích thước `K`. Giữ nguyên thứ tự các phần tử trong mảng ban đầu; không sắp xếp lại mảng.\n\n**Ví dụ:** `1,2,3,4; 2` → `[[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]`.\n\nc. Gọi `submitData(studentCode, qCode, data)`. Gửi đối tượng `ArrayList<ArrayList<Integer>>`, mỗi danh sách con là một tổ hợp. Không gửi danh sách dưới dạng chuỗi.\n\nd. Kết thúc chương trình client."
+}

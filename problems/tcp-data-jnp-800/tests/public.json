@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"first":-37,"second":51},"expected":{"product":-1887,"sum":14}},
+  {"ordinal":2,"input":{"first":2,"second":31},"expected":{"product":62,"sum":33}},
+  {"ordinal":3,"input":{"first":12,"second":3},"expected":{"product":36,"sum":15}},
+  {"ordinal":4,"input":{"first":-4,"second":54},"expected":{"product":-216,"sum":50}}
+]

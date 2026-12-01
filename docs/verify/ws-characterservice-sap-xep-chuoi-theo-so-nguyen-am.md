@@ -1,9 +1,9 @@
 # Sắp xếp chuỗi theo số nguyên âm
 
-- Trạng thái: `verified`
+- Trạng thái: `published`
 - Cổng: 8080
 
-Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 3 lượt cùng seed.
+Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed.
 
 | Lời giải | Mong đợi | Thực tế | Đạt | Chẩn đoán |
 |---|---|---|---|---|

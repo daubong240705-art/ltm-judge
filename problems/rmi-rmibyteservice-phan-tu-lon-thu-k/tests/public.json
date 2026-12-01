@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"A/4EAQUA+wID//4AA/wF/wH7AQX9ARQ="},"expected":{"result":"/A4="}},
+  {"ordinal":2,"input":{"input":"4R1UDsM8MQEDalvNw4MF"},"expected":{"result":"MQc="}},
+  {"ordinal":3,"input":{"input":"hQdHsT9lQthIU5Y4MslC/wCfZwTULBsKBw=="},"expected":{"result":"Qgc="}},
+  {"ordinal":4,"input":{"input":"AgUD/wIB/wP8/f4DCQ=="},"expected":{"result":"/wQ="}}
+]

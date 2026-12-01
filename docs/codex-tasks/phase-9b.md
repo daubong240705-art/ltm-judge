@@ -1,6 +1,6 @@
 # Giai đoạn 9b — Hoàn thiện 62 đề RMI + WS còn lại
 
-Bạn chạy trong git worktree riêng `E:\GIT\ltm-judge-p9b` (nhánh `phase-9b-wip`), song song với việc deploy ở thư mục chính.
+Bạn chạy trong git worktree riêng `E:\GIT\ltm-judge-p12` (nhánh `phase-12-wip`), song song với việc deploy ở thư mục chính.
 Đọc `AGENTS.md` (quy tắc 1, 3, 4, 9, 10), `docs/JUDGE_DESIGN.md`, `docs/PROBLEM_ANALYSIS.md` (mục RMI & WS),
 `docs/TESTCASE_STRATEGY.md`, `judge/README.md`, `problems/_inventory.json` (đề `scope: later`), và **7 đề mẫu đã xong**
 làm khuôn: `problems/rmi-*` (4 đề) và `problems/ws-*` (3 đề).

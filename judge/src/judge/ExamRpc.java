@@ -52,7 +52,7 @@ final class ExamRpc {
         if (ObjectInputFilter.Config.getSerialFilter() == null) ObjectInputFilter.Config.setSerialFilter(ObjectInputFilter.Config.createFilter(pattern));
     }
 
-    private record Key(String service, ExamServer.Identity identity, String ip) {}
+    private record Key(int port, String service, ExamServer.Identity identity, String ip) {}
 
     private final class CallState {
         final Key key;
@@ -71,6 +71,7 @@ final class ExamRpc {
                 if (attempt == null) {
                     var target = server.resolve(key.identity());
                     if (target == null || !RpcSession.applies(target.problem().registry())
+                            || key.port() != target.problem().registry().port()
                             || !key.service().equals(target.problem().flow().steps().getFirst().data().get("service"))) {
                         ExamServer.reject(); finish(null); return null;
                     }
@@ -130,9 +131,9 @@ final class ExamRpc {
         }
     }
 
-    private Object dispatch(String ip, String service, String method, String student, String code, Object value, boolean request) {
+    private Object dispatch(int port, String ip, String service, String method, String student, String code, Object value, boolean request) {
         if (ip == null || !ExamServer.Identity.valid(student, code)) { ExamServer.reject(); return null; }
-        Key key = new Key(service, new ExamServer.Identity(student, code), ip);
+        Key key = new Key(port, service, new ExamServer.Identity(student, code), ip);
         CallState state = active.get(key);
         if (state == null) {
             if (!request || !server.acquire(ip)) return null;
@@ -144,9 +145,9 @@ final class ExamRpc {
         return state.call(method, value);
     }
 
-    AutoCloseable openRmi(List<ExamServer.Problem> problems) throws IOException {
-        RMIServerSocketFactory sockets = port -> new RmiListener(port);
-        var registry = LocateRegistry.createRegistry(1099, null, sockets);
+    AutoCloseable openRmi(int port, List<ExamServer.Problem> problems) throws IOException {
+        RMIServerSocketFactory sockets = RmiListener::new;
+        var registry = LocateRegistry.createRegistry(port, null, sockets);
         List<Remote> exports = new ArrayList<>(List.of(registry));
         AutoCloseable cleanup = () -> {
             for (Remote remote : exports.reversed()) {
@@ -167,10 +168,10 @@ final class ExamRpc {
                             case "hashCode" -> System.identityHashCode(proxy);
                             case "equals" -> proxy == args[0];
                             case "toString" -> service;
-                            default -> dispatch(RemoteServer.getClientHost(), service, method.getName(), (String) args[0], (String) args[1],
+                            default -> dispatch(port, RemoteServer.getClientHost(), service, method.getName(), (String) args[0], (String) args[1],
                                     args.length == 3 ? args[2] : null, args.length == 2);
                         });
-                var stub = UnicastRemoteObject.exportObject(implementation, 1100, null, sockets, info -> filter(info, entry.getValue()));
+                var stub = UnicastRemoteObject.exportObject(implementation, RmiServer.exportPort(port), null, sockets, info -> filter(info, entry.getValue()));
                 exports.add(implementation);
                 registry.rebind(service, stub);
             }
@@ -264,8 +265,8 @@ final class ExamRpc {
         }
     }
 
-    AutoCloseable openSoap(List<ExamServer.Problem> problems) throws IOException {
-        var http = HttpServer.create(new InetSocketAddress(server.config.bind(), 8080), ExamServer.RPC_LIMIT);
+    AutoCloseable openSoap(int port, List<ExamServer.Problem> problems) throws IOException {
+        var http = HttpServer.create(new InetSocketAddress(server.config.bind(), port), ExamServer.RPC_LIMIT);
         var workers = new ThreadPoolExecutor(8, 8, 0, TimeUnit.SECONDS, new ArrayBlockingQueue<>(32), Thread.ofVirtual().factory());
         var methods = new TreeMap<String,Map<String,Boolean>>();
         for (var problem : problems) for (Step step : problem.flow().steps()) {
@@ -284,14 +285,14 @@ final class ExamRpc {
                 String service = entry.getKey(), path = "/JNPWS/" + service;
                 var endpoint = SoapServer.endpoint((name, method, student, code, value) -> {
                     boolean request = entry.getValue().getOrDefault(method, false);
-                    Object result = dispatch(soapIp.get(), name, method, student, code, value, request);
+                    Object result = dispatch(port, soapIp.get(), name, method, student, code, value, request);
                     if (request && result == null) throw new javax.xml.ws.soap.SOAPFaultException(soapFault());
                     return result;
                 }, service);
                 endpoints.add(endpoint);
                 var context = http.createContext(path);
                 context.getFilters().add(Filter.adaptRequest("Canonical exam service address", request -> request
-                        .with("X-Forwarded-Host", List.of(server.config.host() + ":8080"))
+                        .with("X-Forwarded-Host", List.of(server.config.host() + ":" + port))
                         .with("X-Forwarded-Proto", List.of("http"))));
                 context.getFilters().add(new Filter() {
                     @Override public String description() { return "Exam SOAP envelope and peer limits"; }

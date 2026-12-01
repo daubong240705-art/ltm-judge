@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"action":null,"breached":false,"openedHoursAgo":96,"priority":"MEDIUM","ticketId":"i20rmazr6sbe"}},"expected":{"result":{"action":"ESCALATE_L1","breached":true,"openedHoursAgo":96,"priority":"MEDIUM","ticketId":"i20rmazr6sbe"}}},
+  {"ordinal":2,"input":{"input":{"action":null,"breached":false,"openedHoursAgo":15,"priority":"MEDIUM","ticketId":"2eh76d0fe32sk"}},"expected":{"result":{"action":"MONITOR","breached":false,"openedHoursAgo":15,"priority":"MEDIUM","ticketId":"2eh76d0fe32sk"}}},
+  {"ordinal":3,"input":{"input":{"action":null,"breached":false,"openedHoursAgo":8,"priority":"LOW","ticketId":"3rpg27k3n68ug"}},"expected":{"result":{"action":"MONITOR","breached":false,"openedHoursAgo":8,"priority":"LOW","ticketId":"3rpg27k3n68ug"}}},
+  {"ordinal":4,"input":{"input":{"action":null,"breached":false,"openedHoursAgo":77,"priority":"MEDIUM","ticketId":"28hmc0y0mfw01"}},"expected":{"result":{"action":"ESCALATE_L1","breached":true,"openedHoursAgo":77,"priority":"MEDIUM","ticketId":"28hmc0y0mfw01"}}}
+]

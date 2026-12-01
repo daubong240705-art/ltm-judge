@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"PzZhT358XmpgOCU/X0JlckA0JlN4IjUpbjQ="},"expected":{"result":"b2IoGy4oFz4wbGxrDxYsJhBgbwcodnx9PmA="}},
+  {"ordinal":2,"input":{"input":"Yz80dDB+IlFJKEZdJHZXciQ="},"expected":{"result":"M2t9IGAqawUZfA8JdCIeJnQ="}},
+  {"ordinal":3,"input":{"input":"YCh6OWBwNnI="},"expected":{"result":"MHwzbTAkfyY="}},
+  {"ordinal":4,"input":{"input":"QyVpQHVANSVYVTdcMW45JjVQcyhEaDZXYTtxZQ=="},"expected":{"result":"E3EgFCUUfHEIAX4IYTpwcmUEOnwUPH8DMW84MQ=="}}
+]

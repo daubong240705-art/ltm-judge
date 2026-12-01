@@ -1,0 +1,74 @@
+{
+  "id": "rmi-rmidataservice-phan-tich-ra-thua-so-nguyen-to",
+  "title": "Phân tích ra thừa số nguyên tố",
+  "qcodes": [
+    "zzmmquoc"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+      "ref": "ĐỀ SỐ 8 [B21DCCN022] · Bài 1 · dòng 860"
+    }
+  ],
+  "protocol": "RMI",
+  "variant": "rmi-data",
+  "port": 1099,
+  "service": "RMIDataService",
+  "model": null,
+  "flow": [
+    {
+      "dir": "S->C",
+      "type": "rpc-return",
+      "name": "input",
+      "method": "requestData",
+      "args": [
+        "studentCode",
+        "qCode"
+      ],
+      "javaType": "Integer",
+      "declaredType": "Object"
+    },
+    {
+      "dir": "C->S",
+      "type": "rpc-submit",
+      "name": "result",
+      "method": "submitData",
+      "args": [
+        "studentCode",
+        "qCode",
+        "result"
+      ],
+      "javaType": "List<Integer>",
+      "declaredType": "Object"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Phân tích N thành thừa số nguyên tố, giữ số lần lặp.",
+  "examples": [
+    {
+      "input": "84",
+      "output": "[2,2,3,7]"
+    }
+  ],
+  "knowledge": [
+    "RMI",
+    "Data"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": "RMI/B21DCCN022/PhanTichTSNT.java",
+  "issues": [],
+  "scope": "later",
+  "status": "published",
+  "version": 1,
+  "publishOnVerify": true,
+  "originalStatement": "[Mã câu hỏi (qCode): zzmmquoc].  Một chương trình (tạm gọi là RMI Server) cung cấp giao diện \ncho phép triệu gọi từ xa để xử lý dữ liệu. \nGiao diện từ xa: \npublic interface DataService extends Remote { \npublic Object requestData(String studentCode, String qCode) throws RemoteException; \npublic void submitData(String studentCode, String qCode, Object data) throws \nRemoteException; \n} \nTrong đó: \n• Interface DataService được viết trong package RMI. \n• Đối tượng cài đặt giao diện từ xa DataService được đăng ký với RegistryServer với tên là: \nRMIDataService. \nYêu cầu: Viết chương trình tại máy trạm (RMI client) để thực hiện các công việc sau với dữ liệu \nnhận được từ RMI Server: \na. Triệu gọi phương thức requestData để nhận một số nguyên dương lớn từ server, gọi là N. \nb. Thực hiện phân rã s ố N thành các th ừa số nguyên tố. Kết quả trả về là danh sách các th ừa số \nnguyên tố của N. \nVí dụ: Với N = 84, kết quả là danh sách “2, 2, 3, 7”. \nc. Triệu gọi phương thức submitData để gửi danh sách các th ừa số nguyên tố đã tìm được trở lại \nserver. \nd. Kết thúc chương trình client.",
+  "assumptions": [],
+  "hints": [],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "statementMarkdown": "Viết chương trình RMI client kết nối tới registry tại cổng 1099 và tra cứu dịch vụ `RMIDataService` trong package `RMI`.\n\n**Giao diện từ xa:**\n\n```java\npackage RMI;\nimport java.rmi.*;\npublic interface DataService extends Remote {\n    public java.lang.Object requestData(String studentCode, String qCode) throws RemoteException;\n    public void submitData(String studentCode, String qCode, java.lang.Object data) throws RemoteException;\n}\n```\n\na. Gọi `requestData(studentCode, qCode)`. Nhận số nguyên dương `N` kiểu `Integer`.\n\nb. Phân tích `N` ra thừa số nguyên tố, giữ nguyên số lần xuất hiện của mỗi thừa số.\n\n**Ví dụ:** `84` → `[2,2,3,7]`.\n\nc. Gọi `submitData(studentCode, qCode, data)`. Gửi `List<Integer>` các thừa số theo thứ tự tăng dần.\n\nd. Kết thúc chương trình client."
+}

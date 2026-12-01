@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"ube5urm6ubi1urm5uba5"},"expected":{"result":"twE="}},
+  {"ordinal":2,"input":{"input":"0s/Q0dHN0tLR0NHS0s/O0A=="},"expected":{"result":"zQE="}},
+  {"ordinal":3,"input":{"input":"4uDf4eLe4d/d4ODh398="},"expected":{"result":"3gE="}},
+  {"ordinal":4,"input":{"input":"a21sbW1tbGxsaWtra2xobA=="},"expected":{"result":"aQE="}}
+]

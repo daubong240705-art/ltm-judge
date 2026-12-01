@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"A l0ZfngQ3S.PD80i!lGh9Kuy0"},"expected":{"result":"A%20l0ZfngQ3S.PD80i%21lGh9Kuy0"}},
+  {"ordinal":2,"input":{"input":"A 8F@P"},"expected":{"result":"A%208F%40P"}},
+  {"ordinal":3,"input":{"input":"A +UJZbAPdOLn"},"expected":{"result":"A%20%2BUJZbAPdOLn"}},
+  {"ordinal":4,"input":{"input":"A ONY@RvXnZt sx%QOB"},"expected":{"result":"A%20ONY%40RvXnZt%20sx%25QOB"}}
+]

@@ -406,6 +406,18 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx",
         "ref": "ĐỀ SỐ 1 [B21DCCN003] · Bài 1 · dòng 19"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-914"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-914"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "TCP_DATA2"
       }
     ],
     "protocol": "TCP",
@@ -740,6 +752,14 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx",
         "ref": "ĐỀ SỐ 4 [B21DCCN016] · Bài · dòng 78"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-915"
+      },
+      {
+        "file": "sources/external/manhvu-CODE/README.md",
+        "ref": "2. TCP - Character Stream"
       }
     ],
     "protocol": "TCP",
@@ -789,6 +809,10 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx",
         "ref": "ĐỀ SỐ 5 [B21DCCN214] · Bài 1 · dòng 85"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-705"
       }
     ],
     "protocol": "TCP",
@@ -848,6 +872,18 @@
       {
         "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
         "ref": "ĐỀ SỐ 1 [B21DCCN370] · Bài 1 · dòng 43"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-702"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-702"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "TCP_BYTE_RAW2"
       }
     ],
     "protocol": "TCP",
@@ -907,6 +943,10 @@
       {
         "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
         "ref": "ĐỀ SỐ 1 [B21DCCN370] · Bài 2 · dòng 55"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-981"
       }
     ],
     "protocol": "TCP",
@@ -977,6 +1017,10 @@
       {
         "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
         "ref": "ĐỀ SỐ 1 [B21DCCN370] · Bài 3 · dòng 77"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-983"
       }
     ],
     "protocol": "TCP",
@@ -1162,6 +1206,18 @@
       {
         "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
         "ref": "ĐỀ SỐ 2[B21DCCN222] · Bài 2 · dòng 126"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-721"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-721"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "TCP_CHARACTER2"
       }
     ],
     "protocol": "TCP",
@@ -1364,6 +1420,18 @@
       {
         "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
         "ref": "ĐỀ SỐ 3 [B21DCCN624] · Bài 1 · dòng 185"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-701"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-701"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "TCP_BYTE_RAW1"
       }
     ],
     "protocol": "TCP",
@@ -1494,6 +1562,10 @@
       {
         "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
         "ref": "ĐỀ SỐ 4 [B21DCCN546, B21DCCN718] · Bài 1 · dòng 222"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-989"
       }
     ],
     "protocol": "TCP",
@@ -2161,6 +2233,14 @@
       {
         "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
         "ref": "Acc 3. B22DCCN007 · Bài 1 · dòng 105"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-994"
+      },
+      {
+        "file": "sources/external/manhvu-CODE/README.md",
+        "ref": "1. TCP - Byte Stream"
       }
     ],
     "protocol": "TCP",
@@ -2220,6 +2300,14 @@
       {
         "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
         "ref": "Acc 4. B22DCCN008 · Bài 1 · dòng 118"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-996"
+      },
+      {
+        "file": "sources/external/manhvu-CODE/README.md",
+        "ref": "3. TCP - Data Stream"
       }
     ],
     "protocol": "TCP",
@@ -2330,6 +2418,18 @@
       {
         "file": "MẪU ĐỀ ÔN BÀI KT 2 - UDP.pdf",
         "ref": "Bài 1 · dòng 10"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-931"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-931"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "UDP_DATA2"
       }
     ],
     "protocol": "UDP",
@@ -2470,6 +2570,18 @@
       {
         "file": "MẪU ĐỀ ÔN BÀI KT 2 - UDP.pdf",
         "ref": "Bài 3 · dòng 51"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-932"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-932"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "UDP_STRING2"
       }
     ],
     "protocol": "UDP",
@@ -2578,6 +2690,18 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
         "ref": "Bài 1 · dòng 24"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-802"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-802"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "UDP_DATA1"
       }
     ],
     "protocol": "UDP",
@@ -2805,6 +2929,18 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
         "ref": "Bài 5 · dòng 99"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-803"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-803"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "UDP_STRING1"
       }
     ],
     "protocol": "UDP",
@@ -2866,6 +3002,18 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
         "ref": "Bài 6 · dòng 113"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-938"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-938"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "UDP_OBJECT2"
       }
     ],
     "protocol": "UDP",
@@ -2952,6 +3100,18 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
         "ref": "Bài 7 · dòng 147"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-933"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-933"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "UDP_OBJECT1"
       }
     ],
     "protocol": "UDP",
@@ -3036,6 +3196,10 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
         "ref": "Bài 9 · dòng 195"
+      },
+      {
+        "file": "sources/external/manhvu-CODE/README.md",
+        "ref": "6. UDP - String"
       }
     ],
     "protocol": "UDP",
@@ -3321,6 +3485,10 @@
       {
         "file": "ĐỀ THI UDP BỔ SUNG (Tính đến ngày 24.10.2025).docx",
         "ref": "Đề 1 – B21DCCN005 · Bài 3 · dòng 44"
+      },
+      {
+        "file": "sources/external/manhvu-CODE/README.md",
+        "ref": "7. UDP - Object"
       }
     ],
     "protocol": "UDP",
@@ -3492,6 +3660,10 @@
       {
         "file": "ĐỀ THI UDP BỔ SUNG (Tính đến ngày 24.10.2025).docx",
         "ref": "Đề 2 – B22DCCN007 · Bài 1 · dòng 91"
+      },
+      {
+        "file": "sources/external/manhvu-CODE/README.md",
+        "ref": "5. UDP - Data Type"
       }
     ],
     "protocol": "UDP",
@@ -3719,10 +3891,10 @@
     "difficulty": "medium",
     "has_reference_solution": "RMI/B21DCCN319/BoBaPytago.java",
     "issues": [
-      "Ví dụ N=20 bỏ sót các bộ không nguyên thủy."
+      "Ví dụ N=20 trong nguồn chỉ minh họa các bộ nguyên thủy; yêu cầu tính tất cả các bộ."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmicharacterservice-xu-ly-xau-ky-tu",
@@ -3781,7 +3953,7 @@
     "has_reference_solution": "RMI/B21DCCN319/XuLyVanBan.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-phan-tu-xuat-hien-nhieu-lan-nhat",
@@ -3793,6 +3965,18 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
         "ref": "ĐỀ SỐ 1 [B21DCCN319] · Bài 3 · dòng 147"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-1320"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-1320"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "RMI_BYTE2"
       }
     ],
     "protocol": "RMI",
@@ -3840,7 +4024,7 @@
     "has_reference_solution": "RMI/B21DCCN319/XHMax.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmiobjectservice-san-pham-1",
@@ -3986,7 +4170,7 @@
     "has_reference_solution": "RMI/B21DCCN564/HoanViTiepTheo.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmicharacterservice-dem-so-lan-xuat-hien-1",
@@ -4050,7 +4234,7 @@
     "has_reference_solution": "RMI/B21DCCN564/DemSoLanXH1.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-phan-tu-xuat-hien-it-lan-nhat",
@@ -4062,6 +4246,18 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
         "ref": "ĐỀ SỐ 2 [B21DCCN564] · Bài 3 · dòng 281"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-1319"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-1319"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "RMI_BYTE1"
       }
     ],
     "protocol": "RMI",
@@ -4109,7 +4305,7 @@
     "has_reference_solution": "RMI/B21DCCN564/XHMin.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmiobjectservice-san-pham-2",
@@ -4121,6 +4317,10 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
         "ref": "ĐỀ SỐ 2 [B21DCCN564] · Bài 4 · dòng 312"
+      },
+      {
+        "file": "sources/external/manhvu-CODE/README.md",
+        "ref": "10. RMI - Object"
       }
     ],
     "protocol": "RMI",
@@ -4191,7 +4391,7 @@
       "Phần gửi gọi nhầm Product; lớp được định nghĩa là ProductX."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmidataservice-phan-tu-lon-thu-k",
@@ -4316,7 +4516,7 @@
       "Ví dụ A;HELLO → IFMMN không tương ứng với XOR ký tự ASCII A."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-chuyen-doi-he-bat-phan",
@@ -4470,7 +4670,7 @@
       "Đề viết “số chữ số của pageCount” nhưng ví dụ dùng giá trị 345; quy tắc đếm chữ của tiêu đề cần đối chiếu log."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmidataservice-doi-tien",
@@ -4534,7 +4734,7 @@
     "has_reference_solution": "RMI/B21DCCN012/DoiTien.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmicharacterservice-dem-so-lan-xuat-hien-2",
@@ -4546,6 +4746,10 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
         "ref": "ĐỀ SỐ 4 [B21DCCN012] · Bài 2 · dòng 538"
+      },
+      {
+        "file": "sources/external/manhvu-CODE/README.md",
+        "ref": "9. RMI - Character"
       }
     ],
     "protocol": "RMI",
@@ -4593,7 +4797,7 @@
     "has_reference_solution": "RMI/B21DCCN012/DemSoLanXH2.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-phep-xor-2",
@@ -4657,7 +4861,7 @@
     "has_reference_solution": "RMI/B21DCCN012/PhepXOR2.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-2",
@@ -4745,7 +4949,7 @@
     "has_reference_solution": "RMI/B21DCCN012/QuanLyThuVien2.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmidataservice-liet-ke-so-nguyen-to",
@@ -4809,7 +5013,7 @@
     "has_reference_solution": "RMI/B21DCCN015/LietKeSoNguyenTo.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmicharacterservice-chuyen-doi-la-ma-thap-phan",
@@ -4868,7 +5072,7 @@
     "has_reference_solution": "RMI/B21DCCN015/ChuyenDoiLaMaThapPhan.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-giai-ma",
@@ -4932,7 +5136,7 @@
     "has_reference_solution": "RMI/B21DCCN015/GiaiMaBase64.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmidataservice-phuong-sai-do-lech-chuan",
@@ -4996,7 +5200,7 @@
     "has_reference_solution": "RMI/B21DCCN016/PhuongSai.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmidataservice-liet-ke-so-doi-xung",
@@ -5045,7 +5249,7 @@
         "dir": "close"
       }
     ],
-    "task": "Liệt kê số đối xứng trong [N,K].",
+    "task": "Liệt kê số đối xứng trong [N,K).",
     "examples": [],
     "knowledge": [
       "RMI",
@@ -5057,7 +5261,7 @@
       "Kiểu mang hai cận là String theo mã tham khảo."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmicharacterservice-ma-hoa-vigenere",
@@ -5121,7 +5325,7 @@
     "has_reference_solution": "RMI/B21DCCN021/MaHoaVigen.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmiobjectservice-bai-toan-quan-ly-he-thong-thuong-mai-dien-tu",
@@ -5205,7 +5409,7 @@
     "has_reference_solution": "RMI/B21DCCN021/TDMT.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmidataservice-phan-tich-ra-thua-so-nguyen-to",
@@ -5269,7 +5473,7 @@
     "has_reference_solution": "RMI/B21DCCN022/PhanTichTSNT.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmicharacterservice-ma-hoa-caesar-1",
@@ -5330,7 +5534,7 @@
       "Tên nói mã hóa, bước xử lý yêu cầu giải mã."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmiobjectservice-bai-toan-quan-ly-sinh-vien",
@@ -5410,7 +5614,7 @@
     "has_reference_solution": "RMI/B21DCCN023/QuanLySinhVien.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmidataservice-liet-ke-so-chinh-phuong",
@@ -5474,7 +5678,7 @@
     "has_reference_solution": "RMI/B21DCCN028/LietKeSoCP.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-ma-hoa-caesar-2",
@@ -5486,6 +5690,10 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
         "ref": "ĐỀ SỐ 10 [B21DCCN028] · Bài 3 · dòng 977"
+      },
+      {
+        "file": "sources/external/manhvu-CODE/README.md",
+        "ref": "8. RMI - Byte"
       }
     ],
     "protocol": "RMI",
@@ -5533,7 +5741,7 @@
     "has_reference_solution": "RMI/B21DCCN028/MaHoaCaesar2.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-sap-xep-chan-le",
@@ -5592,7 +5800,7 @@
     "has_reference_solution": "RMI/B21DCCN029/SapXepChanLe.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmicharacterservice-ma-hoa-base64",
@@ -5656,7 +5864,7 @@
     "has_reference_solution": "RMI/B21DCCN029/MaHoaBase64.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmiobjectservice-to-chuc-su-kien",
@@ -5742,7 +5950,7 @@
       "Constructor đề ghi id int, nhưng danh sách thuộc tính và Java ghi String; ví dụ LCR1205 cũng không khớp quy tắc đầu/cuối của Charity Run."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmicharacterservice-chuyen-doi-thap-phan-la-ma",
@@ -5754,6 +5962,18 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
         "ref": "ĐỀ SỐ 12 [B21DCCN032] · Bài 2 · dòng 1106"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-1337"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-1337"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "RMI_CHARACTER2"
       }
     ],
     "protocol": "RMI",
@@ -5806,7 +6026,7 @@
     "has_reference_solution": "RMI/B21DCCN032/ChuyenDoiThapPhanLaMa.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-ma-hoa-hexa",
@@ -5865,7 +6085,7 @@
     "has_reference_solution": "RMI/B21DCCN032/MaHoaHexa.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-nen-rle",
@@ -5924,7 +6144,7 @@
     "has_reference_solution": "RMI/B21DCCN036/NenRLE.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmiobjectservice-bai-toan-quan-ly-nhan-vien",
@@ -6008,7 +6228,7 @@
     "has_reference_solution": "RMI/B21DCCN038/QuanLyNhanVien.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmiobjectservice-quan-ly-ve-su-kien",
@@ -6088,7 +6308,7 @@
     "has_reference_solution": "RMI/B21DCCN048/QuanLySuKien.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmidataservice-sinh-to-hop",
@@ -6149,7 +6369,7 @@
       "Chú thích sửa yêu cầu gửi chuỗi thành List<List<Integer>>."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmicharacterservice-ma-hoa-url",
@@ -6161,6 +6381,18 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
         "ref": "ĐỀ SỐ 16 [B21DCCN053] · Bài 2 · dòng 1312"
+      },
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-1335"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-1335"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "RMI_CHARACTER1"
       }
     ],
     "protocol": "RMI",
@@ -6213,7 +6445,7 @@
     "has_reference_solution": "RMI/B21DCCN053/MaHoaURL.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-phan-tu-lon-thu-k",
@@ -6274,7 +6506,7 @@
       "“Vị trí của K” diễn giải là vị trí phần tử được chọn, không phải byte chứa tham số K."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "ws-dataservice-phan-tich-ra-thua-so-nguyen-to",
@@ -6331,7 +6563,8 @@
     "has_reference_solution": "WebService/B21DCCN001/PTichTSNT.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
   },
   {
     "id": "ws-characterservice-sap-xep-chuoi-theo-so-nguyen-am",
@@ -6480,7 +6713,8 @@
       "Không nêu cách xử lý đồng điểm."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Không nêu cách xử lý đồng điểm."
   },
   {
     "id": "ws-dataservice-dem-so-lan-xuat-hien",
@@ -6537,7 +6771,8 @@
     "has_reference_solution": "WebService/B21DCCN002/DemSoLanXH.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
   },
   {
     "id": "ws-objectservice-bai-toan-quan-ly-san-pham",
@@ -6741,7 +6976,8 @@
     "has_reference_solution": "WebService/B21DCCN003/SXTheoLen.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
   },
   {
     "id": "ws-objectservice-bai-toan-phan-loai-hoc-luc-sinh-vien",
@@ -6811,7 +7047,8 @@
     "has_reference_solution": "WebService/B21DCCN003/PhanLoaiHocLuc.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
   },
   {
     "id": "ws-dataservice-liet-ke-cac-uoc-so-cua-mot-so-tu-nhien",
@@ -6868,7 +7105,8 @@
     "has_reference_solution": "WebService/B21DCCN004/LietKeUoc.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
   },
   {
     "id": "ws-objectservice-bai-toan-quan-ly-nhan-vien",
@@ -6880,6 +7118,10 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
         "ref": "ĐỀ SỐ 4 [B21DCCN004] · Bài 3 · dòng 100"
+      },
+      {
+        "file": "sources/external/manhvu-CODE/README.md",
+        "ref": "13. WS - Object Service"
       }
     ],
     "protocol": "WS",
@@ -6938,7 +7180,8 @@
     "has_reference_solution": "WebService/B21DCCN004/QuanLyNhanVien.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
   },
   {
     "id": "ws-characterservice-tu-dai-nhat-va-tu-ngan-nhat",
@@ -7000,7 +7243,8 @@
     "has_reference_solution": "WebService/B21DCCN005/LenMaxMin.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
   },
   {
     "id": "ws-objectservice-bai-toan-quan-ly-khach-hang-khong-hoat-dong",
@@ -7072,7 +7316,8 @@
       "Cần quy ước mốc thời gian, múi giờ và biên đúng 6 tháng."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Cần quy ước mốc thời gian, múi giờ và biên đúng 6 tháng."
   },
   {
     "id": "ws-dataservice-tim-so-lon-nhat",
@@ -7131,7 +7376,8 @@
       "Chữ “kết quả tổng” ở bước gửi không khớp yêu cầu tạo số lớn nhất."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Chữ “kết quả tổng” ở bước gửi không khớp yêu cầu tạo số lớn nhất."
   },
   {
     "id": "ws-characterservice-chuan-hoa-chuoi",
@@ -7143,6 +7389,10 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
         "ref": "ĐỀ SỐ 6 [B21DCCN007] · Bài 2 · dòng 145"
+      },
+      {
+        "file": "sources/external/manhvu-CODE/README.md",
+        "ref": "11. WS - Character Service"
       }
     ],
     "protocol": "WS",
@@ -7188,7 +7438,8 @@
     "has_reference_solution": "WebService/B21DCCN007/ChuanHoaChuoi.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
   },
   {
     "id": "ws-characterservice-loc-ky-tu",
@@ -7250,7 +7501,8 @@
     "has_reference_solution": "WebService/B21DCCN008/DaoNguoc.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
   },
   {
     "id": "ws-objectservice-bai-toan-quan-ly-don-hang",
@@ -7330,7 +7582,8 @@
       "Chưa chỉ rõ múi giờ và biên 30 ngày."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Chưa chỉ rõ múi giờ và biên 30 ngày."
   },
   {
     "id": "ws-objectservice-bai-toan-quan-ly-du-an",
@@ -7410,7 +7663,8 @@
       "Chưa chỉ rõ múi giờ và biên 15 ngày."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Chưa chỉ rõ múi giờ và biên 15 ngày."
   },
   {
     "id": "ws-characterservice-tu-dai-nhat-va-tu-ngan-nhat-2",
@@ -7474,7 +7728,8 @@
       "Mẫu định dạng có khoảng trắng sau dấu chấm phẩy nhưng ví dụ không có."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Mẫu định dạng có khoảng trắng sau dấu chấm phẩy nhưng ví dụ không có."
   },
   {
     "id": "ws-dataservice-chuyen-doi-so-thap-phan-sang-phan-so",
@@ -7536,7 +7791,8 @@
     "has_reference_solution": "WebService/B21DCCN011/FractoDec.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
   },
   {
     "id": "ws-characterservice-nhom-cac-tu-theo-cung-so-nguyen-am",
@@ -7595,7 +7851,8 @@
       "Ví dụ đếm sai nguyên âm và không khớp thứ tự nhóm; ưu tiên quy tắc chữ."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Ví dụ đếm sai nguyên âm và không khớp thứ tự nhóm; ưu tiên quy tắc chữ."
   },
   {
     "id": "ws-objectservice-bai-toan-quan-ly-khach-hang-theo-dia-diem",
@@ -7673,7 +7930,8 @@
     "has_reference_solution": "WebService/B21DCCN014/QuanLyKhachHang.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
   },
   {
     "id": "ws-characterservice-xoay-vong-ky-tu",
@@ -7732,7 +7990,8 @@
       "Xoay đủ một vòng trả thứ tự ban đầu. Stub vn.medianews dùng List<Integer> thay List<Character>; xác minh WSDL."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Xoay đủ một vòng trả thứ tự ban đầu. Stub vn.medianews dùng List<Integer> thay List<Character>; xác minh WSDL."
   },
   {
     "id": "ws-dataservice-chuyen-doi-thap-phan-sang-nhi-phan",
@@ -7744,6 +8003,10 @@
       {
         "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
         "ref": "ĐỀ SỐ 13 [B21DCCN021] · Bài 1 · dòng 253"
+      },
+      {
+        "file": "sources/external/manhvu-CODE/README.md",
+        "ref": "12. WS - Data Service"
       }
     ],
     "protocol": "WS",
@@ -7789,7 +8052,8 @@
     "has_reference_solution": "WebService/B21DCCN021/DecToBin.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
   },
   {
     "id": "ws-objectservice-bai-toan-quan-ly-don-hang-2",
@@ -7865,7 +8129,8 @@
       "Cần xác nhận cách xử lý hòa và trạng thái đơn khi tính tổng."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Cần xác nhận cách xử lý hòa và trạng thái đơn khi tính tổng."
   },
   {
     "id": "ws-dataservice-he-co-so-8-va-16",
@@ -7927,7 +8192,8 @@
     "has_reference_solution": "WebService/B21DCCN025/HeCoSo8.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
   },
   {
     "id": "ws-dataservice-loai-bo-so-trung-nhau",
@@ -7984,7 +8250,8 @@
     "has_reference_solution": "WebService/B21DCCN033/LoaiBoTrungNhau.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
   },
   {
     "id": "ws-dataservice-tong-cac-so-trong-mang",
@@ -8041,7 +8308,8 @@
     "has_reference_solution": "WebService/B21DCCN082/TongCacSo.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
   },
   {
     "id": "ws-objectservice-bai-toan-quan-ly-nhan-vien-2",
@@ -8117,7 +8385,8 @@
       "Cần xác nhận hai đầu mút có được tính không."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Cần xác nhận hai đầu mút có được tính không."
   },
   {
     "id": "ws-dataservice-sap-xep-chan-le",
@@ -8179,7 +8448,8 @@
     "has_reference_solution": "WebService/B21DCCN088/SXChanLe.java",
     "issues": [],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
   },
   {
     "id": "ws-productservice-san-pham-khuyen-mai",
@@ -8262,6 +8532,1045 @@
       "Đề không có qCode, kiểu trường Product và tên operation Order/order cần đối chiếu WSDL; không suy ra lớp từ TCP/UDP."
     ],
     "scope": "later",
-    "status": "draft"
+    "status": "draft",
+    "draftReason": "N?m ngo?i ph?m vi: ph?i h?p WS v?i UDP. Đề không có qCode, kiểu trường Product và tên operation Order/order cần đối chiếu WSDL; không suy ra lớp từ TCP/UDP."
+  },
+  {
+    "id": "ws-data-jnp-1411",
+    "title": "Tổng các số nguyên trong danh sách",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-1411"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-1411"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "WS_DATA2"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-data",
+    "port": 2221,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Tổng các số nguyên trong danh sách",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "medium",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "later",
+    "status": "draft",
+    "draftReason": "Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-dataservice-tong-cac-so-trong-mang` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý."
+  },
+  {
+    "id": "ws-character-jnp-1422",
+    "title": "Xoay phải theo mã ASCII của ký tự đầu",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-1422"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-1422"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "WS_CHARACTER1"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-character",
+    "port": 2221,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Xoay phải theo mã ASCII của ký tự đầu",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "medium",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "later",
+    "status": "draft",
+    "draftReason": "Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-characterservice-xoay-vong-ky-tu` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý."
+  },
+  {
+    "id": "ws-character-jnp-1428",
+    "title": "Nhóm từ theo số nguyên âm và sắp theo từ điển",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-1428"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-1428"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "WS_CHARACTER2"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-character",
+    "port": 2221,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Nhóm từ theo số nguyên âm và sắp theo từ điển",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "medium",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "later",
+    "status": "draft",
+    "draftReason": "Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-characterservice-nhom-cac-tu-theo-cung-so-nguyen-am` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý."
+  },
+  {
+    "id": "ws-object-jnp-1433",
+    "title": "Sắp nhân viên theo ngày bắt đầu làm việc",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-1433"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-1433"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "WS_OBJECT1"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-object",
+    "port": 2221,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Sắp nhân viên theo ngày bắt đầu làm việc",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "medium",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "later",
+    "status": "draft",
+    "draftReason": "Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-objectservice-bai-toan-quan-ly-nhan-vien` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý."
+  },
+  {
+    "id": "ws-object-jnp-1439",
+    "title": "Lọc khách có tổng chi tiêu trên 5000 và ít nhất 5 giao dịch",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-1439"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-1439"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "WS_OBJECT2"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-object",
+    "port": 2221,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Lọc khách có tổng chi tiêu trên 5000 và ít nhất 5 giao dịch",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "medium",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "later",
+    "status": "draft",
+    "draftReason": "Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-objectservice-bai-toan-quan-ly-khach-hang-theo-dia-diem` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý."
+  },
+  {
+    "id": "tcp-byte-jnp-1511",
+    "title": "Tổng kiểm các byte không dấu theo modulo 256",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "Q1511"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-byte",
+    "port": 2206,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Tổng kiểm các byte không dấu theo modulo 256",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "medium",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+  },
+  {
+    "id": "tcp-data-jnp-1521",
+    "title": "Giá trị nhỏ nhất, lớn nhất và tổng",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "Q1521"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-data",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Giá trị nhỏ nhất, lớn nhất và tổng",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "medium",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+  },
+  {
+    "id": "tcp-data-jnp-1522",
+    "title": "Trung bình, phân vị 95 và số phần tử trên trung bình",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "Q1522"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-data",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Trung bình, phân vị 95 và số phần tử trên trung bình",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "hard",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+  },
+  {
+    "id": "tcp-char-jnp-1531",
+    "title": "Che email, số điện thoại và token",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "Q1531"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-char",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Che email, số điện thoại và token",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "medium",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+  },
+  {
+    "id": "tcp-object-jnp-1541",
+    "title": "Tính lại giá sau chiết khấu",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "Q1541"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-object",
+    "port": 2209,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Tính lại giá sau chiết khấu",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "hard",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+  },
+  {
+    "id": "tcp-object-jnp-1542",
+    "title": "Viết hoa mã và xếp loại GPA",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "Q1542"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-object",
+    "port": 2209,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Viết hoa mã và xếp loại GPA",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "hard",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+  },
+  {
+    "id": "tcp-byte-jnp-1811",
+    "title": "Tổng tại vị trí nguyên tố và XOR toàn dãy",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "Q1811"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-byte",
+    "port": 2206,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Tổng tại vị trí nguyên tố và XOR toàn dãy",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "hard",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+  },
+  {
+    "id": "tcp-data-jnp-1821",
+    "title": "Tổng doanh thu và nhóm có doanh thu cao nhất",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "Q1821"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-data",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Tổng doanh thu và nhóm có doanh thu cao nhất",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "hard",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+  },
+  {
+    "id": "tcp-data-jnp-1822",
+    "title": "Trung bình cắt biên và độ lệch chuẩn",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "Q1822"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-data",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Trung bình cắt biên và độ lệch chuẩn",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "hard",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+  },
+  {
+    "id": "tcp-char-jnp-1831",
+    "title": "Lọc giao dịch rủi ro cao",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "Q1831"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-char",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Lọc giao dịch rủi ro cao",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "hard",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+  },
+  {
+    "id": "tcp-char-jnp-1832",
+    "title": "Ba cụm hai từ phổ biến nhất",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "Q1832"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-char",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Ba cụm hai từ phổ biến nhất",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "hard",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+  },
+  {
+    "id": "tcp-object-jnp-1841",
+    "title": "Tính giá sau chiết khấu, thuế và phí",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "Q1841"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-object",
+    "port": 2209,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Tính giá sau chiết khấu, thuế và phí",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "hard",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+  },
+  {
+    "id": "tcp-object-jnp-1842",
+    "title": "Chuẩn hóa mã sinh viên và xếp loại GPA",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "Q1842"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-object",
+    "port": 2209,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Chuẩn hóa mã sinh viên và xếp loại GPA",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "hard",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+  },
+  {
+    "id": "rmi-data-jnp-1921",
+    "title": "Vị trí các đỉnh cục bộ",
+    "qcodes": [
+      "yXDW6AQR"
+    ],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "Q1921"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "Q1921"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "RMI_DATA1"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-data",
+    "port": 1099,
+    "service": "RMIDataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "int[]",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<Integer>",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Vị trí các đỉnh cục bộ",
+    "examples": [
+      {
+        "input": "[3,8,5,10,7]",
+        "output": "[2,4]"
+      }
+    ],
+    "knowledge": [],
+    "difficulty": "hard",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "later",
+    "status": "published"
+  },
+  {
+    "id": "rmi-data-jnp-1922",
+    "title": "Trung bình, độ lệch chuẩn và phân vị 95",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "Q1922"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "Q1922"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "RMI_DATA2"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-data",
+    "port": 1099,
+    "service": "RMIDataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Trung bình, độ lệch chuẩn và phân vị 95",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "rmi-data"
+    ],
+    "difficulty": "hard",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "later",
+    "status": "published"
+  },
+  {
+    "id": "rmi-object-jnp-1941",
+    "title": "Phân tầng xử lý SLA ticket",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "Q1941"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "Q1941"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "RMI_OBJECT1"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-object",
+    "port": 1099,
+    "service": "RMIObjectService",
+    "model": {
+      "class": "RMI.TicketSla",
+      "serialVersionUID": "20260517L",
+      "fields": [
+        [
+          "ticketId",
+          "String"
+        ],
+        [
+          "priority",
+          "String"
+        ],
+        [
+          "openedHoursAgo",
+          "int"
+        ],
+        [
+          "breached",
+          "boolean"
+        ],
+        [
+          "action",
+          "String"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestObject",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "RMI.TicketSla",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitObject",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "RMI.TicketSla",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Phân tầng xử lý SLA ticket",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "rmi-object"
+    ],
+    "difficulty": "hard",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "later",
+    "status": "published"
+  },
+  {
+    "id": "tcp-char-jnp-600",
+    "title": "Lọc tên miền .edu",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-600"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-600"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "TCP_CHARACTER1"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-char",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "line",
+        "name": "domains"
+      },
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "result"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Lọc tên miền .edu",
+    "examples": [],
+    "knowledge": [
+      "TCP",
+      "tcp-char"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "published"
+  },
+  {
+    "id": "tcp-byte-jnp-700",
+    "title": "Tổng dãy số phân tách bằng dấu gạch đứng",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-700"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-byte",
+    "port": 2206,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Tổng dãy số phân tách bằng dấu gạch đứng",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "easy",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server. Gần `tcp-1604-tong-cac-so` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý."
+  },
+  {
+    "id": "tcp-byte-jnp-704",
+    "title": "Dãy con tăng ngặt dài nhất không cần liên tiếp",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-704"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-byte",
+    "port": 2206,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Dãy con tăng ngặt dài nhất không cần liên tiếp",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "medium",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+  },
+  {
+    "id": "tcp-data-jnp-800",
+    "title": "Tổng và tích của hai số nguyên",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-800"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-800"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "TCP_DATA1"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-data",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "utf",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "int",
+        "name": "first"
+      },
+      {
+        "dir": "S->C",
+        "type": "int",
+        "name": "second"
+      },
+      {
+        "dir": "C->S",
+        "type": "int",
+        "name": "sum"
+      },
+      {
+        "dir": "C->S",
+        "type": "int",
+        "name": "product"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tổng và tích của hai số nguyên",
+    "examples": [],
+    "knowledge": [
+      "TCP",
+      "tcp-data"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "published"
+  },
+  {
+    "id": "tcp-object-jnp-917",
+    "title": "Khôi phục tên và số lượng laptop",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-917"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-917"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "TCP_OBJECT1"
+      },
+      {
+        "file": "sources/external/manhvu-CODE/README.md",
+        "ref": "4. TCP - Object Stream"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-object",
+    "port": 2209,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Khôi phục tên và số lượng laptop",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "easy",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server. Gần `tcp-2209-san-pham-khoi-phuc-ten-va-so-luong` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý."
+  },
+  {
+    "id": "tcp-object-jnp-918",
+    "title": "Chuẩn hóa thông tin khách hàng TCP.Customer",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-918"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-918"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "TCP_OBJECT2"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-object",
+    "port": 2209,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Chuẩn hóa thông tin khách hàng TCP.Customer",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "easy",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server. Gần `tcp-2209-khach-hang` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý."
+  },
+  {
+    "id": "ws-data-jnp-961",
+    "title": "Ghép dãy số thành số lớn nhất",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-961"
+      },
+      {
+        "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+        "ref": "JNP-961"
+      },
+      {
+        "file": "sources/external/nvbangg-DBPTIT/README.md",
+        "ref": "WS_DATA1"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-data",
+    "port": 2221,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Ghép dãy số thành số lớn nhất",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "medium",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "later",
+    "status": "draft",
+    "draftReason": "Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-dataservice-tim-so-lon-nhat` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý."
+  },
+  {
+    "id": "tcp-data-jnp-988",
+    "title": "Tổng, trung bình và phương sai của dãy số",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+        "ref": "JNP-988"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-data",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [],
+    "task": "Tổng, trung bình và phương sai của dãy số",
+    "examples": [],
+    "knowledge": [],
+    "difficulty": "hard",
+    "has_reference_solution": null,
+    "issues": [],
+    "scope": "v1",
+    "status": "draft",
+    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server. Gần `tcp-2206-phuong-sai` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý."
   }
 ]

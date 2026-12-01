@@ -40,7 +40,13 @@ class VerifyProblems {
                 boolean rpc = Set.of("RMI", "WS").contains(metadata.get("protocol")) || variant.startsWith("ws-") || variant.startsWith("rmi-");
                 if (!"v1".equals(metadata.get("scope")) && !(rpc && Files.isRegularFile(problem.resolve("flow.json")))) continue;
                 if (filter != null && !filter.equals(id) && !filter.equals(variant) && !(filter.equals("rpc") && rpc)) continue;
-                if (Files.isRegularFile(metadataPath)) metadata.putAll(object(read(metadataPath)));
+                Map<String,Object> previous = Files.isRegularFile(metadataPath) ? object(read(metadataPath)) : null;
+                if (previous != null) {
+                    var sources = new LinkedHashSet<Object>((List<?>) metadata.getOrDefault("sources", List.of()));
+                    metadata.putAll(previous);
+                    sources.addAll((List<?>) metadata.getOrDefault("sources", List.of()));
+                    metadata.put("sources", List.copyOf(sources));
+                }
                 var details = new StringBuilder();
                 String result;
                 try {
@@ -51,7 +57,10 @@ class VerifyProblems {
                     } else {
                         result = verify(problem, repeat, details);
                         savePublicFixtures(loader, problem);
-                        metadata.put("status", !rpc && ((List<?>) metadata.getOrDefault("issues", List.of())).isEmpty() ? "published" : "verified");
+                        boolean publish = "published".equals(metadata.get("status"))
+                                || Boolean.TRUE.equals(metadata.get("publishOnVerify"))
+                                || !rpc && ((List<?>) metadata.getOrDefault("issues", List.of())).isEmpty();
+                        metadata.put("status", publish ? "published" : "verified");
                     }
                 } catch (Exception error) {
                     failed = true;
@@ -59,12 +68,15 @@ class VerifyProblems {
                     metadata.put("status", "draft");
                 }
                 String status = (String) metadata.get("status");
-                if (status.equals("draft")) metadata.put("draftReason", result); else metadata.remove("draftReason");
+                if (status.equals("draft")) {
+                    if (Files.isDirectory(problem.resolve("solutions/reference"))) metadata.put("draftReason", result);
+                    else metadata.putIfAbsent("draftReason", result);
+                } else metadata.remove("draftReason");
                 totals.merge(status, 1, Integer::sum);
                 summary.append(row(id, variant, status, result));
                 report(metadata, result, details);
                 bank.add(metadata);
-                if (Files.isRegularFile(metadataPath)) Files.writeString(metadataPath, json(metadata) + "\n");
+                if (previous != null && !previous.equals(metadata)) Files.writeString(metadataPath, json(metadata) + "\n");
                 System.out.printf("%s: %s — %s%n", id, status, result);
             }
             if (bank.isEmpty()) throw new IllegalArgumentException("Không tìm thấy đề: " + filter);
@@ -108,6 +120,7 @@ class VerifyProblems {
     static Object snapshot(Object value) throws ReflectiveOperationException {
         if (value == null || value instanceof String || value instanceof Number || value instanceof Boolean) return value;
         if (value instanceof byte[] bytes) return Base64.getEncoder().encodeToString(bytes);
+        if (value instanceof int[] integers) return Arrays.stream(integers).boxed().toList();
         if (value instanceof Map<?,?> map) {
             var result = new TreeMap<String,Object>();
             for (var entry : map.entrySet()) result.put((String) entry.getKey(), snapshot(entry.getValue()));

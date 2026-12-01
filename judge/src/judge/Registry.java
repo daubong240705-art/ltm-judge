@@ -27,6 +27,8 @@ record Registry(String id, String variant, int port, ProblemSpec spec, Class<?> 
             case "tcp-2207-ma-hoa-caesar" -> new Registry(id, "tcp-data", 2207, new Tcp2207MaHoaCaesar(), null);
             case "tcp-2207-tung-xuc-xac" -> new Registry(id, "tcp-data", 2207, new Tcp2207TungXucXac(), null);
             case "tcp-2206-phuong-sai" -> new Registry(id, "tcp-data", 2206, new Tcp2206PhuongSai(), null);
+            case "tcp-char-jnp-600" -> new Registry(id, "tcp-char", 2208, new ExternalEduDomains(), null);
+            case "tcp-data-jnp-800" -> new Registry(id, "tcp-data", 2207, new ExternalSumProduct(), null);
             case "tcp-807-doi-chieu-va-bien-thien" -> new Registry(id, "tcp-data", 2207, new Tcp807DoiChieuVaBienThien(), null);
             case "tcp-2207-dao-nguoc-doan-dai-k" -> new Registry(id, "tcp-data", 2207, new Tcp2207DaoNguocDoanDaiK(), null);
             case "tcp-2207-he-co-so-8-va-16" -> new Registry(id, "tcp-data", 2207, new Tcp2207HeCoSo8Va16(), null);

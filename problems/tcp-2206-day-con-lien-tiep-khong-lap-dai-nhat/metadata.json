@@ -4,12 +4,7 @@
   "qcodes": [
     "HyHAk4P5"
   ],
-  "sources": [
-    {
-      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx",
-      "ref": "ĐỀ SỐ 5 [B21DCCN214] · Bài 1 · dòng 85"
-    }
-  ],
+  "sources": [{"file":"MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx","ref":"ĐỀ SỐ 5 [B21DCCN214] · Bài 1 · dòng 85"},{"file":"sources/external/dbpshit-client/master_jnp_questions_bank.json","ref":"JNP-705"}],
   "protocol": "TCP",
   "variant": "tcp-byte",
   "port": 2206,

@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"{\"name\":\"value762, item502\",\"group\":\"value539, item424\",\"score\":4,\"city\":\"value760, item346\",\"age\":58}"},"expected":{"result":"name: value762, item502, score: 4, age: 58; group: value539, item424, city: value760, item346"}},
+  {"ordinal":2,"input":{"input":"{\"age\":46,\"city\":\"value828, item947\",\"group\":\"value806, item229\"}"},"expected":{"result":"age: 46, group: value806, item229; city: value828, item947"}},
+  {"ordinal":3,"input":{"input":"{\"score\":9,\"country\":\"value686, item904\",\"group\":\"value672, item609\",\"age\":61,\"name\":\"value853, item78\"}"},"expected":{"result":"score: 9, group: value672, item609, name: value853, item78; country: value686, item904, age: 61"}},
+  {"ordinal":4,"input":{"input":"{\"group\":\"value731, item699\",\"age\":8,\"city\":\"value615, item290\",\"name\":\"value809, item820\"}"},"expected":{"result":"group: value731, item699, city: value615, item290; age: 8, name: value809, item820"}}
+]
