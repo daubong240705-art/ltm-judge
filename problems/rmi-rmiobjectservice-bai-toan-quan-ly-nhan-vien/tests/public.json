@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"baseSalary":24848.77,"experienceYears":6,"finalSalary":0.0,"id":"E8333","name":"Nguyen Van Nam"}},"expected":{"result":{"baseSalary":24848.77,"experienceYears":6,"finalSalary":28824.5732,"id":"E8333","name":"Nguyen Van Nam"}}},
+  {"ordinal":2,"input":{"input":{"baseSalary":13117.62,"experienceYears":3,"finalSalary":0.0,"id":"E3637","name":"Tran Thi Hoa"}},"expected":{"result":{"baseSalary":13117.62,"experienceYears":3,"finalSalary":14167.029600000002,"id":"E3637","name":"Tran Thi Hoa"}}},
+  {"ordinal":3,"input":{"input":{"baseSalary":22224.04,"experienceYears":11,"finalSalary":0.0,"id":"E2539","name":"Le Minh"}},"expected":{"result":{"baseSalary":22224.04,"experienceYears":11,"finalSalary":25557.646,"id":"E2539","name":"Le Minh"}}},
+  {"ordinal":4,"input":{"input":{"baseSalary":19306.24,"experienceYears":20,"finalSalary":0.0,"id":"E2346","name":"Nguyen Van Nam"}},"expected":{"result":{"baseSalary":19306.24,"experienceYears":20,"finalSalary":24711.987200000003,"id":"E2346","name":"Nguyen Van Nam"}}}
+]

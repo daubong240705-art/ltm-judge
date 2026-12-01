@@ -4391,8 +4391,7 @@
       "Phần gửi gọi nhầm Product; lớp được định nghĩa là ProductX."
     ],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Phần gửi gọi nhầm Product; lớp được định nghĩa là ProductX."
+    "status": "published"
   },
   {
     "id": "rmi-rmidataservice-phan-tu-lon-thu-k",
@@ -4671,8 +4670,7 @@
       "Đề viết “số chữ số của pageCount” nhưng ví dụ dùng giá trị 345; quy tắc đếm chữ của tiêu đề cần đối chiếu log."
     ],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Đề viết “số chữ số của pageCount” nhưng ví dụ dùng giá trị 345; quy tắc đếm chữ của tiêu đề cần đối chiếu log."
+    "status": "published"
   },
   {
     "id": "rmi-rmidataservice-doi-tien",
@@ -4951,8 +4949,7 @@
     "has_reference_solution": "RMI/B21DCCN012/QuanLyThuVien2.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmidataservice-liet-ke-so-nguyen-to",
@@ -5412,8 +5409,7 @@
     "has_reference_solution": "RMI/B21DCCN021/TDMT.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmidataservice-phan-tich-ra-thua-so-nguyen-to",
@@ -5618,8 +5614,7 @@
     "has_reference_solution": "RMI/B21DCCN023/QuanLySinhVien.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmidataservice-liet-ke-so-chinh-phuong",
@@ -5955,8 +5950,7 @@
       "Constructor đề ghi id int, nhưng danh sách thuộc tính và Java ghi String; ví dụ LCR1205 cũng không khớp quy tắc đầu/cuối của Charity Run."
     ],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Constructor đề ghi id int, nhưng danh sách thuộc tính và Java ghi String; ví dụ LCR1205 cũng không khớp quy tắc đầu/cuối của Charity Run."
+    "status": "published"
   },
   {
     "id": "rmi-rmicharacterservice-chuyen-doi-thap-phan-la-ma",
@@ -6234,8 +6228,7 @@
     "has_reference_solution": "RMI/B21DCCN038/QuanLyNhanVien.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmiobjectservice-quan-ly-ve-su-kien",
@@ -6315,8 +6308,7 @@
     "has_reference_solution": "RMI/B21DCCN048/QuanLySuKien.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmidataservice-sinh-to-hop",

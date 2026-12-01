@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"author":"Jane Austen","code":null,"id":"B8333","pageCount":989,"title":"Pride and Prejudice","yearPublished":1938}},"expected":{"result":{"author":"Jane Austen","code":"JA3819989","id":"B8333","pageCount":989,"title":"Pride and Prejudice","yearPublished":1938}}},
+  {"ordinal":2,"input":{"input":{"author":"Nguyen Van nAM","code":null,"id":"B9949","pageCount":1108,"title":"Network Programming","yearPublished":1855}},"expected":{"result":{"author":"Nguyen Van nAM","code":"NN55191108","id":"B9949","pageCount":1108,"title":"Network Programming","yearPublished":1855}}},
+  {"ordinal":3,"input":{"input":{"author":"Nguyen Van nAM","code":null,"id":"B2404","pageCount":119,"title":"Network Programming","yearPublished":1932}},"expected":{"result":{"author":"Nguyen Van nAM","code":"NN3219119","id":"B2404","pageCount":119,"title":"Network Programming","yearPublished":1932}}},
+  {"ordinal":4,"input":{"input":{"author":"Jane Austen","code":null,"id":"B319","pageCount":628,"title":"The Great Gatsby","yearPublished":1891}},"expected":{"result":{"author":"Jane Austen","code":"JA9116628","id":"B319","pageCount":628,"title":"The Great Gatsby","yearPublished":1891}}}
+]

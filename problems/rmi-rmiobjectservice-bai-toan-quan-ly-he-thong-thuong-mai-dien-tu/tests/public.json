@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"customerCode":"C470431","id":"O8333","orderCode":null,"orderDate":"2025-08-18","shippingType":"Standard"}},"expected":{"result":{"customerCode":"C470431","id":"O8333","orderCode":"ST4311808","orderDate":"2025-08-18","shippingType":"Standard"}}},
+  {"ordinal":2,"input":{"input":{"customerCode":"C901502","id":"O1762","orderCode":null,"orderDate":"2026-09-01","shippingType":"Economy"}},"expected":{"result":{"customerCode":"C901502","id":"O1762","orderCode":"EC5020109","orderDate":"2026-09-01","shippingType":"Economy"}}},
+  {"ordinal":3,"input":{"input":{"customerCode":"C422458","id":"O2346","orderCode":null,"orderDate":"2025-08-28","shippingType":"Express"}},"expected":{"result":{"customerCode":"C422458","id":"O2346","orderCode":"EX4582808","orderDate":"2025-08-28","shippingType":"Express"}}},
+  {"ordinal":4,"input":{"input":{"customerCode":"C110656","id":"O2455","orderCode":null,"orderDate":"2025-05-12","shippingType":"Standard"}},"expected":{"result":{"customerCode":"C110656","id":"O2455","orderCode":"ST6561205","orderDate":"2025-05-12","shippingType":"Standard"}}}
+]

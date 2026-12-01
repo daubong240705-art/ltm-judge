@@ -70,35 +70,35 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | rmi-rmidataservice-hoan-vi-ke-tiep | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-dem-so-lan-xuat-hien-1 | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-phan-tu-xuat-hien-it-lan-nhat | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmiobjectservice-san-pham-2 | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Phần gửi gọi nhầm Product; lớp được định nghĩa là ProductX. |
+| rmi-rmiobjectservice-san-pham-2 | rmi-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmidataservice-phan-tu-lon-thu-k | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-phep-xor-1 | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-chuyen-doi-he-bat-phan | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-1 | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Đề viết “số chữ số của pageCount” nhưng ví dụ dùng giá trị 345; quy tắc đếm chữ của tiêu đề cần đối chiếu log. |
+| rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-1 | rmi-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmidataservice-doi-tien | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-dem-so-lan-xuat-hien-2 | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-phep-xor-2 | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-2 | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-2 | rmi-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmidataservice-liet-ke-so-nguyen-to | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-chuyen-doi-la-ma-thap-phan | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-giai-ma | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmidataservice-phuong-sai-do-lech-chuan | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmidataservice-liet-ke-so-doi-xung | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-ma-hoa-vigenere | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmiobjectservice-bai-toan-quan-ly-he-thong-thuong-mai-dien-tu | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmiobjectservice-bai-toan-quan-ly-he-thong-thuong-mai-dien-tu | rmi-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmidataservice-phan-tich-ra-thua-so-nguyen-to | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-ma-hoa-caesar-1 | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmiobjectservice-bai-toan-quan-ly-sinh-vien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmiobjectservice-bai-toan-quan-ly-sinh-vien | rmi-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmidataservice-liet-ke-so-chinh-phuong | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-ma-hoa-caesar-2 | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-sap-xep-chan-le | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-ma-hoa-base64 | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmiobjectservice-to-chuc-su-kien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Constructor đề ghi id int, nhưng danh sách thuộc tính và Java ghi String; ví dụ LCR1205 cũng không khớp quy tắc đầu/cuối của Charity Run. |
+| rmi-rmiobjectservice-to-chuc-su-kien | rmi-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-chuyen-doi-thap-phan-la-ma | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-ma-hoa-hexa | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-nen-rle | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmiobjectservice-bai-toan-quan-ly-nhan-vien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
-| rmi-rmiobjectservice-quan-ly-ve-su-kien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmiobjectservice-bai-toan-quan-ly-nhan-vien | rmi-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| rmi-rmiobjectservice-quan-ly-ve-su-kien | rmi-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmidataservice-sinh-to-hop | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-ma-hoa-url | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-phan-tu-lon-thu-k | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
@@ -162,7 +162,7 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | ws-data-jnp-961 | ws-data | draft | Ngoài phạm vi 12b (`rmi-data`); chưa có bộ chấm WS ở cổng 2221. Gần `ws-dataservice-tim-so-lon-nhat` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
 | tcp-data-jnp-988 | tcp-data | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 
-**Tổng:** 97 published, 0 verified, 60 draft.
+**Tổng:** 105 published, 0 verified, 52 draft.
 
 ## Giai đoạn 12b — RMI Data
 
@@ -191,3 +191,13 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 - `python scripts/check_statements.py`: 94 đạt, 0 lỗi, 4 bỏ qua. `python scripts/check_flows.py`: 97/97 flow khớp schema.
 - CHƯA CHẠY `SelfTest` và `ExamServerTest` theo quy định chạy song song; để người kiểm tra chạy khi ghép. Không đối chiếu với máy chủ thi thật. Không có đề `rmi-byte` dùng 2221; Exam Server đã lấy cổng RPC từ catalog. Việc đưa các đề WS 2221 vào catalog và cập nhật Compose để lượt sau.
 - Tệp thay đổi: 3 thư mục đề trong `problems/`, 3 báo cáo tương ứng trong `docs/verify/`, `problems/_inventory.json`, `problems/_bank.json`, `judge/src/judge/RpcProblems.java` và báo cáo này.
+
+## Giai đoạn 12b — RMI Object
+
+- Xuất bản 8 đề: Sản phẩm 2, Thư viện 1 và 2, Thương mại điện tử, Sinh viên, Tổ chức sự kiện, Nhân viên và Vé sự kiện. Tổng cộng 10/10 đề `rmi-object` có thư mục `published`; không còn đề nháp trong phạm vi.
+- GIẢ ĐỊNH: Sản phẩm 2 gửi `ProductX`; Thư viện 1 tính `title.trim().length()` và đệm giá trị số trang, theo Java nguồn (`JA1319345`); Sinh viên viết hoa toàn bộ tên cuối theo ví dụ và Java nguồn, giữ đủ hai chữ số năm; Tổ chức sự kiện dùng `String id` và lấy chữ cuối của tên sự kiện (`LCN1205`).
+- `java judge/tools/VerifyProblems.java --only <id>`: cả 8 đề mới có lời giải chuẩn `AC` 10/10, hai lời giải sai nhận `Protocol Error` (`RPC_MISSING`) và `WA` (`VALUE`), lặp lại cùng seed. `java judge/tools/VerifyProblems.java --only rmi-object`: `Đã xét 10 đề: {published=10}`. Dùng thư viện JAX-WS có sẵn qua `JAXWS_LIB_DIR`.
+- `python scripts/check_statements.py`: 102 đạt, 0 lỗi, 4 bỏ qua. `python scripts/check_flows.py`: 105/105 flow khớp schema.
+- Tám model được đưa vào bộ lọc giải tuần tự qua registry của từng đề. Tất cả dùng cổng 1099; Exam Server đã chọn cổng RPC từ catalog, không có đề `rmi-object` nào cần 2221. Không sửa Compose.
+- CHƯA CHẠY `SelfTest` và `ExamServerTest` theo quy định chạy song song; người kiểm tra chạy khi ghép. Chưa đối chiếu với máy chủ thi thật; đề WS ở cổng 2221 nằm ngoài lượt này.
+- Tệp thay đổi: 8 thư mục đề trong `problems/`, 8 báo cáo trong `docs/verify/`, `problems/_inventory.json`, `problems/_bank.json`, `judge/src/judge/RpcProblems.java` và báo cáo này.

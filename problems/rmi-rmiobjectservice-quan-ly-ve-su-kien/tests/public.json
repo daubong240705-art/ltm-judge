@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"eventName":"Charity Concert","id":"T8333","saleDate":"18/08/2016","ticketCode":null}},"expected":{"result":{"eventName":"Charity Concert","id":"T8333","saleDate":"18/08/2016","ticketCode":"CT081893"}}},
+  {"ordinal":2,"input":{"input":{"eventName":"spring Festival","id":"T9949","saleDate":"05/08/2014","ticketCode":null}},"expected":{"result":{"eventName":"spring Festival","id":"T9949","saleDate":"05/08/2014","ticketCode":"SL080593"}}},
+  {"ordinal":3,"input":{"input":{"eventName":"spring Festival","id":"T2404","saleDate":"25/07/2016","ticketCode":null}},"expected":{"result":{"eventName":"spring Festival","id":"T2404","saleDate":"25/07/2016","ticketCode":"SL072593"}}},
+  {"ordinal":4,"input":{"input":{"eventName":"Network Day","id":"T319","saleDate":"13/12/2026","ticketCode":null}},"expected":{"result":{"eventName":"Network Day","id":"T319","saleDate":"13/12/2026","ticketCode":"NY121394"}}}
+]

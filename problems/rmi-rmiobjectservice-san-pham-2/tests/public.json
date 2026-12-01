@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"code":"SKU431","discount":0,"discountCode":"KM1X155Z","id":"P8333"}},"expected":{"result":{"code":"SKU431","discount":12,"discountCode":"KM1X155Z","id":"P8333"}}},
+  {"ordinal":2,"input":{"input":{"code":"SKU9949","discount":0,"discountCode":"KM6X502Z","id":"P3637"}},"expected":{"result":{"code":"SKU9949","discount":13,"discountCode":"KM6X502Z","id":"P3637"}}},
+  {"ordinal":3,"input":{"input":{"code":"SKU6424","discount":0,"discountCode":"KM1X760Z","id":"P2539"}},"expected":{"result":{"code":"SKU6424","discount":14,"discountCode":"KM1X760Z","id":"P2539"}}},
+  {"ordinal":4,"input":{"input":{"code":"SKU2458","discount":0,"discountCode":"KM4X319Z","id":"P2346"}},"expected":{"result":{"code":"SKU2458","discount":17,"discountCode":"KM4X319Z","id":"P2346"}}}
+]

@@ -39,6 +39,14 @@ final class RpcProblems {
             case "rmi-data-jnp-1922" -> new Registry(id, "rmi-data", 1099, new ExternalRmiStatistics(), null);
             case "rmi-object-jnp-1941" -> new Registry(id, "rmi-object", 1099, new ExternalRmiTicket(), RMI.TicketSla.class);
             case "rmi-rmiobjectservice-san-pham-1" -> new Registry(id, "rmi-object", 1099, new RmiProductSpec(), RMI.Product.class);
+            case "rmi-rmiobjectservice-bai-toan-quan-ly-he-thong-thuong-mai-dien-tu" -> new Registry(id, "rmi-object", 1099, new RmiOrderSpec(), RMI.Order.class);
+            case "rmi-rmiobjectservice-bai-toan-quan-ly-nhan-vien" -> new Registry(id, "rmi-object", 1099, new RmiEmployeeSpec(), RMI.Employee.class);
+            case "rmi-rmiobjectservice-bai-toan-quan-ly-sinh-vien" -> new Registry(id, "rmi-object", 1099, new RmiStudentSpec(), RMI.Student.class);
+            case "rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-1" -> new Registry(id, "rmi-object", 1099, new RmiBookSpec(), RMI.Book.class);
+            case "rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-2" -> new Registry(id, "rmi-object", 1099, new RmiBookXSpec(), RMI.BookX.class);
+            case "rmi-rmiobjectservice-quan-ly-ve-su-kien" -> new Registry(id, "rmi-object", 1099, new RmiTicketSpec(), RMI.Ticket.class);
+            case "rmi-rmiobjectservice-san-pham-2" -> new Registry(id, "rmi-object", 1099, new RmiProductXSpec(), RMI.ProductX.class);
+            case "rmi-rmiobjectservice-to-chuc-su-kien" -> new Registry(id, "rmi-object", 1099, new RmiEventSpec(), RMI.Event.class);
             case "ws-dataservice-phan-tu-lon-thu-k-va-nho-thu-k" -> new Registry(id, "ws-data", 8080, new SoapRankSpec(), null);
             case "ws-characterservice-sap-xep-chuoi-theo-so-nguyen-am" -> new Registry(id, "ws-character", 8080, new SoapVowelsSpec(), null);
             case "ws-objectservice-bai-toan-quan-ly-san-pham" -> new Registry(id, "ws-object", 8080, new SoapProductSpec(), null);
