@@ -54,7 +54,7 @@ for (const folder of (await readdir(root, { withFileTypes: true })).sort((left, 
   if (meta.id !== folder.name || !Number.isSafeInteger(version) || version < 1 || !['draft','verified','published'].includes(status) ||
       (difficulty !== null && !['easy','medium','hard'].includes(difficulty)) || !meta.title || !meta.variant ||
       !Number.isInteger(meta.port) || meta.port < 1 || meta.port > 65535 || !Array.isArray(meta.qcodes) ||
-      !meta.qcodes.length || !meta.qcodes.every(code => typeof code === 'string' && /^[A-Za-z0-9]{1,64}$/.test(code))) {
+      !meta.qcodes.every(code => typeof code === 'string' && /^[A-Za-z0-9]{1,64}$/.test(code))) {
     throw Error(`Metadata không hợp lệ: ${folder.name}`);
   }
   const flow = parse(await read(new URL('flow.json', directory)));
