@@ -1,1 +1,73 @@
-{"id":"tcp-2207-ma-hoa-caesar","title":"Mã hoá Caesar","qcodes":["doW5fnkq"],"sources":[{"file":"MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx","ref":"ĐỀ SỐ 1 [B21DCCN003] · Bài 1 · dòng 19"}],"protocol":"TCP","variant":"tcp-data","port":2207,"service":null,"model":null,"flow":[{"dir":"C->S","type":"utf","name":"identity","value":"studentCode;qCode"},{"dir":"S->C","type":"utf","name":"ciphertext"},{"dir":"S->C","type":"int","name":"shift"},{"dir":"C->S","type":"utf","name":"plaintext"},{"dir":"close"}],"task":"Giải mã Caesar bằng dịch lùi; giữ nguyên ký tự không phải chữ và bảo toàn hoa/thường.","examples":[],"knowledge":["Caesar","modulo"],"difficulty":"easy","has_reference_solution":"ThiTCP_2310/MaHoaCaesar.java","issues":["Mở đầu dùng A → D nhưng phần giải xác nhận dịch lùi. GIẢ ĐỊNH: bảng chữ cái ASCII."],"scope":"v1","status":"verified","version":"1","originalStatement":"[Mã câu hỏi (qCode): doW5fnkq]. Mật mã caesar, còn gọi là mật mã dịch chuyển, để giải mã thì mỗi ký tự nhận được sẽ được thay thế bằng một ký tự cách nó một đoạn s. Ví dụ: với s = 3 thì ký tự “A” sẽ được thay thế bằng ký tự “D”.\u000aMột chương trình server cho phép kết nối qua giao thức TCP tại cổng 2207 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng chương trình client tương tác với server trên, sử dụng các luồng byte (DataInputStream/DataOutputStream) để trao đổi thông tin theo thứ tự:\u000aGửi một chuỗi gồm mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;D68C93F7\"\u000aNhận lần lượt chuỗi đã bị mã hóa caesar và giá trị dịch chuyển s nguyên\u000aThực hiện giải mã ra thông điệp ban đầu và gửi lên Server\u000aĐóng kết nối và kết thúc chương trình.\u000aGiải: Lời giải đúng của bài này là:\u000aCác ký tự không phải là chữ thì giữ nguyên không thay đổi\u000aCác ký tự là chữ hoa, chữ thường thì được TRỪ LÙI tương ứng theo chữ cái đó","statement":"Kết nối TCP cổng 2207, gửi định danh `studentCode;qCode` (utf). Nhận `ciphertext` (utf). Nhận `shift` (int). Gửi `plaintext` (utf). Giải mã Caesar bằng dịch lùi; giữ nguyên ký tự không phải chữ và bảo toàn hoa/thường. Đóng kết nối sau khi gửi.","assumptions":["GIẢ ĐỊNH: Giải mã theo phần giải: dịch lùi trên bảng chữ cái ASCII."],"hints":["Gửi định danh rồi flush.","Đọc các trường theo đúng kiểu và thứ tự.","Giải mã Caesar bằng dịch lùi; giữ nguyên ký tự không phải chữ và bảo toàn hoa/thường.","Gửi kết quả theo đúng thứ tự rồi đóng socket."],"tests":{"public":4,"hidden":6}}
+{
+  "id": "tcp-2207-ma-hoa-caesar",
+  "title": "Mã hoá Caesar",
+  "qcodes": [
+    "doW5fnkq"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx",
+      "ref": "ĐỀ SỐ 1 [B21DCCN003] · Bài 1 · dòng 19"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-data",
+  "port": 2207,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "utf",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "utf",
+      "name": "ciphertext"
+    },
+    {
+      "dir": "S->C",
+      "type": "int",
+      "name": "shift"
+    },
+    {
+      "dir": "C->S",
+      "type": "utf",
+      "name": "plaintext"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Giải mã Caesar bằng dịch lùi; giữ nguyên ký tự không phải chữ và bảo toàn hoa/thường.",
+  "examples": [],
+  "knowledge": [
+    "Caesar",
+    "modulo"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": "ThiTCP_2310/MaHoaCaesar.java",
+  "issues": [
+    "Mở đầu dùng A → D nhưng phần giải xác nhận dịch lùi. GIẢ ĐỊNH: bảng chữ cái ASCII."
+  ],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "[Mã câu hỏi (qCode): doW5fnkq]. Mật mã caesar, còn gọi là mật mã dịch chuyển, để giải mã thì mỗi ký tự nhận được sẽ được thay thế bằng một ký tự cách nó một đoạn s. Ví dụ: với s = 3 thì ký tự “A” sẽ được thay thế bằng ký tự “D”.\nMột chương trình server cho phép kết nối qua giao thức TCP tại cổng 2207 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng chương trình client tương tác với server trên, sử dụng các luồng byte (DataInputStream/DataOutputStream) để trao đổi thông tin theo thứ tự:\nGửi một chuỗi gồm mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;D68C93F7\"\nNhận lần lượt chuỗi đã bị mã hóa caesar và giá trị dịch chuyển s nguyên\nThực hiện giải mã ra thông điệp ban đầu và gửi lên Server\nĐóng kết nối và kết thúc chương trình.\nGiải: Lời giải đúng của bài này là:\nCác ký tự không phải là chữ thì giữ nguyên không thay đổi\nCác ký tự là chữ hoa, chữ thường thì được TRỪ LÙI tương ứng theo chữ cái đó",
+  "statement": "Kết nối TCP cổng 2207, gửi định danh `studentCode;qCode` (utf). Nhận `ciphertext` (utf). Nhận `shift` (int). Gửi `plaintext` (utf). Giải mã Caesar bằng dịch lùi; giữ nguyên ký tự không phải chữ và bảo toàn hoa/thường. Đóng kết nối sau khi gửi.",
+  "assumptions": [
+    "GIẢ ĐỊNH: Giải mã theo phần giải: dịch lùi trên bảng chữ cái ASCII."
+  ],
+  "hints": [
+    "Gửi định danh rồi flush.",
+    "Đọc các trường theo đúng kiểu và thứ tự.",
+    "Giải mã Caesar bằng dịch lùi; giữ nguyên ký tự không phải chữ và bảo toàn hoa/thường.",
+    "Gửi kết quả theo đúng thứ tự rồi đóng socket."
+  ],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  }
+}

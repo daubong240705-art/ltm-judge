@@ -1,1 +1,101 @@
-{"id":"udp-2209-quan-ly-thong-tin-nhan-vien","title":"Quản lý thông tin nhân viên","qcodes":["ySsumsIE"],"sources":[{"file":"ĐỀ THI UDP BỔ SUNG (Tính đến ngày 24.10.2025).docx","ref":"Đề 1 – B21DCCN005 · Bài 4 · dòng 72"}],"protocol":"UDP","variant":"udp-object","port":2209,"service":null,"model":{"class":"UDP.Employee","serialVersionUID":"20261107L","fields":[["id","String"],["name","String"],["hireDate","String"],["salary","double"]]},"flow":[{"dir":"C->S","type":"datagram-text","name":"identity","value":";studentCode;qCode"},{"dir":"S->C","type":"datagram-object","name":"payload","requestIdBytes":8,"class":"UDP.Employee","requestId":"capture"},{"dir":"C->S","type":"datagram-object","name":"result","requestIdBytes":8,"class":"UDP.Employee","requestId":"echo"},{"dir":"close"}],"task":"Chuẩn hóa tên viết hoa đầu mỗi từ, định dạng lại hireDate yyyy-mm-dd thành dd/mm/yyyy và tăng salary x%.","examples":[{"input":"2023-07-15","output":"15/07/2023"}],"knowledge":["chuẩn hóa","phần trăm"],"difficulty":"medium","has_reference_solution":"UDP/B21DCCN005_HE/QuanLyTTNhanVien.java","issues":["Đề nói tổng chữ số năm sinh nhưng không có trường năm sinh. GIẢ ĐỊNH: lấy năm trong hireDate theo mã, cần xác nhận."],"scope":"v1","status":"verified","version":"1","originalStatement":"[Mã câu hỏi (qCode): ySsumsIE].  Một chương trình server cho phép giao tiếp qua giao thức UDP tại cổng 2209. Yêu cầu là xây dựng một chương trình client trao đổi thông tin với server theo kịch bản sau:\u000aĐối tượng trao đổi là thể hiện của lớp UDP.Employee được mô tả:\u000aTên đầy đủ lớp: UDP.Employee\u000aCác thuộc tính: id (String), name (String), salary (double), hireDate (String)\u000aHàm khởi tạo:\u000a        public Employee(String id, String name, double salary, String hireDate)\u000aTrường dữ liệu: private static final long serialVersionUID = 20261107L\u000aThực hiện:\u000aa. Gửi thông điệp là một chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng \";studentCode;qCode\". Ví dụ: \";B23DCCN006;ITleSdqV\"\u000ab. Nhận thông điệp chứa: 08 byte đầu chứa chuỗi requestId, các byte còn lại chứa một đối tượng là thể hiện của lớp Employee từ server. Trong đó, các thuộc tính id, name, salary và hireDate đã được thiết lập sẵn.\u000ac. Thực hiện:\u000a- Chuẩn hóa name: viết hoa chữ cái đầu của mỗi từ, ví dụ \"john doe\" thành \"John Doe\".\u000a- Tăng salary: tăng x% lương, với x bằng tổng các chữ số của năm sinh.\u000a- Chuyển đổi hireDate từ định dạng yyyy-mm-dd sang dd/mm/yyyy. Ví dụ: \"2023-07-15\" thành \"15/07/2023\".\u000a- Gửi lại đối tượng đã được chuẩn hóa về server với cấu trúc: 08 byte đầu chứa chuỗi requestId và các byte còn lại chứa đối tượng Employee đã được sửa đổi.\u000ad. Đóng socket và kết thúc chương trình.\u000a\u000aĐề 2 – B22DCCN007","statement":"Kết nối cổng 2209 bằng UDP. Gửi định danh, nhận đối tượng `UDP.Employee` rồi trả đối tượng cùng kiểu. Chuẩn hóa tên viết hoa đầu mỗi từ, định dạng lại hireDate yyyy-mm-dd thành dd/mm/yyyy và tăng salary x%. Giữ nguyên các trường không yêu cầu sửa.","tests":{"public":4,"hidden":6},"assumptions":["GIẢ ĐỊNH: Không có ngày sinh trong model; lấy tổng chữ số năm trong hireDate theo mã tham khảo."],"hints":["Dùng đúng lớp model và serialVersionUID.","Gửi định danh theo giao thức trước khi đọc đối tượng.","Tách 8 byte requestId và giữ nguyên khi gói phản hồi.","Chuẩn hóa tên viết hoa đầu mỗi từ, định dạng lại hireDate yyyy-mm-dd thành dd/mm/yyyy và tăng salary x%.","Gửi đối tượng đã cập nhật và giữ nguyên các trường còn lại."]}
+{
+  "id": "udp-2209-quan-ly-thong-tin-nhan-vien",
+  "title": "Quản lý thông tin nhân viên",
+  "qcodes": [
+    "ySsumsIE"
+  ],
+  "sources": [
+    {
+      "file": "ĐỀ THI UDP BỔ SUNG (Tính đến ngày 24.10.2025).docx",
+      "ref": "Đề 1 – B21DCCN005 · Bài 4 · dòng 72"
+    }
+  ],
+  "protocol": "UDP",
+  "variant": "udp-object",
+  "port": 2209,
+  "service": null,
+  "model": {
+    "class": "UDP.Employee",
+    "serialVersionUID": "20261107L",
+    "fields": [
+      [
+        "id",
+        "String"
+      ],
+      [
+        "name",
+        "String"
+      ],
+      [
+        "hireDate",
+        "String"
+      ],
+      [
+        "salary",
+        "double"
+      ]
+    ]
+  },
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "datagram-text",
+      "name": "identity",
+      "value": ";studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "datagram-object",
+      "name": "payload",
+      "requestIdBytes": 8,
+      "class": "UDP.Employee",
+      "requestId": "capture"
+    },
+    {
+      "dir": "C->S",
+      "type": "datagram-object",
+      "name": "result",
+      "requestIdBytes": 8,
+      "class": "UDP.Employee",
+      "requestId": "echo"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Chuẩn hóa tên viết hoa đầu mỗi từ, định dạng lại hireDate yyyy-mm-dd thành dd/mm/yyyy và tăng salary x%.",
+  "examples": [
+    {
+      "input": "2023-07-15",
+      "output": "15/07/2023"
+    }
+  ],
+  "knowledge": [
+    "chuẩn hóa",
+    "phần trăm"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": "UDP/B21DCCN005_HE/QuanLyTTNhanVien.java",
+  "issues": [
+    "Đề nói tổng chữ số năm sinh nhưng không có trường năm sinh. GIẢ ĐỊNH: lấy năm trong hireDate theo mã, cần xác nhận."
+  ],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "[Mã câu hỏi (qCode): ySsumsIE].  Một chương trình server cho phép giao tiếp qua giao thức UDP tại cổng 2209. Yêu cầu là xây dựng một chương trình client trao đổi thông tin với server theo kịch bản sau:\nĐối tượng trao đổi là thể hiện của lớp UDP.Employee được mô tả:\nTên đầy đủ lớp: UDP.Employee\nCác thuộc tính: id (String), name (String), salary (double), hireDate (String)\nHàm khởi tạo:\n        public Employee(String id, String name, double salary, String hireDate)\nTrường dữ liệu: private static final long serialVersionUID = 20261107L\nThực hiện:\na. Gửi thông điệp là một chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng \";studentCode;qCode\". Ví dụ: \";B23DCCN006;ITleSdqV\"\nb. Nhận thông điệp chứa: 08 byte đầu chứa chuỗi requestId, các byte còn lại chứa một đối tượng là thể hiện của lớp Employee từ server. Trong đó, các thuộc tính id, name, salary và hireDate đã được thiết lập sẵn.\nc. Thực hiện:\n- Chuẩn hóa name: viết hoa chữ cái đầu của mỗi từ, ví dụ \"john doe\" thành \"John Doe\".\n- Tăng salary: tăng x% lương, với x bằng tổng các chữ số của năm sinh.\n- Chuyển đổi hireDate từ định dạng yyyy-mm-dd sang dd/mm/yyyy. Ví dụ: \"2023-07-15\" thành \"15/07/2023\".\n- Gửi lại đối tượng đã được chuẩn hóa về server với cấu trúc: 08 byte đầu chứa chuỗi requestId và các byte còn lại chứa đối tượng Employee đã được sửa đổi.\nd. Đóng socket và kết thúc chương trình.\n\nĐề 2 – B22DCCN007",
+  "statement": "Kết nối cổng 2209 bằng UDP. Gửi định danh, nhận đối tượng `UDP.Employee` rồi trả đối tượng cùng kiểu. Chuẩn hóa tên viết hoa đầu mỗi từ, định dạng lại hireDate yyyy-mm-dd thành dd/mm/yyyy và tăng salary x%. Giữ nguyên các trường không yêu cầu sửa.",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [
+    "GIẢ ĐỊNH: Không có ngày sinh trong model; lấy tổng chữ số năm trong hireDate theo mã tham khảo."
+  ],
+  "hints": [
+    "Dùng đúng lớp model và serialVersionUID.",
+    "Gửi định danh theo giao thức trước khi đọc đối tượng.",
+    "Tách 8 byte requestId và giữ nguyên khi gói phản hồi.",
+    "Chuẩn hóa tên viết hoa đầu mỗi từ, định dạng lại hireDate yyyy-mm-dd thành dd/mm/yyyy và tăng salary x%.",
+    "Gửi đối tượng đã cập nhật và giữ nguyên các trường còn lại."
+  ]
+}

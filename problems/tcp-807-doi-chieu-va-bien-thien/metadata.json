@@ -1,1 +1,78 @@
-{"id":"tcp-807-doi-chieu-va-bien-thien","title":"Đổi chiều và biến thiên","qcodes":["oNGj55wV"],"sources":[{"file":"ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx","ref":"Acc 1. B21DCCN169 · Bài 1 · dòng 24"}],"protocol":"TCP","variant":"tcp-data","port":807,"service":null,"model":null,"flow":[{"dir":"C->S","type":"utf","name":"identity","value":"studentCode;qCode"},{"dir":"S->C","type":"utf","name":"numbers","format":"số nguyên cách nhau bằng dấu phẩy"},{"dir":"C->S","type":"int","name":"turns"},{"dir":"C->S","type":"int","name":"variation"},{"dir":"close"}],"task":"Đếm số lần chuyển tăng↔giảm và cộng trị tuyệt đối các hiệu kề nhau.","examples":[{"input":"1,3,2,5,4,7,6","output":"5;11"}],"knowledge":["duyệt mảng"],"difficulty":"medium","has_reference_solution":"ThiTCP_2310/B21DCCN169_HE/DoiChieuBienThien.java","issues":["Giữ 807 như đề dù mã dùng 2207. GIẢ ĐỊNH: hiệu 0 không tạo hướng mới."],"scope":"v1","status":"verified","version":"1","originalStatement":"[Mã câu hỏi (qCode): oNGj55wV].  Một chương trình server cho phép kết nối qua TCP tại cổng 807 (hỗ trợ thời gian liên lạc tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu xây dựng chương trình client thực hiện giao tiếp với server sử dụng luồng data (DataInputStream/DataOutputStream) để trao đổi thông tin theo thứ tự:\u000aa. Gửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\".\u000aVí dụ: \"B10DCCN002;B4C5D6E7\"\u000ab. Nhận chuỗi chứa mảng số nguyên từ server, các phần tử được phân tách bởi dấu phẩy \",\". Ví dụ: \"1,3,2,5,4,7,6\"\u000ac. Tính số lần đổi chiều và tổng độ biến thiên trong dãy số.\u000a- Đổi chiều: Khi dãy chuyển từ tăng sang giảm hoặc từ giảm sang tăng \u000a- Độ biến thiên: Tổng giá trị tuyệt đối của các hiệu số liên tiếp\u000aGửi lần lượt lên server: số nguyên đại diện cho số lần đổi chiều, sau đó là số nguyên đại diện cho tổng độ biến thiên. Ví dụ: Với mảng \"1,3,2,5,4,7,6\", số lần đổi chiều: 5 lần, Tổng độ biến thiên 11  Gửi lần lượt số nguyên 5 và 11 lên server.\u000ad. Đóng kết nối và kết thúc chương trình.","statement":"Kết nối TCP cổng 807, gửi định danh `studentCode;qCode` (utf). Nhận `numbers` (số nguyên cách nhau bằng dấu phẩy). Gửi `turns` (int). Gửi `variation` (int). Đếm số lần chuyển tăng↔giảm và cộng trị tuyệt đối các hiệu kề nhau. Đóng kết nối sau khi gửi.","assumptions":["GIẢ ĐỊNH: Giữ cổng 807 theo đề; hiệu bằng 0 không tạo hướng mới."],"hints":["Gửi định danh rồi flush.","Đọc các trường theo đúng kiểu và thứ tự.","Đếm số lần chuyển tăng↔giảm và cộng trị tuyệt đối các hiệu kề nhau.","Gửi kết quả theo đúng thứ tự rồi đóng socket."],"tests":{"public":4,"hidden":6}}
+{
+  "id": "tcp-807-doi-chieu-va-bien-thien",
+  "title": "Đổi chiều và biến thiên",
+  "qcodes": [
+    "oNGj55wV"
+  ],
+  "sources": [
+    {
+      "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
+      "ref": "Acc 1. B21DCCN169 · Bài 1 · dòng 24"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-data",
+  "port": 807,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "utf",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "utf",
+      "name": "numbers",
+      "format": "số nguyên cách nhau bằng dấu phẩy"
+    },
+    {
+      "dir": "C->S",
+      "type": "int",
+      "name": "turns"
+    },
+    {
+      "dir": "C->S",
+      "type": "int",
+      "name": "variation"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Đếm số lần chuyển tăng↔giảm và cộng trị tuyệt đối các hiệu kề nhau.",
+  "examples": [
+    {
+      "input": "1,3,2,5,4,7,6",
+      "output": "5;11"
+    }
+  ],
+  "knowledge": [
+    "duyệt mảng"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": "ThiTCP_2310/B21DCCN169_HE/DoiChieuBienThien.java",
+  "issues": [
+    "Giữ 807 như đề dù mã dùng 2207. GIẢ ĐỊNH: hiệu 0 không tạo hướng mới."
+  ],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "[Mã câu hỏi (qCode): oNGj55wV].  Một chương trình server cho phép kết nối qua TCP tại cổng 807 (hỗ trợ thời gian liên lạc tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu xây dựng chương trình client thực hiện giao tiếp với server sử dụng luồng data (DataInputStream/DataOutputStream) để trao đổi thông tin theo thứ tự:\na. Gửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\".\nVí dụ: \"B10DCCN002;B4C5D6E7\"\nb. Nhận chuỗi chứa mảng số nguyên từ server, các phần tử được phân tách bởi dấu phẩy \",\". Ví dụ: \"1,3,2,5,4,7,6\"\nc. Tính số lần đổi chiều và tổng độ biến thiên trong dãy số.\n- Đổi chiều: Khi dãy chuyển từ tăng sang giảm hoặc từ giảm sang tăng \n- Độ biến thiên: Tổng giá trị tuyệt đối của các hiệu số liên tiếp\nGửi lần lượt lên server: số nguyên đại diện cho số lần đổi chiều, sau đó là số nguyên đại diện cho tổng độ biến thiên. Ví dụ: Với mảng \"1,3,2,5,4,7,6\", số lần đổi chiều: 5 lần, Tổng độ biến thiên 11  Gửi lần lượt số nguyên 5 và 11 lên server.\nd. Đóng kết nối và kết thúc chương trình.",
+  "statement": "Kết nối TCP cổng 807, gửi định danh `studentCode;qCode` (utf). Nhận `numbers` (số nguyên cách nhau bằng dấu phẩy). Gửi `turns` (int). Gửi `variation` (int). Đếm số lần chuyển tăng↔giảm và cộng trị tuyệt đối các hiệu kề nhau. Đóng kết nối sau khi gửi.",
+  "assumptions": [
+    "GIẢ ĐỊNH: Giữ cổng 807 theo đề; hiệu bằng 0 không tạo hướng mới."
+  ],
+  "hints": [
+    "Gửi định danh rồi flush.",
+    "Đọc các trường theo đúng kiểu và thứ tự.",
+    "Đếm số lần chuyển tăng↔giảm và cộng trị tuyệt đối các hiệu kề nhau.",
+    "Gửi kết quả theo đúng thứ tự rồi đóng socket."
+  ],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  }
+}

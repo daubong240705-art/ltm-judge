@@ -1,1 +1,75 @@
-{"id":"tcp-2206-sap-xep-chan-le","title":"Sắp xếp chẵn lẻ","qcodes":["rMdCliDV"],"sources":[{"file":"TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf","ref":"ĐỀ SỐ 2[B21DCCN222] · Bài 1 · dòng 113"}],"protocol":"TCP","variant":"tcp-byte","port":2206,"service":null,"model":null,"flow":[{"dir":"C->S","type":"raw-text","name":"identity","value":"studentCode;qCode"},{"dir":"S->C","type":"raw-text","name":"numbers","format":"số nguyên cách nhau bằng dấu phẩy"},{"dir":"C->S","type":"raw-text","name":"result","format":"[chẵn tăng];[lẻ tăng], mục phân cách bằng dấu phẩy và khoảng trắng"},{"dir":"close"}],"task":"Tách nhóm chẵn/lẻ, sắp tăng mỗi nhóm rồi gửi chẵn trước.","examples":[{"input":"2,15,4,3,6,8,10,7,1","output":"[2, 4, 6, 8, 10];[1, 3, 7, 15]"}],"knowledge":["sắp xếp","chẵn lẻ"],"difficulty":"easy","has_reference_solution":"ThiTCP_2310/SapXepChanLe.java","issues":["Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."],"scope":"v1","status":"verified","version":"1","originalStatement":"[Mã câu hỏi (qCode): rMdCliDV].  M ột chương trình server cho phép k ết nối qua giao thức TCP \u000atại cổng 2206 (thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương \u000atrình client tương tác tới server ở trên sử dụng các luồng byte (InputStream/OutputStream) để trao \u000ađổi thông tin theo thứ tự: \u000aa. G ửi mã sinh viên và mã câu h ỏi theo đ ịnh d ạng \" studentCode;qCode\". Ví d ụ: \u000a\"B16DCCN999;A63D9404\". \u000ab. Nhận dữ liệu từ server là một chuỗi các số nguyên được sắp xếp ngẫu nhiên, các số được phân \u000atách nhau bởi ký tự \",\". Ví dụ: \"2,15,4,3,6,8,10,7,1\". \u000ac. Sắp xếp tăng dần các giá trị chẵn và sau đó tăng dần các giá trị lẻ trong dãy số. Ví dụ: \"[2, 4, 6, \u000a8, 10];[1, 3, 7, 15]\". Gửi chuỗi được sắp xếp này lên server. \u000ad. Đóng kết nối và kết thúc chương trình.","statement":"Kết nối TCP cổng 2206. Gửi `studentCode;qCode` dưới dạng byte UTF-8. Nhận số nguyên cách nhau bằng dấu phẩy. Tách nhóm chẵn/lẻ, sắp tăng mỗi nhóm rồi gửi chẵn trước. Gửi [chẵn tăng];[lẻ tăng], mục phân cách bằng dấu phẩy và khoảng trắng dưới dạng UTF-8 rồi đóng kết nối.","assumptions":["GIẢ ĐỊNH: Máy chủ mô phỏng đóng nửa ghi sau dữ liệu; client đọc đến EOF, vẫn ghi được phản hồi. Không thêm ký tự phân cách vào thông điệp."],"hints":["Gửi định danh trước khi đọc dữ liệu.","Đọc luồng byte đến EOF và giải mã UTF-8.","Tách nhóm chẵn/lẻ, sắp tăng mỗi nhóm rồi gửi chẵn trước.","Gửi đúng định dạng rồi đóng socket."],"tests":{"public":4,"hidden":6}}
+{
+  "id": "tcp-2206-sap-xep-chan-le",
+  "title": "Sắp xếp chẵn lẻ",
+  "qcodes": [
+    "rMdCliDV"
+  ],
+  "sources": [
+    {
+      "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+      "ref": "ĐỀ SỐ 2[B21DCCN222] · Bài 1 · dòng 113"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-byte",
+  "port": 2206,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "raw-text",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "raw-text",
+      "name": "numbers",
+      "format": "số nguyên cách nhau bằng dấu phẩy"
+    },
+    {
+      "dir": "C->S",
+      "type": "raw-text",
+      "name": "result",
+      "format": "[chẵn tăng];[lẻ tăng], mục phân cách bằng dấu phẩy và khoảng trắng"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Tách nhóm chẵn/lẻ, sắp tăng mỗi nhóm rồi gửi chẵn trước.",
+  "examples": [
+    {
+      "input": "2,15,4,3,6,8,10,7,1",
+      "output": "[2, 4, 6, 8, 10];[1, 3, 7, 15]"
+    }
+  ],
+  "knowledge": [
+    "sắp xếp",
+    "chẵn lẻ"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": "ThiTCP_2310/SapXepChanLe.java",
+  "issues": [
+    "Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."
+  ],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "[Mã câu hỏi (qCode): rMdCliDV].  M ột chương trình server cho phép k ết nối qua giao thức TCP \ntại cổng 2206 (thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương \ntrình client tương tác tới server ở trên sử dụng các luồng byte (InputStream/OutputStream) để trao \nđổi thông tin theo thứ tự: \na. G ửi mã sinh viên và mã câu h ỏi theo đ ịnh d ạng \" studentCode;qCode\". Ví d ụ: \n\"B16DCCN999;A63D9404\". \nb. Nhận dữ liệu từ server là một chuỗi các số nguyên được sắp xếp ngẫu nhiên, các số được phân \ntách nhau bởi ký tự \",\". Ví dụ: \"2,15,4,3,6,8,10,7,1\". \nc. Sắp xếp tăng dần các giá trị chẵn và sau đó tăng dần các giá trị lẻ trong dãy số. Ví dụ: \"[2, 4, 6, \n8, 10];[1, 3, 7, 15]\". Gửi chuỗi được sắp xếp này lên server. \nd. Đóng kết nối và kết thúc chương trình.",
+  "statement": "Kết nối TCP cổng 2206. Gửi `studentCode;qCode` dưới dạng byte UTF-8. Nhận số nguyên cách nhau bằng dấu phẩy. Tách nhóm chẵn/lẻ, sắp tăng mỗi nhóm rồi gửi chẵn trước. Gửi [chẵn tăng];[lẻ tăng], mục phân cách bằng dấu phẩy và khoảng trắng dưới dạng UTF-8 rồi đóng kết nối.",
+  "assumptions": [
+    "GIẢ ĐỊNH: Máy chủ mô phỏng đóng nửa ghi sau dữ liệu; client đọc đến EOF, vẫn ghi được phản hồi. Không thêm ký tự phân cách vào thông điệp."
+  ],
+  "hints": [
+    "Gửi định danh trước khi đọc dữ liệu.",
+    "Đọc luồng byte đến EOF và giải mã UTF-8.",
+    "Tách nhóm chẵn/lẻ, sắp tăng mỗi nhóm rồi gửi chẵn trước.",
+    "Gửi đúng định dạng rồi đóng socket."
+  ],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  }
+}

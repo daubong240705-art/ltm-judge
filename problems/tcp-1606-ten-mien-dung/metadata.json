@@ -1,1 +1,73 @@
-{"id":"tcp-1606-ten-mien-dung","title":"Tên miền đúng","qcodes":["n6Ag5dA"],"sources":[{"file":"MẪU ĐỀ ÔN BÀI KT 1 - TCP.pdf","ref":"Bài 4 · dòng 60"}],"protocol":"TCP","variant":"tcp-char","port":1606,"service":null,"model":null,"flow":[{"dir":"C->S","type":"line","name":"identity","value":"studentCode;qCode"},{"dir":"S->C","type":"line","name":"domains","format":"tên miền cách nhau bằng dấu phẩy"},{"dir":"C->S","type":"line","name":"result","format":"tên miền cách nhau bằng dấu phẩy và khoảng trắng"},{"dir":"close"}],"task":"Lọc tên miền kết thúc bằng .edu, giữ thứ tự.","examples":[{"input":"giHgWHwkLf0Rd0.io, I7jpjuRw13D.io, wXf6GP3KP.vn, MdpIzhxDVtTFTF.edu, TUHuMfn25chmw.vn, HHjE9.com, 4hJld2m2yiweto.vn, y2L4SQwH.vn, s2aUrZGdzS.com, 4hXfJe9giAA.edu","output":"MdpIzhxDVtTFTF.edu, 4hXfJe9giAA.edu"}],"knowledge":["lọc chuỗi"],"difficulty":"easy","has_reference_solution":"ThiThu/TenMienDung.java","issues":[],"scope":"v1","status":"published","version":"1","originalStatement":"Mã bài tập n6Ag5dA \u000aMột chương trình server t ại địa chỉ 172.188.19.218 cho phép k ết nối qua giao th ức TCP tại cổng \u000a1606 (hỗ trợ thời gian giao ti ếp tối đa cho m ỗi yêu cầu là 5s). Yêu c ầu là xây d ựng một chương \u000atrình client tương tác với server sử dụng các luồng byte (BufferedWriter/BufferedReader) theo kịch \u000abản sau:  \u000aa. Gửi một chuỗi gồm mã sinh viên và mã câu hỏi với định dạng \"MaSV;MaCauhoi\".  \u000aVí dụ: \"B20DCCN999;ABCDEF\" với ABCDEF là mã bài tập đã đề cập ở trên.  \u000ab. Nhận một chuỗi ngẫu nhiên là danh sách các một số tên miền từ server  \u000aVí dụ: giHgWHwkLf0Rd0.io, I7jpjuRw13D.io, wXf6GP3KP.vn, MdpIzhxDVtTFTF.edu, \u000aTUHuMfn25chmw.vn, HHjE9.com, 4hJld2m2yiweto.vn, y2L4SQwH.vn, \u000as2aUrZGdzS.com, 4hXfJe9giAA.edu  \u000ac. Tìm ki ếm các tên  miền .edu và g ửi lên server Ví d ụ: MdpIzhxDVtTFTF.edu, \u000a4hXfJe9giAA.edu \u000ad. Đóng kết nối và kết thúc chương trình.","statement":"Kết nối TCP cổng 1606, gửi định danh `studentCode;qCode` (line). Nhận `domains` (tên miền cách nhau bằng dấu phẩy). Gửi `result` (tên miền cách nhau bằng dấu phẩy và khoảng trắng). Lọc tên miền kết thúc bằng .edu, giữ thứ tự. Đóng kết nối sau khi gửi.","assumptions":[],"hints":["Gửi định danh rồi flush.","Đọc các trường theo đúng kiểu và thứ tự.","Lọc tên miền kết thúc bằng .edu, giữ thứ tự.","Gửi kết quả theo đúng thứ tự rồi đóng socket."],"tests":{"public":4,"hidden":6}}
+{
+  "id": "tcp-1606-ten-mien-dung",
+  "title": "Tên miền đúng",
+  "qcodes": [
+    "n6Ag5dA"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN BÀI KT 1 - TCP.pdf",
+      "ref": "Bài 4 · dòng 60"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-char",
+  "port": 1606,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "line",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "line",
+      "name": "domains",
+      "format": "tên miền cách nhau bằng dấu phẩy"
+    },
+    {
+      "dir": "C->S",
+      "type": "line",
+      "name": "result",
+      "format": "tên miền cách nhau bằng dấu phẩy và khoảng trắng"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Lọc tên miền kết thúc bằng .edu, giữ thứ tự.",
+  "examples": [
+    {
+      "input": "giHgWHwkLf0Rd0.io, I7jpjuRw13D.io, wXf6GP3KP.vn, MdpIzhxDVtTFTF.edu, TUHuMfn25chmw.vn, HHjE9.com, 4hJld2m2yiweto.vn, y2L4SQwH.vn, s2aUrZGdzS.com, 4hXfJe9giAA.edu",
+      "output": "MdpIzhxDVtTFTF.edu, 4hXfJe9giAA.edu"
+    }
+  ],
+  "knowledge": [
+    "lọc chuỗi"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": "ThiThu/TenMienDung.java",
+  "issues": [],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "Mã bài tập n6Ag5dA \nMột chương trình server t ại địa chỉ 172.188.19.218 cho phép k ết nối qua giao th ức TCP tại cổng \n1606 (hỗ trợ thời gian giao ti ếp tối đa cho m ỗi yêu cầu là 5s). Yêu c ầu là xây d ựng một chương \ntrình client tương tác với server sử dụng các luồng byte (BufferedWriter/BufferedReader) theo kịch \nbản sau:  \na. Gửi một chuỗi gồm mã sinh viên và mã câu hỏi với định dạng \"MaSV;MaCauhoi\".  \nVí dụ: \"B20DCCN999;ABCDEF\" với ABCDEF là mã bài tập đã đề cập ở trên.  \nb. Nhận một chuỗi ngẫu nhiên là danh sách các một số tên miền từ server  \nVí dụ: giHgWHwkLf0Rd0.io, I7jpjuRw13D.io, wXf6GP3KP.vn, MdpIzhxDVtTFTF.edu, \nTUHuMfn25chmw.vn, HHjE9.com, 4hJld2m2yiweto.vn, y2L4SQwH.vn, \ns2aUrZGdzS.com, 4hXfJe9giAA.edu  \nc. Tìm ki ếm các tên  miền .edu và g ửi lên server Ví d ụ: MdpIzhxDVtTFTF.edu, \n4hXfJe9giAA.edu \nd. Đóng kết nối và kết thúc chương trình.",
+  "statement": "Kết nối TCP cổng 1606, gửi định danh `studentCode;qCode` (line). Nhận `domains` (tên miền cách nhau bằng dấu phẩy). Gửi `result` (tên miền cách nhau bằng dấu phẩy và khoảng trắng). Lọc tên miền kết thúc bằng .edu, giữ thứ tự. Đóng kết nối sau khi gửi.",
+  "assumptions": [],
+  "hints": [
+    "Gửi định danh rồi flush.",
+    "Đọc các trường theo đúng kiểu và thứ tự.",
+    "Lọc tên miền kết thúc bằng .edu, giữ thứ tự.",
+    "Gửi kết quả theo đúng thứ tự rồi đóng socket."
+  ],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "ips": [
+    "172.188.19.218"
+  ]
+}

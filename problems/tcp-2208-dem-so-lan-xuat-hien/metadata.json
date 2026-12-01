@@ -1,1 +1,73 @@
-{"id":"tcp-2208-dem-so-lan-xuat-hien","title":"Đếm số lần xuất hiện","qcodes":["CVkVQheX"],"sources":[{"file":"TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf","ref":"ĐỀ SỐ 2[B21DCCN222] · Bài 2 · dòng 126"}],"protocol":"TCP","variant":"tcp-char","port":2208,"service":null,"model":null,"flow":[{"dir":"C->S","type":"line","name":"identity","value":"studentCode;qCode"},{"dir":"S->C","type":"line","name":"input"},{"dir":"C->S","type":"line","name":"result","format":"chữHoặcSố:tầnSuất, có dấu phẩy cuối"},{"dir":"close"}],"task":"Liệt kê chữ và số lặp hơn một lần, phân biệt hoa/thường, kèm tần suất.","examples":[{"input":"dgUOo ch2k22ldsOo","output":"d:2,O:2,o:2,2:3,"}],"knowledge":["đếm tần suất"],"difficulty":"easy","has_reference_solution":"ThiTCP_2310/Dem.java","issues":["GIẢ ĐỊNH: xuất theo thứ tự xuất hiện đầu tiên như ví dụ."],"scope":"v1","status":"verified","version":"1","originalStatement":"[Mã câu hỏi (qCode): CVkVQheX].  Một chương trình server cho phép kết nối qua giao thức TCP \u000atại cổng 2208 (hỗ trợ thời gian giao ti ếp tối đa cho m ỗi yêu cầu là 5s). Yêu c ầu là xây d ựng một \u000achương trình client tương tác với server sử dụng các luồng byte (BufferedWriter/BufferedReader) \u000atheo kịch bản sau:  \u000aa. Gửi một chuỗi gồm mã sinh viên và mã câu hỏi với định dạng \"studentCode;qCode\". Ví dụ: \u000a\"B15DCCN999;BAA62945\" \u000ab. Nhận một chuỗi ngẫu nhiên từ server \u000aVí dụ: dgUOo ch2k22ldsOo \u000ac. Liệt kê các ký t ự (là chữ hoặc số) xuất hiện nhiều hơn một lần trong chu ỗi và số lần xuất \u000ahiện của chúng và gửi lên server \u000aVí dụ: d:2,O:2,o:2,2:3, \u000ad. Đóng kết nối và kết thúc chương trình.","statement":"Kết nối TCP cổng 2208, gửi định danh `studentCode;qCode` (line). Nhận `input` (line). Gửi `result` (chữHoặcSố:tầnSuất, có dấu phẩy cuối). Liệt kê chữ và số lặp hơn một lần, phân biệt hoa/thường, kèm tần suất. Đóng kết nối sau khi gửi.","assumptions":["GIẢ ĐỊNH: Xuất theo thứ tự xuất hiện đầu tiên và có dấu phẩy cuối theo ví dụ."],"hints":["Gửi định danh rồi flush.","Đọc các trường theo đúng kiểu và thứ tự.","Liệt kê chữ và số lặp hơn một lần, phân biệt hoa/thường, kèm tần suất.","Gửi kết quả theo đúng thứ tự rồi đóng socket."],"tests":{"public":4,"hidden":6}}
+{
+  "id": "tcp-2208-dem-so-lan-xuat-hien",
+  "title": "Đếm số lần xuất hiện",
+  "qcodes": [
+    "CVkVQheX"
+  ],
+  "sources": [
+    {
+      "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+      "ref": "ĐỀ SỐ 2[B21DCCN222] · Bài 2 · dòng 126"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-char",
+  "port": 2208,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "line",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "line",
+      "name": "input"
+    },
+    {
+      "dir": "C->S",
+      "type": "line",
+      "name": "result",
+      "format": "chữHoặcSố:tầnSuất, có dấu phẩy cuối"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Liệt kê chữ và số lặp hơn một lần, phân biệt hoa/thường, kèm tần suất.",
+  "examples": [
+    {
+      "input": "dgUOo ch2k22ldsOo",
+      "output": "d:2,O:2,o:2,2:3,"
+    }
+  ],
+  "knowledge": [
+    "đếm tần suất"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": "ThiTCP_2310/Dem.java",
+  "issues": [
+    "GIẢ ĐỊNH: xuất theo thứ tự xuất hiện đầu tiên như ví dụ."
+  ],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "[Mã câu hỏi (qCode): CVkVQheX].  Một chương trình server cho phép kết nối qua giao thức TCP \ntại cổng 2208 (hỗ trợ thời gian giao ti ếp tối đa cho m ỗi yêu cầu là 5s). Yêu c ầu là xây d ựng một \nchương trình client tương tác với server sử dụng các luồng byte (BufferedWriter/BufferedReader) \ntheo kịch bản sau:  \na. Gửi một chuỗi gồm mã sinh viên và mã câu hỏi với định dạng \"studentCode;qCode\". Ví dụ: \n\"B15DCCN999;BAA62945\" \nb. Nhận một chuỗi ngẫu nhiên từ server \nVí dụ: dgUOo ch2k22ldsOo \nc. Liệt kê các ký t ự (là chữ hoặc số) xuất hiện nhiều hơn một lần trong chu ỗi và số lần xuất \nhiện của chúng và gửi lên server \nVí dụ: d:2,O:2,o:2,2:3, \nd. Đóng kết nối và kết thúc chương trình.",
+  "statement": "Kết nối TCP cổng 2208, gửi định danh `studentCode;qCode` (line). Nhận `input` (line). Gửi `result` (chữHoặcSố:tầnSuất, có dấu phẩy cuối). Liệt kê chữ và số lặp hơn một lần, phân biệt hoa/thường, kèm tần suất. Đóng kết nối sau khi gửi.",
+  "assumptions": [
+    "GIẢ ĐỊNH: Xuất theo thứ tự xuất hiện đầu tiên và có dấu phẩy cuối theo ví dụ."
+  ],
+  "hints": [
+    "Gửi định danh rồi flush.",
+    "Đọc các trường theo đúng kiểu và thứ tự.",
+    "Liệt kê chữ và số lặp hơn một lần, phân biệt hoa/thường, kèm tần suất.",
+    "Gửi kết quả theo đúng thứ tự rồi đóng socket."
+  ],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  }
+}

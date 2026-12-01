@@ -1,1 +1,76 @@
-{"id":"tcp-2206-vi-tri-can-bang-tong","title":"Vị trí cân bằng tổng","qcodes":["zmNHK0Y7"],"sources":[{"file":"ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx","ref":"Acc 1. B21DCCN169 · Bài 5 · dòng 63"}],"protocol":"TCP","variant":"tcp-byte","port":2206,"service":null,"model":null,"flow":[{"dir":"C->S","type":"raw-text","name":"identity","value":"studentCode;qCode"},{"dir":"S->C","type":"raw-text","name":"numbers","format":"số nguyên cách nhau bằng dấu phẩy"},{"dir":"C->S","type":"raw-text","name":"result","format":"index,leftSum,rightSum,difference"},{"dir":"close"}],"task":"Tìm chỉ số từ 0 có độ lệch tuyệt đối nhỏ nhất giữa hai tổng hai bên, không tính phần tử ở chỉ số đó.","examples":[{"input":"3,7,2,5,8,1","output":"3,12,9,3"}],"knowledge":["tổng tiền tố"],"difficulty":"medium","has_reference_solution":"ThiTCP_2310/B21DCCN169_HE/ViTriCanBang.java","issues":["GIẢ ĐỊNH: chỉ sinh nghiệm duy nhất đến khi chốt quy tắc hòa.","Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."],"scope":"v1","status":"verified","version":"1","originalStatement":"[Mã câu hỏi (qCode): zmNHK0Y7].  Một chương trình server hỗ trợ kết nối qua giao thức TCP tại cổng 2206 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu xây dựng chương trình client thực hiện kết nối tới server sử dụng luồng byte dữ liệu (InputStream/OutputStream) để trao đổi thông tin theo thứ tự:\u000aa. Gửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\".\u000aVí dụ: \"B16DCCN999;E56FAB67\"\u000ab. Nhận dữ liệu từ server là một chuỗi các số nguyên được phân tách bởi ký tự \",\".\u000aVí dụ: \" 3,7,2,5,8,1\"\u000ac. Tìm vị trí mà độ lệch của tổng bên trái và tổng bên phải là nhỏ nhất -> Gửi lên server vị trí đó, tổng trái, tổng phải và độ lệch. Ví dụ: với dãy \" 3,7,2,5,8,1\", vị trí 3 có độ lệch nhỏ nhất = 3 → Kết quả gửi server: \"3,12,9,3\"\u000ad. Đóng kết nối và kết thúc chương trình.\u000aCharacter Stream","statement":"Kết nối TCP cổng 2206. Gửi `studentCode;qCode` dưới dạng byte UTF-8. Nhận số nguyên cách nhau bằng dấu phẩy. Tìm chỉ số từ 0 có độ lệch tuyệt đối nhỏ nhất giữa hai tổng hai bên, không tính phần tử ở chỉ số đó. Gửi index,leftSum,rightSum,difference dưới dạng UTF-8 rồi đóng kết nối.","assumptions":["GIẢ ĐỊNH: Máy chủ mô phỏng đóng nửa ghi sau dữ liệu; client đọc đến EOF, vẫn ghi được phản hồi. Không thêm ký tự phân cách vào thông điệp.","GIẢ ĐỊNH: Chỉ sinh dãy có đúng một vị trí tối ưu."],"hints":["Gửi định danh trước khi đọc dữ liệu.","Đọc luồng byte đến EOF và giải mã UTF-8.","Tìm chỉ số từ 0 có độ lệch tuyệt đối nhỏ nhất giữa hai tổng hai bên, không tính phần tử ở chỉ số đó.","Gửi đúng định dạng rồi đóng socket."],"tests":{"public":4,"hidden":6}}
+{
+  "id": "tcp-2206-vi-tri-can-bang-tong",
+  "title": "Vị trí cân bằng tổng",
+  "qcodes": [
+    "zmNHK0Y7"
+  ],
+  "sources": [
+    {
+      "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
+      "ref": "Acc 1. B21DCCN169 · Bài 5 · dòng 63"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-byte",
+  "port": 2206,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "raw-text",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "raw-text",
+      "name": "numbers",
+      "format": "số nguyên cách nhau bằng dấu phẩy"
+    },
+    {
+      "dir": "C->S",
+      "type": "raw-text",
+      "name": "result",
+      "format": "index,leftSum,rightSum,difference"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Tìm chỉ số từ 0 có độ lệch tuyệt đối nhỏ nhất giữa hai tổng hai bên, không tính phần tử ở chỉ số đó.",
+  "examples": [
+    {
+      "input": "3,7,2,5,8,1",
+      "output": "3,12,9,3"
+    }
+  ],
+  "knowledge": [
+    "tổng tiền tố"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": "ThiTCP_2310/B21DCCN169_HE/ViTriCanBang.java",
+  "issues": [
+    "GIẢ ĐỊNH: chỉ sinh nghiệm duy nhất đến khi chốt quy tắc hòa.",
+    "Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."
+  ],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "[Mã câu hỏi (qCode): zmNHK0Y7].  Một chương trình server hỗ trợ kết nối qua giao thức TCP tại cổng 2206 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu xây dựng chương trình client thực hiện kết nối tới server sử dụng luồng byte dữ liệu (InputStream/OutputStream) để trao đổi thông tin theo thứ tự:\na. Gửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\".\nVí dụ: \"B16DCCN999;E56FAB67\"\nb. Nhận dữ liệu từ server là một chuỗi các số nguyên được phân tách bởi ký tự \",\".\nVí dụ: \" 3,7,2,5,8,1\"\nc. Tìm vị trí mà độ lệch của tổng bên trái và tổng bên phải là nhỏ nhất -> Gửi lên server vị trí đó, tổng trái, tổng phải và độ lệch. Ví dụ: với dãy \" 3,7,2,5,8,1\", vị trí 3 có độ lệch nhỏ nhất = 3 → Kết quả gửi server: \"3,12,9,3\"\nd. Đóng kết nối và kết thúc chương trình.\nCharacter Stream",
+  "statement": "Kết nối TCP cổng 2206. Gửi `studentCode;qCode` dưới dạng byte UTF-8. Nhận số nguyên cách nhau bằng dấu phẩy. Tìm chỉ số từ 0 có độ lệch tuyệt đối nhỏ nhất giữa hai tổng hai bên, không tính phần tử ở chỉ số đó. Gửi index,leftSum,rightSum,difference dưới dạng UTF-8 rồi đóng kết nối.",
+  "assumptions": [
+    "GIẢ ĐỊNH: Máy chủ mô phỏng đóng nửa ghi sau dữ liệu; client đọc đến EOF, vẫn ghi được phản hồi. Không thêm ký tự phân cách vào thông điệp.",
+    "GIẢ ĐỊNH: Chỉ sinh dãy có đúng một vị trí tối ưu."
+  ],
+  "hints": [
+    "Gửi định danh trước khi đọc dữ liệu.",
+    "Đọc luồng byte đến EOF và giải mã UTF-8.",
+    "Tìm chỉ số từ 0 có độ lệch tuyệt đối nhỏ nhất giữa hai tổng hai bên, không tính phần tử ở chỉ số đó.",
+    "Gửi đúng định dạng rồi đóng socket."
+  ],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  }
+}

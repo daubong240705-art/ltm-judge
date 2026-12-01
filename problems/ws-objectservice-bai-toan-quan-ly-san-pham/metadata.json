@@ -1,1 +1,90 @@
-{"id":"ws-objectservice-bai-toan-quan-ly-san-pham","title":"Bài toán quản lý sản phẩm","qcodes":["itT8hvxF"],"sources":[{"file":"MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx","ref":"ĐỀ SỐ 2 [B21DCCN002] · Bài 3 · dòng 48"}],"protocol":"WS","variant":"ws-object","port":8080,"service":"ObjectService","model":{"class":"vn.medianews.ProductY","serialVersionUID":null,"fields":[["price","float"],["taxRate","float"],["discount","float"],["finalPrice","float"]]},"flow":[{"dir":"S->C","type":"rpc-return","name":"input","method":"requestProductY","args":["studentCode","qCode"],"javaType":"ProductY"},{"dir":"C->S","type":"rpc-submit","name":"result","method":"submitProductY","args":["studentCode","qCode","result"],"javaType":"ProductY"},{"dir":"close"}],"task":"Gán finalPrice = price × (1 + taxRate/100) × (1 − discount/100).","examples":[{"input":"100;10;5","output":"104.5"}],"knowledge":["SOAP","Object"],"difficulty":"medium","has_reference_solution":"WebService/B21DCCN002/QuanLySanPham.java","issues":[],"scope":"later","status":"verified","assumptions":["GIẢ ĐỊNH: Chấp nhận sai số tuyệt đối 0,001 do model gốc dùng float."],"ips":["203.162.10.109"],"version":1}
+{
+  "id": "ws-objectservice-bai-toan-quan-ly-san-pham",
+  "title": "Bài toán quản lý sản phẩm",
+  "qcodes": [
+    "itT8hvxF"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+      "ref": "ĐỀ SỐ 2 [B21DCCN002] · Bài 3 · dòng 48"
+    }
+  ],
+  "protocol": "WS",
+  "variant": "ws-object",
+  "port": 8080,
+  "service": "ObjectService",
+  "model": {
+    "class": "vn.medianews.ProductY",
+    "serialVersionUID": null,
+    "fields": [
+      [
+        "price",
+        "float"
+      ],
+      [
+        "taxRate",
+        "float"
+      ],
+      [
+        "discount",
+        "float"
+      ],
+      [
+        "finalPrice",
+        "float"
+      ]
+    ]
+  },
+  "flow": [
+    {
+      "dir": "S->C",
+      "type": "rpc-return",
+      "name": "input",
+      "method": "requestProductY",
+      "args": [
+        "studentCode",
+        "qCode"
+      ],
+      "javaType": "ProductY"
+    },
+    {
+      "dir": "C->S",
+      "type": "rpc-submit",
+      "name": "result",
+      "method": "submitProductY",
+      "args": [
+        "studentCode",
+        "qCode",
+        "result"
+      ],
+      "javaType": "ProductY"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Gán finalPrice = price × (1 + taxRate/100) × (1 − discount/100).",
+  "examples": [
+    {
+      "input": "100;10;5",
+      "output": "104.5"
+    }
+  ],
+  "knowledge": [
+    "SOAP",
+    "Object"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": "WebService/B21DCCN002/QuanLySanPham.java",
+  "issues": [],
+  "scope": "later",
+  "status": "published",
+  "assumptions": [
+    "GIẢ ĐỊNH: Chấp nhận sai số tuyệt đối 0,001 do model gốc dùng float."
+  ],
+  "ips": [
+    "203.162.10.109"
+  ],
+  "version": 1
+}

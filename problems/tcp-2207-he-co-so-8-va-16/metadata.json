@@ -1,1 +1,73 @@
-{"id":"tcp-2207-he-co-so-8-va-16","title":"Hệ cơ số 8 và 16","qcodes":["0LTGyX4p"],"sources":[{"file":"ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx","ref":"Acc2. B21DCCN377 · Bài 1 · dòng 97"}],"protocol":"TCP","variant":"tcp-data","port":2207,"service":null,"model":null,"flow":[{"dir":"C->S","type":"utf","name":"identity","value":"studentCode;qCode"},{"dir":"S->C","type":"int","name":"number"},{"dir":"C->S","type":"utf","name":"result","format":"octal;HEX"},{"dir":"close"}],"task":"Đổi sang bát phân và hex viết hoa.","examples":[{"input":"255","output":"377;FF"}],"knowledge":["hệ cơ số"],"difficulty":"easy","has_reference_solution":"ThiTCP_2310/B21DCCN377_HE/HeCoSo8.java","issues":["“Gửi lần lượt” mơ hồ. GIẢ ĐỊNH: một UTF ghép dấu chấm phẩy theo ví dụ và mã."],"scope":"v1","status":"verified","version":"1","originalStatement":"[Mã câu hỏi (qCode): 0LTGyX4p].  Một chương trình server cho phép kết nối qua TCP tại cổng 2207 (hỗ trợ thời gian liên lạc tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu xây dựng chương trình client thực hiện giao tiếp với server sử dụng luồng data (DataInputStream/DataOutputStream) để trao đổi thông tin theo thứ tự:\u000aa. Gửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\".\u000aVí dụ: \"B10DCCN001;A1B2C3D4\"\u000ab. Nhận một số nguyên hệ thập phân từ server. Ví dụ: 255\u000ac. Chuyển đổi số nguyên nhận được sang hai hệ cơ số 8 và 16. Gửi lần lượt chuỗi kết quả lên server. Ví dụ: Với số 255 hệ thập phân, kết quả gửi lên sẽ là một chuỗi dạng “377;FF”\u000ad. Đóng kết nối và kết thúc chương trình.\u000aAcc 3. B22DCCN007","statement":"Kết nối TCP cổng 2207, gửi định danh `studentCode;qCode` (utf). Nhận `number` (int). Gửi `result` (octal;HEX). Đổi sang bát phân và hex viết hoa. Đóng kết nối sau khi gửi.","assumptions":["GIẢ ĐỊNH: Một UTF chứa hai biểu diễn, phân tách bằng dấu chấm phẩy theo ví dụ và mã."],"hints":["Gửi định danh rồi flush.","Đọc các trường theo đúng kiểu và thứ tự.","Đổi sang bát phân và hex viết hoa.","Gửi kết quả theo đúng thứ tự rồi đóng socket."],"tests":{"public":4,"hidden":6}}
+{
+  "id": "tcp-2207-he-co-so-8-va-16",
+  "title": "Hệ cơ số 8 và 16",
+  "qcodes": [
+    "0LTGyX4p"
+  ],
+  "sources": [
+    {
+      "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
+      "ref": "Acc2. B21DCCN377 · Bài 1 · dòng 97"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-data",
+  "port": 2207,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "utf",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "int",
+      "name": "number"
+    },
+    {
+      "dir": "C->S",
+      "type": "utf",
+      "name": "result",
+      "format": "octal;HEX"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Đổi sang bát phân và hex viết hoa.",
+  "examples": [
+    {
+      "input": "255",
+      "output": "377;FF"
+    }
+  ],
+  "knowledge": [
+    "hệ cơ số"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": "ThiTCP_2310/B21DCCN377_HE/HeCoSo8.java",
+  "issues": [
+    "“Gửi lần lượt” mơ hồ. GIẢ ĐỊNH: một UTF ghép dấu chấm phẩy theo ví dụ và mã."
+  ],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "[Mã câu hỏi (qCode): 0LTGyX4p].  Một chương trình server cho phép kết nối qua TCP tại cổng 2207 (hỗ trợ thời gian liên lạc tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu xây dựng chương trình client thực hiện giao tiếp với server sử dụng luồng data (DataInputStream/DataOutputStream) để trao đổi thông tin theo thứ tự:\na. Gửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\".\nVí dụ: \"B10DCCN001;A1B2C3D4\"\nb. Nhận một số nguyên hệ thập phân từ server. Ví dụ: 255\nc. Chuyển đổi số nguyên nhận được sang hai hệ cơ số 8 và 16. Gửi lần lượt chuỗi kết quả lên server. Ví dụ: Với số 255 hệ thập phân, kết quả gửi lên sẽ là một chuỗi dạng “377;FF”\nd. Đóng kết nối và kết thúc chương trình.\nAcc 3. B22DCCN007",
+  "statement": "Kết nối TCP cổng 2207, gửi định danh `studentCode;qCode` (utf). Nhận `number` (int). Gửi `result` (octal;HEX). Đổi sang bát phân và hex viết hoa. Đóng kết nối sau khi gửi.",
+  "assumptions": [
+    "GIẢ ĐỊNH: Một UTF chứa hai biểu diễn, phân tách bằng dấu chấm phẩy theo ví dụ và mã."
+  ],
+  "hints": [
+    "Gửi định danh rồi flush.",
+    "Đọc các trường theo đúng kiểu và thứ tự.",
+    "Đổi sang bát phân và hex viết hoa.",
+    "Gửi kết quả theo đúng thứ tự rồi đóng socket."
+  ],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  }
+}

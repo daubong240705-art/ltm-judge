@@ -1,1 +1,67 @@
-{"id":"tcp-1606-loai-bo-nguyen-am","title":"Loại bỏ nguyên âm","qcodes":["x8c45mq"],"sources":[{"file":"MẪU ĐỀ ÔN BÀI KT 1 - TCP.pdf","ref":"Bài 3 · dòng 49"}],"protocol":"TCP","variant":"tcp-char","port":1606,"service":null,"model":null,"flow":[{"dir":"C->S","type":"line","name":"identity","value":"studentCode;qCode"},{"dir":"S->C","type":"line","name":"input","format":"chuỗi chữ thường"},{"dir":"C->S","type":"line","name":"result"},{"dir":"close"}],"task":"Bỏ nguyên âm trong chuỗi chữ thường.","examples":[],"knowledge":["lọc chuỗi"],"difficulty":"easy","has_reference_solution":"ThiThu/LoaiBoNguyenAm.java","issues":[],"scope":"v1","status":"published","version":"1","originalStatement":"Mã bài tập x8c45mq \u000aMột chương trình server t ại địa chỉ 172.188.19.218 cho phép k ết nối qua giao th ức TCP tại cổng \u000a1606 (hỗ trợ thời gian giao ti ếp tối đa cho m ỗi yêu cầu là 5s). Yêu c ầu là xây d ựng một chương \u000atrình client tương tác với server sử dụng các luồng byte (BufferedWriter/BufferedReader) theo kịch \u000abản sau:  \u000aa/ Gửi chuỗi là mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\".  \u000aVí dụ: \"B20DCCN999;ABCDEF\" với ABCDEF là mã bài tập đã đề cập ở trên.  \u000ab. Nhận một chuỗi từ server (Chỉ chứa kí tự thường)  \u000ac. Thực hiện loại bỏ các nguyên âm trong chuỗi và gửi kết quả lên server  \u000ad. Đóng kết nối và kết thúc.","statement":"Kết nối TCP cổng 1606, gửi định danh `studentCode;qCode` (line). Nhận `input` (chuỗi chữ thường). Gửi `result` (line). Bỏ nguyên âm trong chuỗi chữ thường. Đóng kết nối sau khi gửi.","assumptions":[],"hints":["Gửi định danh rồi flush.","Đọc các trường theo đúng kiểu và thứ tự.","Bỏ nguyên âm trong chuỗi chữ thường.","Gửi kết quả theo đúng thứ tự rồi đóng socket."],"tests":{"public":4,"hidden":6}}
+{
+  "id": "tcp-1606-loai-bo-nguyen-am",
+  "title": "Loại bỏ nguyên âm",
+  "qcodes": [
+    "x8c45mq"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN BÀI KT 1 - TCP.pdf",
+      "ref": "Bài 3 · dòng 49"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-char",
+  "port": 1606,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "line",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "line",
+      "name": "input",
+      "format": "chuỗi chữ thường"
+    },
+    {
+      "dir": "C->S",
+      "type": "line",
+      "name": "result"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Bỏ nguyên âm trong chuỗi chữ thường.",
+  "examples": [],
+  "knowledge": [
+    "lọc chuỗi"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": "ThiThu/LoaiBoNguyenAm.java",
+  "issues": [],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "Mã bài tập x8c45mq \nMột chương trình server t ại địa chỉ 172.188.19.218 cho phép k ết nối qua giao th ức TCP tại cổng \n1606 (hỗ trợ thời gian giao ti ếp tối đa cho m ỗi yêu cầu là 5s). Yêu c ầu là xây d ựng một chương \ntrình client tương tác với server sử dụng các luồng byte (BufferedWriter/BufferedReader) theo kịch \nbản sau:  \na/ Gửi chuỗi là mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\".  \nVí dụ: \"B20DCCN999;ABCDEF\" với ABCDEF là mã bài tập đã đề cập ở trên.  \nb. Nhận một chuỗi từ server (Chỉ chứa kí tự thường)  \nc. Thực hiện loại bỏ các nguyên âm trong chuỗi và gửi kết quả lên server  \nd. Đóng kết nối và kết thúc.",
+  "statement": "Kết nối TCP cổng 1606, gửi định danh `studentCode;qCode` (line). Nhận `input` (chuỗi chữ thường). Gửi `result` (line). Bỏ nguyên âm trong chuỗi chữ thường. Đóng kết nối sau khi gửi.",
+  "assumptions": [],
+  "hints": [
+    "Gửi định danh rồi flush.",
+    "Đọc các trường theo đúng kiểu và thứ tự.",
+    "Bỏ nguyên âm trong chuỗi chữ thường.",
+    "Gửi kết quả theo đúng thứ tự rồi đóng socket."
+  ],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "ips": [
+    "172.188.19.218"
+  ]
+}

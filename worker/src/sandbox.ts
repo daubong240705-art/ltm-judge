@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process';
 import { isIPv4 } from 'node:net';
 
 export const RESULT_LIMIT = 2 * 1024 * 1024;
-export const DEFAULT_IPS = '203.162.10.109,36.50.135.242';
+export const DEFAULT_IPS = '203.162.10.109,36.50.135.242,172.188.19.218';
 
 export function integerEnv(name: string, fallback: number, min: number, max: number) {
   const raw = process.env[name] ?? String(fallback);

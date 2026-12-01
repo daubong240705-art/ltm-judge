@@ -1,1 +1,80 @@
-{"id":"tcp-1604-tong-cac-so","title":"Tổng các số","qcodes":["PUh9Ki1"],"sources":[{"file":"MẪU ĐỀ ÔN BÀI KT 1 - TCP.pdf","ref":"Bài 5 · dòng 76"}],"protocol":"TCP","variant":"tcp-byte","port":1604,"service":null,"model":null,"flow":[{"dir":"C->S","type":"raw-text","name":"identity","value":"studentCode;qCode"},{"dir":"S->C","type":"raw-text","name":"numbers","format":"số nguyên cách nhau bằng |"},{"dir":"C->S","type":"raw-text","name":"sum","format":"số nguyên thập phân"},{"dir":"close"}],"task":"Cộng tất cả số nguyên nhận được.","examples":[{"input":"2|5|9|11","output":"27"}],"knowledge":["tách chuỗi","tổng"],"difficulty":"easy","has_reference_solution":"ThiThu/TongCacSo.java","issues":["Mô tả nói hai số nhưng ví dụ có bốn. GIẢ ĐỊNH: nhận danh sách dài tùy ý.","Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."],"scope":"v1","status":"verified","version":"1","originalStatement":"Mã bài tập PUh9Ki1 \u000aMột chương trình server tại địa chỉ 172.188.19.218 hỗ trợ kết nối qua giao thức TCP tại cổng 1604 \u000a(hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu xây dựng chương trình client thực \u000ahiện kết nối tới server trên s ử dụng luồng byte d ữ liệu (InputStream/OutputStream) đ ể trao đổi \u000athông tin theo thứ tự:  \u000aa. Gửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\".  \u000aVí dụ: \"B20DCCN999;ABCDEF\" với ABCDEF là mã bài tập đã đề cập ở trên.  \u000ab. Nhận dữ liệu từ server là một chuỗi gồm hai giá trị nguyên được phân tách v ới nhau bằng \u000a\"|\"  \u000aEx: 2|5|9|11 \u000a     c.   Thực hiện tìm giá trị tổng của các số nguyên trong chuỗi và gửi lên server Ex: 27  \u000a     d.   Đóng kết nối và kết thúc \u000a \u000a\u000a_____________________________________________________________________________________________","statement":"Kết nối TCP cổng 1604. Gửi `studentCode;qCode` dưới dạng byte UTF-8. Nhận số nguyên cách nhau bằng |. Cộng tất cả số nguyên nhận được. Gửi số nguyên thập phân dưới dạng UTF-8 rồi đóng kết nối.","assumptions":["GIẢ ĐỊNH: Máy chủ mô phỏng đóng nửa ghi sau dữ liệu; client đọc đến EOF, vẫn ghi được phản hồi. Không thêm ký tự phân cách vào thông điệp.","GIẢ ĐỊNH: Theo ví dụ, danh sách có thể có nhiều hơn hai số."],"hints":["Gửi định danh trước khi đọc dữ liệu.","Đọc luồng byte đến EOF và giải mã UTF-8.","Cộng tất cả số nguyên nhận được.","Gửi đúng định dạng rồi đóng socket."],"tests":{"public":4,"hidden":6}}
+{
+  "id": "tcp-1604-tong-cac-so",
+  "title": "Tổng các số",
+  "qcodes": [
+    "PUh9Ki1"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN BÀI KT 1 - TCP.pdf",
+      "ref": "Bài 5 · dòng 76"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-byte",
+  "port": 1604,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "raw-text",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "raw-text",
+      "name": "numbers",
+      "format": "số nguyên cách nhau bằng |"
+    },
+    {
+      "dir": "C->S",
+      "type": "raw-text",
+      "name": "sum",
+      "format": "số nguyên thập phân"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Cộng tất cả số nguyên nhận được.",
+  "examples": [
+    {
+      "input": "2|5|9|11",
+      "output": "27"
+    }
+  ],
+  "knowledge": [
+    "tách chuỗi",
+    "tổng"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": "ThiThu/TongCacSo.java",
+  "issues": [
+    "Mô tả nói hai số nhưng ví dụ có bốn. GIẢ ĐỊNH: nhận danh sách dài tùy ý.",
+    "Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."
+  ],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "Mã bài tập PUh9Ki1 \nMột chương trình server tại địa chỉ 172.188.19.218 hỗ trợ kết nối qua giao thức TCP tại cổng 1604 \n(hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu xây dựng chương trình client thực \nhiện kết nối tới server trên s ử dụng luồng byte d ữ liệu (InputStream/OutputStream) đ ể trao đổi \nthông tin theo thứ tự:  \na. Gửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\".  \nVí dụ: \"B20DCCN999;ABCDEF\" với ABCDEF là mã bài tập đã đề cập ở trên.  \nb. Nhận dữ liệu từ server là một chuỗi gồm hai giá trị nguyên được phân tách v ới nhau bằng \n\"|\"  \nEx: 2|5|9|11 \n     c.   Thực hiện tìm giá trị tổng của các số nguyên trong chuỗi và gửi lên server Ex: 27  \n     d.   Đóng kết nối và kết thúc \n \n\n_____________________________________________________________________________________________",
+  "statement": "Kết nối TCP cổng 1604. Gửi `studentCode;qCode` dưới dạng byte UTF-8. Nhận số nguyên cách nhau bằng |. Cộng tất cả số nguyên nhận được. Gửi số nguyên thập phân dưới dạng UTF-8 rồi đóng kết nối.",
+  "assumptions": [
+    "GIẢ ĐỊNH: Máy chủ mô phỏng đóng nửa ghi sau dữ liệu; client đọc đến EOF, vẫn ghi được phản hồi. Không thêm ký tự phân cách vào thông điệp.",
+    "GIẢ ĐỊNH: Theo ví dụ, danh sách có thể có nhiều hơn hai số."
+  ],
+  "hints": [
+    "Gửi định danh trước khi đọc dữ liệu.",
+    "Đọc luồng byte đến EOF và giải mã UTF-8.",
+    "Cộng tất cả số nguyên nhận được.",
+    "Gửi đúng định dạng rồi đóng socket."
+  ],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "ips": [
+    "172.188.19.218"
+  ]
+}

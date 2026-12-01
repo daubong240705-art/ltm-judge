@@ -1,1 +1,74 @@
-{"id":"tcp-2208-tim-tu-dai-nhat","title":"Tìm từ dài nhất","qcodes":["TdOpiEAP"],"sources":[{"file":"TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf","ref":"ĐỀ SỐ 4 [B21DCCN546, B21DCCN718] · Bài 1 · dòng 222"}],"protocol":"TCP","variant":"tcp-char","port":2208,"service":null,"model":null,"flow":[{"dir":"C->S","type":"line","name":"identity","value":"studentCode;qCode"},{"dir":"S->C","type":"line","name":"input"},{"dir":"C->S","type":"line","name":"longest"},{"dir":"C->S","type":"line","name":"index","format":"chỉ số thập phân từ 0"},{"dir":"close"}],"task":"Tìm từ dài nhất và vị trí bắt đầu theo String.indexOf.","examples":[],"knowledge":["tách từ","chỉ số"],"difficulty":"easy","has_reference_solution":"ThiTCP_2310/TimTuDaiNhat.java","issues":["GIẢ ĐỊNH: hòa thì lấy từ đầu tiên."],"scope":"v1","status":"verified","version":"1","originalStatement":"[Mã câu hỏi (qCode): TdOpiEAP].  Một chương trình server cho phép kết nối qua giao thức TCP \u000atại cổng 2208 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu là xây dựng \u000amột chương trình client thực hiện kết nối tới server và sử dụng luồng ký tự \u000a(BufferedWriter/BufferedReader) để trao đổi thông tin theo kịch bản sau: \u000aa. Gửi một chuỗi gồm mã sinh viên và mã câu hỏi với định dạng \"studentCode;qCode\". Ví dụ: \u000a\"B15DCCN999;A1B2C3D4\". \u000ab. Nhận từ server một chuỗi ngẫu nhiên. \u000ac. Xử lý chuỗi đã nhận theo các bước sau: \u000a    Bước 1: Tìm từ dài nhất trong trong chuỗi ngẫu nhiên (từ là chuỗi con phân tách bởi khoảng \u000atrắng). \u000a    Bước 2: Xác định vị trí bắt đầu của từ dài nhất đó trong chuỗi ban đầu. \u000ad. Gửi lần lượt hai giá trị lên server: \u000a   - Từ dài nhất xuất hiện trong chuỗi. \u000a   - Vị trí bắt đầu của từ trong chuỗi ban đầu. \u000ae. Đóng kết nối và kết thúc chương trình.","statement":"Kết nối TCP cổng 2208, gửi định danh `studentCode;qCode` (line). Nhận `input` (line). Gửi `longest` (line). Gửi `index` (chỉ số thập phân từ 0). Tìm từ dài nhất và vị trí bắt đầu theo String.indexOf. Đóng kết nối sau khi gửi.","assumptions":["GIẢ ĐỊNH: Nếu hòa, lấy từ đầu tiên; chỉ số tính từ 0."],"hints":["Gửi định danh rồi flush.","Đọc các trường theo đúng kiểu và thứ tự.","Tìm từ dài nhất và vị trí bắt đầu theo String.indexOf.","Gửi kết quả theo đúng thứ tự rồi đóng socket."],"tests":{"public":4,"hidden":6}}
+{
+  "id": "tcp-2208-tim-tu-dai-nhat",
+  "title": "Tìm từ dài nhất",
+  "qcodes": [
+    "TdOpiEAP"
+  ],
+  "sources": [
+    {
+      "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+      "ref": "ĐỀ SỐ 4 [B21DCCN546, B21DCCN718] · Bài 1 · dòng 222"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-char",
+  "port": 2208,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "line",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "line",
+      "name": "input"
+    },
+    {
+      "dir": "C->S",
+      "type": "line",
+      "name": "longest"
+    },
+    {
+      "dir": "C->S",
+      "type": "line",
+      "name": "index",
+      "format": "chỉ số thập phân từ 0"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Tìm từ dài nhất và vị trí bắt đầu theo String.indexOf.",
+  "examples": [],
+  "knowledge": [
+    "tách từ",
+    "chỉ số"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": "ThiTCP_2310/TimTuDaiNhat.java",
+  "issues": [
+    "GIẢ ĐỊNH: hòa thì lấy từ đầu tiên."
+  ],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "[Mã câu hỏi (qCode): TdOpiEAP].  Một chương trình server cho phép kết nối qua giao thức TCP \ntại cổng 2208 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu là xây dựng \nmột chương trình client thực hiện kết nối tới server và sử dụng luồng ký tự \n(BufferedWriter/BufferedReader) để trao đổi thông tin theo kịch bản sau: \na. Gửi một chuỗi gồm mã sinh viên và mã câu hỏi với định dạng \"studentCode;qCode\". Ví dụ: \n\"B15DCCN999;A1B2C3D4\". \nb. Nhận từ server một chuỗi ngẫu nhiên. \nc. Xử lý chuỗi đã nhận theo các bước sau: \n    Bước 1: Tìm từ dài nhất trong trong chuỗi ngẫu nhiên (từ là chuỗi con phân tách bởi khoảng \ntrắng). \n    Bước 2: Xác định vị trí bắt đầu của từ dài nhất đó trong chuỗi ban đầu. \nd. Gửi lần lượt hai giá trị lên server: \n   - Từ dài nhất xuất hiện trong chuỗi. \n   - Vị trí bắt đầu của từ trong chuỗi ban đầu. \ne. Đóng kết nối và kết thúc chương trình.",
+  "statement": "Kết nối TCP cổng 2208, gửi định danh `studentCode;qCode` (line). Nhận `input` (line). Gửi `longest` (line). Gửi `index` (chỉ số thập phân từ 0). Tìm từ dài nhất và vị trí bắt đầu theo String.indexOf. Đóng kết nối sau khi gửi.",
+  "assumptions": [
+    "GIẢ ĐỊNH: Nếu hòa, lấy từ đầu tiên; chỉ số tính từ 0."
+  ],
+  "hints": [
+    "Gửi định danh rồi flush.",
+    "Đọc các trường theo đúng kiểu và thứ tự.",
+    "Tìm từ dài nhất và vị trí bắt đầu theo String.indexOf.",
+    "Gửi kết quả theo đúng thứ tự rồi đóng socket."
+  ],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  }
+}

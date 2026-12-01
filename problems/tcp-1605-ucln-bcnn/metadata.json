@@ -1,1 +1,77 @@
-{"id":"tcp-1605-ucln-bcnn","title":"Ucln/bcnn","qcodes":["i9VhkNb"],"sources":[{"file":"MẪU ĐỀ ÔN BÀI KT 1 - TCP.pdf","ref":"Bài 1 · dòng 17"}],"protocol":"TCP","variant":"tcp-data","port":1605,"service":null,"model":null,"flow":[{"dir":"C->S","type":"utf","name":"identity","value":"studentCode;qCode"},{"dir":"S->C","type":"int","name":"a"},{"dir":"S->C","type":"int","name":"b"},{"dir":"C->S","type":"int","name":"gcd"},{"dir":"C->S","type":"int","name":"lcm"},{"dir":"close"}],"task":"Tính UCLN và BCNN.","examples":[],"knowledge":["Euclid","số học"],"difficulty":"easy","has_reference_solution":"ThiThu/UCLNVaBCNN.java","issues":[],"scope":"v1","status":"published","version":"1","originalStatement":"Mã bài tập i9VhkNb \u000aMột chương trình server đư ợc triển khai tại địa chỉ 172.188.19.218 (hỗ trợ thời gian giao ti ếp tối \u000ađa cho mỗi yêu cầu là 5s), yêu c ầu xây dựng chương trình Client th ực hiện kết nối tới server tại \u000acổng 1605, sử dụng luồng byte dữ liệu (DataInputStream/DataOutputStream) để trao đổi thông tin \u000atheo thứ tự:  \u000aa/ Gửi chuỗi là mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\".  \u000aVí dụ: \"B20DCCN999;ABCDEF\" với ABCDEF là mã bài tập đã đề cập ở trên.  \u000ab. Nhận lần lượt hai số nguyên a và b từ server  \u000ac. Thực hiện tính toán UCLN, BCNN và gửi lần lượt từng giá trị theo đúng thứ tự trên lên server  \u000ad. Đóng kết nối và kết thúc","statement":"Kết nối TCP cổng 1605, gửi định danh `studentCode;qCode` (utf). Nhận `a` (int). Nhận `b` (int). Gửi `gcd` (int). Gửi `lcm` (int). Tính UCLN và BCNN. Đóng kết nối sau khi gửi.","assumptions":[],"hints":["Gửi định danh rồi flush.","Đọc các trường theo đúng kiểu và thứ tự.","Tính UCLN và BCNN.","Gửi kết quả theo đúng thứ tự rồi đóng socket."],"tests":{"public":4,"hidden":6}}
+{
+  "id": "tcp-1605-ucln-bcnn",
+  "title": "Ucln/bcnn",
+  "qcodes": [
+    "i9VhkNb"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN BÀI KT 1 - TCP.pdf",
+      "ref": "Bài 1 · dòng 17"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-data",
+  "port": 1605,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "utf",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "int",
+      "name": "a"
+    },
+    {
+      "dir": "S->C",
+      "type": "int",
+      "name": "b"
+    },
+    {
+      "dir": "C->S",
+      "type": "int",
+      "name": "gcd"
+    },
+    {
+      "dir": "C->S",
+      "type": "int",
+      "name": "lcm"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Tính UCLN và BCNN.",
+  "examples": [],
+  "knowledge": [
+    "Euclid",
+    "số học"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": "ThiThu/UCLNVaBCNN.java",
+  "issues": [],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "Mã bài tập i9VhkNb \nMột chương trình server đư ợc triển khai tại địa chỉ 172.188.19.218 (hỗ trợ thời gian giao ti ếp tối \nđa cho mỗi yêu cầu là 5s), yêu c ầu xây dựng chương trình Client th ực hiện kết nối tới server tại \ncổng 1605, sử dụng luồng byte dữ liệu (DataInputStream/DataOutputStream) để trao đổi thông tin \ntheo thứ tự:  \na/ Gửi chuỗi là mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\".  \nVí dụ: \"B20DCCN999;ABCDEF\" với ABCDEF là mã bài tập đã đề cập ở trên.  \nb. Nhận lần lượt hai số nguyên a và b từ server  \nc. Thực hiện tính toán UCLN, BCNN và gửi lần lượt từng giá trị theo đúng thứ tự trên lên server  \nd. Đóng kết nối và kết thúc",
+  "statement": "Kết nối TCP cổng 1605, gửi định danh `studentCode;qCode` (utf). Nhận `a` (int). Nhận `b` (int). Gửi `gcd` (int). Gửi `lcm` (int). Tính UCLN và BCNN. Đóng kết nối sau khi gửi.",
+  "assumptions": [],
+  "hints": [
+    "Gửi định danh rồi flush.",
+    "Đọc các trường theo đúng kiểu và thứ tự.",
+    "Tính UCLN và BCNN.",
+    "Gửi kết quả theo đúng thứ tự rồi đóng socket."
+  ],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "ips": [
+    "172.188.19.218"
+  ]
+}

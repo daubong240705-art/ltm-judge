@@ -1,1 +1,72 @@
-{"id":"udp-2207-liet-ke-so-nguyen-to","title":"Liệt kê số nguyên tố","qcodes":["78CCQ6xD"],"sources":[{"file":"MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf","ref":"Bài 11 · dòng 222"}],"protocol":"UDP","variant":"udp-text","port":2207,"service":null,"model":null,"flow":[{"dir":"C->S","type":"datagram-text","name":"identity","value":";studentCode;qCode"},{"dir":"S->C","type":"datagram-text","name":"payload","format":"requestId;n, n","requestId":"capture","proposedFormat":"requestId;n"},{"dir":"C->S","type":"datagram-text","name":"result","format":"requestId;p1,p2,...,pn","requestId":"echo"},{"dir":"close"}],"task":"Liệt kê n số nguyên tố đầu tiên; n ≤ 100.","examples":[],"knowledge":["số nguyên tố"],"difficulty":"easy","has_reference_solution":"UDP/B17DCAT176/LietKeSNT.java","issues":["Đề in “n, n” nhưng chỉ mô tả một n; mã đọc một n. GIẢ ĐỊNH: dạng chạy thử requestId;n, cần xác nhận trên fixture; flow ghi riêng định dạng in và phương án dự thảo."],"scope":"v1","status":"verified","version":"1","originalStatement":"[Mã câu hỏi (qCode): 78CCQ6xD].  Một chương trình server cho phép giao tiếp qua giao thức UDP \u000atại cổng 2207. Yêu cầu là xây dựng một chương trình client trao đổi thông tin với server theo kịch \u000abản: \u000aa. G ửi thông đi ệp là m ột chu ỗi ch ứa mã sinh viên và mã câu h ỏi theo đ ịnh d ạng \u000a\";studentCode;qCode\". Ví dụ: \";B15DCCN009;F3E8B2D4\". \u000ab. Nhận thông điệp là một chuỗi từ server theo định dạng \"requestId;n, n\", với: \u000a--- requestId là chuỗi ngẫu nhiên duy nhất. \u000a--- n là một số nguyên ngẫu nhiên ≤ 100. \u000a \u000a\u000aLuyện thi UDP \u000a \u000a_____________________________________________________________________________________________ \u000a \u000ac. Tính và gửi về server danh sách n số nguyên tố đầu tiên theo định dạng \"requestId;p1,p2,...,pk\", \u000atrong đó p1,p2,...,pk là các số nguyên tố. \u000ad. Đóng socket và kết thúc chương trình.","statement":"Giao tiếp UDP cổng 2207 bằng UTF-8. Gửi `;studentCode;qCode`. Nhận `requestId;n, n`. Liệt kê n số nguyên tố đầu tiên; n ≤ 100. Gửi `requestId;p1,p2,...,pn`.","assumptions":["GIẢ ĐỊNH: Gửi một n sau requestId như mã tham khảo; đề in lặp “n, n”."],"hints":["Gửi datagram định danh có dấu chấm phẩy đầu.","Tách requestId ở dấu chấm phẩy đầu tiên.","Liệt kê n số nguyên tố đầu tiên; n ≤ 100.","Gắn lại requestId nguyên vẹn và gửi kết quả."],"tests":{"public":4,"hidden":6}}
+{
+  "id": "udp-2207-liet-ke-so-nguyen-to",
+  "title": "Liệt kê số nguyên tố",
+  "qcodes": [
+    "78CCQ6xD"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
+      "ref": "Bài 11 · dòng 222"
+    }
+  ],
+  "protocol": "UDP",
+  "variant": "udp-text",
+  "port": 2207,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "datagram-text",
+      "name": "identity",
+      "value": ";studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "datagram-text",
+      "name": "payload",
+      "format": "requestId;n, n",
+      "requestId": "capture",
+      "proposedFormat": "requestId;n"
+    },
+    {
+      "dir": "C->S",
+      "type": "datagram-text",
+      "name": "result",
+      "format": "requestId;p1,p2,...,pn",
+      "requestId": "echo"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Liệt kê n số nguyên tố đầu tiên; n ≤ 100.",
+  "examples": [],
+  "knowledge": [
+    "số nguyên tố"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": "UDP/B17DCAT176/LietKeSNT.java",
+  "issues": [
+    "Đề in “n, n” nhưng chỉ mô tả một n; mã đọc một n. GIẢ ĐỊNH: dạng chạy thử requestId;n, cần xác nhận trên fixture; flow ghi riêng định dạng in và phương án dự thảo."
+  ],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "[Mã câu hỏi (qCode): 78CCQ6xD].  Một chương trình server cho phép giao tiếp qua giao thức UDP \ntại cổng 2207. Yêu cầu là xây dựng một chương trình client trao đổi thông tin với server theo kịch \nbản: \na. G ửi thông đi ệp là m ột chu ỗi ch ứa mã sinh viên và mã câu h ỏi theo đ ịnh d ạng \n\";studentCode;qCode\". Ví dụ: \";B15DCCN009;F3E8B2D4\". \nb. Nhận thông điệp là một chuỗi từ server theo định dạng \"requestId;n, n\", với: \n--- requestId là chuỗi ngẫu nhiên duy nhất. \n--- n là một số nguyên ngẫu nhiên ≤ 100. \n \n\nLuyện thi UDP \n \n_____________________________________________________________________________________________ \n \nc. Tính và gửi về server danh sách n số nguyên tố đầu tiên theo định dạng \"requestId;p1,p2,...,pk\", \ntrong đó p1,p2,...,pk là các số nguyên tố. \nd. Đóng socket và kết thúc chương trình.",
+  "statement": "Giao tiếp UDP cổng 2207 bằng UTF-8. Gửi `;studentCode;qCode`. Nhận `requestId;n, n`. Liệt kê n số nguyên tố đầu tiên; n ≤ 100. Gửi `requestId;p1,p2,...,pn`.",
+  "assumptions": [
+    "GIẢ ĐỊNH: Gửi một n sau requestId như mã tham khảo; đề in lặp “n, n”."
+  ],
+  "hints": [
+    "Gửi datagram định danh có dấu chấm phẩy đầu.",
+    "Tách requestId ở dấu chấm phẩy đầu tiên.",
+    "Liệt kê n số nguyên tố đầu tiên; n ≤ 100.",
+    "Gắn lại requestId nguyên vẹn và gửi kết quả."
+  ],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  }
+}

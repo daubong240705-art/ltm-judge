@@ -30,7 +30,10 @@ export async function getProblem(slug: string, user: Viewer | null) {
   return rows[0];
 }
 
+// 8 ký tự chữ/số giống qCode thật lúc thi (vd "nkBwM6AE"); bỏ ký tự dễ nhầm 0/O, 1/l/I.
+const qCodeAlphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
 export const questionCode = (user: Viewer, problem: Problem) => problem.q_code ??
-  Buffer.from(sign(`qcode:${user.id}:${problem.problem_id}`), 'base64url').toString('hex').slice(0, 24);
+  [...Buffer.from(sign(`qcode:${user.id}:${problem.problem_id}`), 'base64url').subarray(0, 8)]
+    .map(byte => qCodeAlphabet[byte % qCodeAlphabet.length]).join('');
 export const difficultyLabels: Record<string,string> = { easy: 'Dễ', medium: 'Vừa', hard: 'Khó' };
 export const statusLabels: Record<string,string> = { draft: 'Bản nháp', verified: 'Đã kiểm chứng', published: 'Đã công bố' };

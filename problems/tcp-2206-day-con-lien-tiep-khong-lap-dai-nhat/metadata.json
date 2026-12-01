@@ -1,1 +1,75 @@
-{"id":"tcp-2206-day-con-lien-tiep-khong-lap-dai-nhat","title":"Dãy con liên tiếp không lặp dài nhất","qcodes":["HyHAk4P5"],"sources":[{"file":"MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx","ref":"ĐỀ SỐ 5 [B21DCCN214] · Bài 1 · dòng 85"}],"protocol":"TCP","variant":"tcp-byte","port":2206,"service":null,"model":null,"flow":[{"dir":"C->S","type":"raw-text","name":"identity","value":"studentCode;qCode"},{"dir":"S->C","type":"raw-text","name":"input","format":"chuỗi dài 10–1000 ký tự"},{"dir":"C->S","type":"raw-text","name":"result","format":"longestsubstring;length"},{"dir":"close"}],"task":"Tìm xâu con liên tiếp không lặp dài nhất; hòa thì lấy xâu bắt đầu sớm nhất.","examples":[{"input":"abcabcbb","output":"abc;3"}],"knowledge":["cửa sổ trượt"],"difficulty":"medium","has_reference_solution":"ThiTCP_2310/DayConKhongLapDaiNhat.java","issues":["Ví dụ dài 8, dưới mức tối thiểu 10.","Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."],"scope":"v1","status":"verified","version":"1","originalStatement":"[Mã câu hỏi (qCode): HyHAk4P5].\u000aMột chương trình server cho phép kết nối qua giao thức TCP tại cổng 2206 (thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương trình client thực hiện kết nối tới server sử dụng các luồng byte (InputStream/OutputStream) để trao đổi thông tin theo thứ tự:\u000aGửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\". Ví dụ: \"B16DCCN999;10048F28\".\u000aNhận chuỗi ký tự s từ server. Ví dụ: \"abcabcbb\"\u000aTìm và gửi lên server chuỗi con dài nhất từ chuỗi nhận được mà không có ký tự lặp lại theo format \"longestsubstring;length\". Ví dụ: \"abc;3\".\u000aĐóng kết nối và kết thúc chương trình.\u000aChú ý:\u000aRàng buộc: 10 ≤ len(s) ≤ 1000\u000aNếu có nhiều xâu con liên tiếp đều có chung độ dài lớn nhất và thoả mãn không lặp lại, chỉ ghi nhận xâu con liên tiếp có vị trí xuất hiện bé nhất trong xâu ban đầu.","statement":"Kết nối TCP cổng 2206. Gửi `studentCode;qCode` dưới dạng byte UTF-8. Nhận chuỗi dài 10–1000 ký tự. Tìm xâu con liên tiếp không lặp dài nhất; hòa thì lấy xâu bắt đầu sớm nhất. Gửi longestsubstring;length dưới dạng UTF-8 rồi đóng kết nối.","assumptions":["GIẢ ĐỊNH: Máy chủ mô phỏng đóng nửa ghi sau dữ liệu; client đọc đến EOF, vẫn ghi được phản hồi. Không thêm ký tự phân cách vào thông điệp."],"hints":["Gửi định danh trước khi đọc dữ liệu.","Đọc luồng byte đến EOF và giải mã UTF-8.","Tìm xâu con liên tiếp không lặp dài nhất; hòa thì lấy xâu bắt đầu sớm nhất.","Gửi đúng định dạng rồi đóng socket."],"tests":{"public":4,"hidden":6}}
+{
+  "id": "tcp-2206-day-con-lien-tiep-khong-lap-dai-nhat",
+  "title": "Dãy con liên tiếp không lặp dài nhất",
+  "qcodes": [
+    "HyHAk4P5"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx",
+      "ref": "ĐỀ SỐ 5 [B21DCCN214] · Bài 1 · dòng 85"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-byte",
+  "port": 2206,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "raw-text",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "raw-text",
+      "name": "input",
+      "format": "chuỗi dài 10–1000 ký tự"
+    },
+    {
+      "dir": "C->S",
+      "type": "raw-text",
+      "name": "result",
+      "format": "longestsubstring;length"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Tìm xâu con liên tiếp không lặp dài nhất; hòa thì lấy xâu bắt đầu sớm nhất.",
+  "examples": [
+    {
+      "input": "abcabcbb",
+      "output": "abc;3"
+    }
+  ],
+  "knowledge": [
+    "cửa sổ trượt"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": "ThiTCP_2310/DayConKhongLapDaiNhat.java",
+  "issues": [
+    "Ví dụ dài 8, dưới mức tối thiểu 10.",
+    "Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."
+  ],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "[Mã câu hỏi (qCode): HyHAk4P5].\nMột chương trình server cho phép kết nối qua giao thức TCP tại cổng 2206 (thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương trình client thực hiện kết nối tới server sử dụng các luồng byte (InputStream/OutputStream) để trao đổi thông tin theo thứ tự:\nGửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\". Ví dụ: \"B16DCCN999;10048F28\".\nNhận chuỗi ký tự s từ server. Ví dụ: \"abcabcbb\"\nTìm và gửi lên server chuỗi con dài nhất từ chuỗi nhận được mà không có ký tự lặp lại theo format \"longestsubstring;length\". Ví dụ: \"abc;3\".\nĐóng kết nối và kết thúc chương trình.\nChú ý:\nRàng buộc: 10 ≤ len(s) ≤ 1000\nNếu có nhiều xâu con liên tiếp đều có chung độ dài lớn nhất và thoả mãn không lặp lại, chỉ ghi nhận xâu con liên tiếp có vị trí xuất hiện bé nhất trong xâu ban đầu.",
+  "statement": "Kết nối TCP cổng 2206. Gửi `studentCode;qCode` dưới dạng byte UTF-8. Nhận chuỗi dài 10–1000 ký tự. Tìm xâu con liên tiếp không lặp dài nhất; hòa thì lấy xâu bắt đầu sớm nhất. Gửi longestsubstring;length dưới dạng UTF-8 rồi đóng kết nối.",
+  "assumptions": [
+    "GIẢ ĐỊNH: Máy chủ mô phỏng đóng nửa ghi sau dữ liệu; client đọc đến EOF, vẫn ghi được phản hồi. Không thêm ký tự phân cách vào thông điệp."
+  ],
+  "hints": [
+    "Gửi định danh trước khi đọc dữ liệu.",
+    "Đọc luồng byte đến EOF và giải mã UTF-8.",
+    "Tìm xâu con liên tiếp không lặp dài nhất; hòa thì lấy xâu bắt đầu sớm nhất.",
+    "Gửi đúng định dạng rồi đóng socket."
+  ],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  }
+}

@@ -1,1 +1,71 @@
-{"id":"rmi-rmidataservice-phan-tu-lon-thu-k","title":"Phần tử lớn thứ k","qcodes":["wzG6G9ji"],"sources":[{"file":"MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf","ref":"ĐỀ SỐ 3 [B21DCCN008] · Bài 1 · dòng 360"}],"protocol":"RMI","variant":"rmi-data","port":1099,"service":"RMIDataService","model":null,"flow":[{"dir":"S->C","type":"rpc-return","name":"input","method":"requestData","args":["studentCode","qCode"],"javaType":"String","declaredType":"Object"},{"dir":"C->S","type":"rpc-submit","name":"result","method":"submitData","args":["studentCode","qCode","result"],"javaType":"Integer","declaredType":"Object"},{"dir":"close"}],"task":"Tách chuỗi danh sách số và K bằng dấu chấm phẩy; gửi phần tử lớn thứ K.","examples":[{"input":"3,1,5,12,2,11;3","output":"5"}],"knowledge":["RMI","Data"],"difficulty":"medium","has_reference_solution":"RMI/B21DCCN008/SoLonThuK.java","issues":[],"scope":"later","status":"verified","assumptions":["GIẢ ĐỊNH: Nộp Integer, phù hợp lời giải nguồn và chữ ký Object."],"ips":["203.162.10.109"],"version":1}
+{
+  "id": "rmi-rmidataservice-phan-tu-lon-thu-k",
+  "title": "Phần tử lớn thứ k",
+  "qcodes": [
+    "wzG6G9ji"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+      "ref": "ĐỀ SỐ 3 [B21DCCN008] · Bài 1 · dòng 360"
+    }
+  ],
+  "protocol": "RMI",
+  "variant": "rmi-data",
+  "port": 1099,
+  "service": "RMIDataService",
+  "model": null,
+  "flow": [
+    {
+      "dir": "S->C",
+      "type": "rpc-return",
+      "name": "input",
+      "method": "requestData",
+      "args": [
+        "studentCode",
+        "qCode"
+      ],
+      "javaType": "String",
+      "declaredType": "Object"
+    },
+    {
+      "dir": "C->S",
+      "type": "rpc-submit",
+      "name": "result",
+      "method": "submitData",
+      "args": [
+        "studentCode",
+        "qCode",
+        "result"
+      ],
+      "javaType": "Integer",
+      "declaredType": "Object"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Tách chuỗi danh sách số và K bằng dấu chấm phẩy; gửi phần tử lớn thứ K.",
+  "examples": [
+    {
+      "input": "3,1,5,12,2,11;3",
+      "output": "5"
+    }
+  ],
+  "knowledge": [
+    "RMI",
+    "Data"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": "RMI/B21DCCN008/SoLonThuK.java",
+  "issues": [],
+  "scope": "later",
+  "status": "published",
+  "assumptions": [
+    "GIẢ ĐỊNH: Nộp Integer, phù hợp lời giải nguồn và chữ ký Object."
+  ],
+  "ips": [
+    "203.162.10.109"
+  ],
+  "version": 1
+}

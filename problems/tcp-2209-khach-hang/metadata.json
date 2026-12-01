@@ -1,1 +1,100 @@
-{"id":"tcp-2209-khach-hang","title":"Khách hàng","qcodes":["6Tw3qHNF"],"sources":[{"file":"MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx","ref":"ĐỀ SỐ 2 [B21CCN004] · Bài · dòng 52"}],"protocol":"TCP","variant":"tcp-object","port":2209,"service":null,"model":{"class":"TCP.Customer918","serialVersionUID":"918L","fields":[["id","int"],["code","String"],["name","String"],["dayOfBirth","String"],["userName","String"]]},"flow":[{"dir":"C->S","type":"object-string","name":"identity","value":"studentCode;qCode"},{"dir":"S->C","type":"object","name":"customer","class":"TCP.Customer918"},{"dir":"C->S","type":"object","name":"updatedCustomer","class":"TCP.Customer918"},{"dir":"close"}],"task":"In hoa từ cuối rồi thêm dấu phẩy và phần tên trước ở dạng viết hoa đầu từng từ; đổi mm-dd-yyyy sang dd/mm/yyyy; username ghép chữ đầu các từ trước với toàn bộ từ cuối, viết thường.","examples":[{"input":"nguyen van hai duong;10-11-2012","output":"DUONG, Nguyen Van Hai;11/10/2012;nvhduong"}],"knowledge":["chuẩn hóa tên","ngày"],"difficulty":"medium","has_reference_solution":"ThiTCP_2310/KhachHang.java","issues":["Mã dùng TCP.Customer, không khớp tên và UID của đề."],"scope":"v1","status":"verified","version":"1","originalStatement":"[Mã câu hỏi (qCode): 6Tw3qHNF]. Thông tin khách hàng cần thay đổi định dạng lại cho phù hợp với khu vực, cụ thể:\u000aTên khách hàng cần được chuẩn hóa theo định dạng mới. Ví dụ: nguyen van hai duong \u000aDUONG, Nguyen Van Hai\u000aNgày sinh của khách hàng hiện đang ở dạng mm-dd-yyyy, cần được chuyển thành định dạng dd/mm/yyyy. Ví dụ: 10-11-2012  11/10/2012\u000aTài khoản khách hàng là các chữ cái in thường được sinh tự động từ họ tên khách hàng. Ví dụ: nguyen van hai duong  nvhduong\u000aMột chương trình server cho phép kết nối qua giao thức TCP tại cổng 2209 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương trình client tương tác với server sử dụng các luồng đối tượng (ObjectInputStream / ObjectOutputStream) thực hiện gửi/nhận đối tượng khách hàng và chuẩn hóa. Cụ thể:\u000aĐối tượng trao đổi là thể hiện của lớp Customer918 được mô tả như sau\u000aTên đầy đủ của lớp: TCP.Customer918\u000aCác thuộc tính: id int, code String, name String, dayOfBirth String, userName String\u000aHàm khởi tạo đầy đủ các thuộc tính được liệt kê ở trên\u000aTrường dữ liệu: private static final long serialVersionUID = 918;\u000aTương tác với server theo kịch bản dưới đây:\u000aGửi đối tượng là một chuỗi gồm mã sinh viên và mã câu hỏi ở định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;F2DA54F3\"\u000aNhận một đối tượng là thể hiện của lớp Customer918 từ server với các thông tin đã được thiết lập\u000aThay đổi định dạng theo các yêu cầu ở trên và gán vào các thuộc tính tương ứng. Gửi đối tượng đã được sửa đổi lên server\u000aĐóngsocketvàkếtthúcchươngtrình.","statement":"Kết nối cổng 2209 bằng TCP. Gửi định danh, nhận đối tượng `TCP.Customer918` rồi trả đối tượng cùng kiểu. In hoa từ cuối rồi thêm dấu phẩy và phần tên trước ở dạng viết hoa đầu từng từ; đổi mm-dd-yyyy sang dd/mm/yyyy; username ghép chữ đầu các từ trước với toàn bộ từ cuối, viết thường. Giữ nguyên các trường không yêu cầu sửa.","tests":{"public":4,"hidden":6},"assumptions":["GIẢ ĐỊNH: Giữ tên lớp và UID trong đề, không theo lớp khác tên trong lời giải nguồn."],"hints":["Dùng đúng lớp model và serialVersionUID.","Gửi định danh theo giao thức trước khi đọc đối tượng.","In hoa từ cuối rồi thêm dấu phẩy và phần tên trước ở dạng viết hoa đầu từng từ; đổi mm-dd-yyyy sang dd/mm/yyyy; username ghép chữ đầu các từ trước với toàn bộ từ cuối, viết thường.","Gửi đối tượng đã cập nhật và giữ nguyên các trường còn lại."]}
+{
+  "id": "tcp-2209-khach-hang",
+  "title": "Khách hàng",
+  "qcodes": [
+    "6Tw3qHNF"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx",
+      "ref": "ĐỀ SỐ 2 [B21CCN004] · Bài · dòng 52"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-object",
+  "port": 2209,
+  "service": null,
+  "model": {
+    "class": "TCP.Customer918",
+    "serialVersionUID": "918L",
+    "fields": [
+      [
+        "id",
+        "int"
+      ],
+      [
+        "code",
+        "String"
+      ],
+      [
+        "name",
+        "String"
+      ],
+      [
+        "dayOfBirth",
+        "String"
+      ],
+      [
+        "userName",
+        "String"
+      ]
+    ]
+  },
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "object-string",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "object",
+      "name": "customer",
+      "class": "TCP.Customer918"
+    },
+    {
+      "dir": "C->S",
+      "type": "object",
+      "name": "updatedCustomer",
+      "class": "TCP.Customer918"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "In hoa từ cuối rồi thêm dấu phẩy và phần tên trước ở dạng viết hoa đầu từng từ; đổi mm-dd-yyyy sang dd/mm/yyyy; username ghép chữ đầu các từ trước với toàn bộ từ cuối, viết thường.",
+  "examples": [
+    {
+      "input": "nguyen van hai duong;10-11-2012",
+      "output": "DUONG, Nguyen Van Hai;11/10/2012;nvhduong"
+    }
+  ],
+  "knowledge": [
+    "chuẩn hóa tên",
+    "ngày"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": "ThiTCP_2310/KhachHang.java",
+  "issues": [
+    "Mã dùng TCP.Customer, không khớp tên và UID của đề."
+  ],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "[Mã câu hỏi (qCode): 6Tw3qHNF]. Thông tin khách hàng cần thay đổi định dạng lại cho phù hợp với khu vực, cụ thể:\nTên khách hàng cần được chuẩn hóa theo định dạng mới. Ví dụ: nguyen van hai duong \nDUONG, Nguyen Van Hai\nNgày sinh của khách hàng hiện đang ở dạng mm-dd-yyyy, cần được chuyển thành định dạng dd/mm/yyyy. Ví dụ: 10-11-2012  11/10/2012\nTài khoản khách hàng là các chữ cái in thường được sinh tự động từ họ tên khách hàng. Ví dụ: nguyen van hai duong  nvhduong\nMột chương trình server cho phép kết nối qua giao thức TCP tại cổng 2209 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương trình client tương tác với server sử dụng các luồng đối tượng (ObjectInputStream / ObjectOutputStream) thực hiện gửi/nhận đối tượng khách hàng và chuẩn hóa. Cụ thể:\nĐối tượng trao đổi là thể hiện của lớp Customer918 được mô tả như sau\nTên đầy đủ của lớp: TCP.Customer918\nCác thuộc tính: id int, code String, name String, dayOfBirth String, userName String\nHàm khởi tạo đầy đủ các thuộc tính được liệt kê ở trên\nTrường dữ liệu: private static final long serialVersionUID = 918;\nTương tác với server theo kịch bản dưới đây:\nGửi đối tượng là một chuỗi gồm mã sinh viên và mã câu hỏi ở định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;F2DA54F3\"\nNhận một đối tượng là thể hiện của lớp Customer918 từ server với các thông tin đã được thiết lập\nThay đổi định dạng theo các yêu cầu ở trên và gán vào các thuộc tính tương ứng. Gửi đối tượng đã được sửa đổi lên server\nĐóngsocketvàkếtthúcchươngtrình.",
+  "statement": "Kết nối cổng 2209 bằng TCP. Gửi định danh, nhận đối tượng `TCP.Customer918` rồi trả đối tượng cùng kiểu. In hoa từ cuối rồi thêm dấu phẩy và phần tên trước ở dạng viết hoa đầu từng từ; đổi mm-dd-yyyy sang dd/mm/yyyy; username ghép chữ đầu các từ trước với toàn bộ từ cuối, viết thường. Giữ nguyên các trường không yêu cầu sửa.",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [
+    "GIẢ ĐỊNH: Giữ tên lớp và UID trong đề, không theo lớp khác tên trong lời giải nguồn."
+  ],
+  "hints": [
+    "Dùng đúng lớp model và serialVersionUID.",
+    "Gửi định danh theo giao thức trước khi đọc đối tượng.",
+    "In hoa từ cuối rồi thêm dấu phẩy và phần tên trước ở dạng viết hoa đầu từng từ; đổi mm-dd-yyyy sang dd/mm/yyyy; username ghép chữ đầu các từ trước với toàn bộ từ cuối, viết thường.",
+    "Gửi đối tượng đã cập nhật và giữ nguyên các trường còn lại."
+  ]
+}

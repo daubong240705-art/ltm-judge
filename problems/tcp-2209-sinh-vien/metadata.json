@@ -1,1 +1,91 @@
-{"id":"tcp-2209-sinh-vien","title":"Sinh viên","qcodes":["j5ELZdmS"],"sources":[{"file":"TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf","ref":"ĐỀ SỐ 2[B21DCCN222] · Bài 4 · dòng 160"}],"protocol":"TCP","variant":"tcp-object","port":2209,"service":null,"model":{"class":"TCP.Student","serialVersionUID":"20151107L","fields":[["id","int"],["code","String"],["gpaLetter","String"],["gpa","float"]]},"flow":[{"dir":"C->S","type":"object-string","name":"identity","value":"studentCode;qCode"},{"dir":"S->C","type":"object","name":"student","class":"TCP.Student"},{"dir":"C->S","type":"object","name":"updatedStudent","class":"TCP.Student"},{"dir":"close"}],"task":"Gán gpaLetter theo các mức A/B/C/D/F với ngưỡng 3.7/3.0/2.0/1.0.","examples":[],"knowledge":["phân loại","serialization"],"difficulty":"easy","has_reference_solution":"TCP/SinhVien.java","issues":["Các khoảng chồng biên. GIẢ ĐỊNH: xét ngưỡng từ cao xuống thấp."],"scope":"v1","status":"verified","version":"1","originalStatement":"[Mã câu hỏi (qCode): j5ELZdmS].  M ột chương trình server cho phép k ết nối qua giao thức TCP \u000atại cổng 2209 (hỗ trợ thời gian giao ti ếp tối đa cho m ỗi yêu cầu là 5s). Yêu c ầu là xây d ựng một \u000achương trình client tương tác v ới server s ử dụng các lu ồng đ ối \u000atượng(ObjectOutputStream/ObjectInputStream) theo kịch bản dưới đây: \u000aBiết lớp TCP.Student gồm các thuộc tính (id int,code String, gpa float, gpaLetter String) và  \u000aprivate static final long serialVersionUID = 20151107; \u000aa. Gửi đ ối tư ợng là m ột chu ỗi g ồm mã sinh viên và mã câu h ỏi v ới đ ịnh d ạng \u000a\"studentCode;qCode\". Ví dụ: \"B15DCCN999;1D059A3F\" \u000ab. Nhận một đối tượng là thể hiện của lớp TCP.Student từ server \u000ac. Chuyển đổi giá tr ị điểm số gpa của đối tượng nhận được sang d ạng điểm chữ và gán cho \u000agpaLetter.  Nguyên tắc chuyển đổi \u000ai. 3.7 – 4 -> A \u000aii. 3.0 – 3.7 -> B \u000aiii. 2.0 – 3.0 -> C \u000aiv. 1.0 – 2.0 -> D \u000av. 0 – 1.0 -> F \u000ad.     Gửi đối tượng đã được xử lý ở trên lên server. \u000ae.     Đóng kết nối và kết thúc chương trình","statement":"Kết nối cổng 2209 bằng TCP. Gửi định danh, nhận đối tượng `TCP.Student` rồi trả đối tượng cùng kiểu. Gán gpaLetter theo các mức A/B/C/D/F với ngưỡng 3.7/3.0/2.0/1.0. Giữ nguyên các trường không yêu cầu sửa.","tests":{"public":4,"hidden":6},"assumptions":["GIẢ ĐỊNH: Các khoảng điểm trong đề chồng ở ngưỡng; sinh ca cách ngưỡng, chưa kiểm tra cách xử lý đúng tại ngưỡng."],"hints":["Dùng đúng lớp model và serialVersionUID.","Gửi định danh theo giao thức trước khi đọc đối tượng.","Gán gpaLetter theo các mức A/B/C/D/F với ngưỡng 3.7/3.0/2.0/1.0.","Gửi đối tượng đã cập nhật và giữ nguyên các trường còn lại."]}
+{
+  "id": "tcp-2209-sinh-vien",
+  "title": "Sinh viên",
+  "qcodes": [
+    "j5ELZdmS"
+  ],
+  "sources": [
+    {
+      "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+      "ref": "ĐỀ SỐ 2[B21DCCN222] · Bài 4 · dòng 160"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-object",
+  "port": 2209,
+  "service": null,
+  "model": {
+    "class": "TCP.Student",
+    "serialVersionUID": "20151107L",
+    "fields": [
+      [
+        "id",
+        "int"
+      ],
+      [
+        "code",
+        "String"
+      ],
+      [
+        "gpaLetter",
+        "String"
+      ],
+      [
+        "gpa",
+        "float"
+      ]
+    ]
+  },
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "object-string",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "object",
+      "name": "student",
+      "class": "TCP.Student"
+    },
+    {
+      "dir": "C->S",
+      "type": "object",
+      "name": "updatedStudent",
+      "class": "TCP.Student"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Gán gpaLetter theo các mức A/B/C/D/F với ngưỡng 3.7/3.0/2.0/1.0.",
+  "examples": [],
+  "knowledge": [
+    "phân loại",
+    "serialization"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": "TCP/SinhVien.java",
+  "issues": [
+    "Các khoảng chồng biên. GIẢ ĐỊNH: xét ngưỡng từ cao xuống thấp."
+  ],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "[Mã câu hỏi (qCode): j5ELZdmS].  M ột chương trình server cho phép k ết nối qua giao thức TCP \ntại cổng 2209 (hỗ trợ thời gian giao ti ếp tối đa cho m ỗi yêu cầu là 5s). Yêu c ầu là xây d ựng một \nchương trình client tương tác v ới server s ử dụng các lu ồng đ ối \ntượng(ObjectOutputStream/ObjectInputStream) theo kịch bản dưới đây: \nBiết lớp TCP.Student gồm các thuộc tính (id int,code String, gpa float, gpaLetter String) và  \nprivate static final long serialVersionUID = 20151107; \na. Gửi đ ối tư ợng là m ột chu ỗi g ồm mã sinh viên và mã câu h ỏi v ới đ ịnh d ạng \n\"studentCode;qCode\". Ví dụ: \"B15DCCN999;1D059A3F\" \nb. Nhận một đối tượng là thể hiện của lớp TCP.Student từ server \nc. Chuyển đổi giá tr ị điểm số gpa của đối tượng nhận được sang d ạng điểm chữ và gán cho \ngpaLetter.  Nguyên tắc chuyển đổi \ni. 3.7 – 4 -> A \nii. 3.0 – 3.7 -> B \niii. 2.0 – 3.0 -> C \niv. 1.0 – 2.0 -> D \nv. 0 – 1.0 -> F \nd.     Gửi đối tượng đã được xử lý ở trên lên server. \ne.     Đóng kết nối và kết thúc chương trình",
+  "statement": "Kết nối cổng 2209 bằng TCP. Gửi định danh, nhận đối tượng `TCP.Student` rồi trả đối tượng cùng kiểu. Gán gpaLetter theo các mức A/B/C/D/F với ngưỡng 3.7/3.0/2.0/1.0. Giữ nguyên các trường không yêu cầu sửa.",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [
+    "GIẢ ĐỊNH: Các khoảng điểm trong đề chồng ở ngưỡng; sinh ca cách ngưỡng, chưa kiểm tra cách xử lý đúng tại ngưỡng."
+  ],
+  "hints": [
+    "Dùng đúng lớp model và serialVersionUID.",
+    "Gửi định danh theo giao thức trước khi đọc đối tượng.",
+    "Gán gpaLetter theo các mức A/B/C/D/F với ngưỡng 3.7/3.0/2.0/1.0.",
+    "Gửi đối tượng đã cập nhật và giữ nguyên các trường còn lại."
+  ]
+}

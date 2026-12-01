@@ -1,1 +1,71 @@
-{"id":"rmi-rmibyteservice-chuyen-doi-he-bat-phan","title":"Chuyển đổi hệ bát phân","qcodes":["HhPAxeDw"],"sources":[{"file":"MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf","ref":"ĐỀ SỐ 3 [B21DCCN008] · Bài 3 · dòng 413"}],"protocol":"RMI","variant":"rmi-byte","port":1099,"service":"RMIByteService","model":null,"flow":[{"dir":"S->C","type":"rpc-return","name":"input","method":"requestData","args":["studentCode","qCode"],"javaType":"byte[]","declaredType":"byte[]"},{"dir":"C->S","type":"rpc-submit","name":"result","method":"submitData","args":["studentCode","qCode","result"],"javaType":"byte[]","declaredType":"byte[]"},{"dir":"close"}],"task":"Đổi từng byte không dấu thành đúng ba chữ số bát phân rồi gửi các byte ASCII của chuỗi ghép.","examples":[{"input":"[72,101,108]","output":"110145154"}],"knowledge":["RMI","Byte"],"difficulty":"medium","has_reference_solution":"RMI/B21DCCN008/ChuyenDoiBatPhan.java","issues":[],"scope":"later","status":"verified","assumptions":["GIẢ ĐỊNH: Hiểu byte là giá trị không dấu 0–255 trước khi đổi sang bát phân để luôn có ba chữ số."],"ips":["203.162.10.109"],"version":1}
+{
+  "id": "rmi-rmibyteservice-chuyen-doi-he-bat-phan",
+  "title": "Chuyển đổi hệ bát phân",
+  "qcodes": [
+    "HhPAxeDw"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+      "ref": "ĐỀ SỐ 3 [B21DCCN008] · Bài 3 · dòng 413"
+    }
+  ],
+  "protocol": "RMI",
+  "variant": "rmi-byte",
+  "port": 1099,
+  "service": "RMIByteService",
+  "model": null,
+  "flow": [
+    {
+      "dir": "S->C",
+      "type": "rpc-return",
+      "name": "input",
+      "method": "requestData",
+      "args": [
+        "studentCode",
+        "qCode"
+      ],
+      "javaType": "byte[]",
+      "declaredType": "byte[]"
+    },
+    {
+      "dir": "C->S",
+      "type": "rpc-submit",
+      "name": "result",
+      "method": "submitData",
+      "args": [
+        "studentCode",
+        "qCode",
+        "result"
+      ],
+      "javaType": "byte[]",
+      "declaredType": "byte[]"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Đổi từng byte không dấu thành đúng ba chữ số bát phân rồi gửi các byte ASCII của chuỗi ghép.",
+  "examples": [
+    {
+      "input": "[72,101,108]",
+      "output": "110145154"
+    }
+  ],
+  "knowledge": [
+    "RMI",
+    "Byte"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": "RMI/B21DCCN008/ChuyenDoiBatPhan.java",
+  "issues": [],
+  "scope": "later",
+  "status": "published",
+  "assumptions": [
+    "GIẢ ĐỊNH: Hiểu byte là giá trị không dấu 0–255 trước khi đổi sang bát phân để luôn có ba chữ số."
+  ],
+  "ips": [
+    "203.162.10.109"
+  ],
+  "version": 1
+}

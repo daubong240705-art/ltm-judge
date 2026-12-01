@@ -1,1 +1,101 @@
-{"id":"udp-2209-bai-toan-quan-ly-sinh-vien","title":"Bài toán quản lý sinh viên","qcodes":["QABGDFxd"],"sources":[{"file":"MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf","ref":"Bài 7 · dòng 147"}],"protocol":"UDP","variant":"udp-object","port":2209,"service":null,"model":{"class":"UDP.Student","serialVersionUID":"20171107L","fields":[["id","String"],["code","String"],["name","String"],["email","String"]]},"flow":[{"dir":"C->S","type":"datagram-text","name":"identity","value":";studentCode;qCode"},{"dir":"S->C","type":"datagram-object","name":"payload","requestIdBytes":8,"class":"UDP.Student","requestId":"capture"},{"dir":"C->S","type":"datagram-object","name":"result","requestIdBytes":8,"class":"UDP.Student","requestId":"echo"},{"dir":"close"}],"task":"Chuẩn hóa tên viết hoa đầu từ, phần còn lại viết thường; sinh email bằng tên cuối và các chữ đầu họ/tên đệm, thêm @ptit.edu.vn.","examples":[{"input":"nguyen van tuan nam","output":"namnvt@ptit.edu.vn"}],"knowledge":["chuẩn hóa","email"],"difficulty":"medium","has_reference_solution":"UDP/B21DCCN001/QLSinhVien.java","issues":["Đề gọi nhầm Customer ở bước gửi; model đã định nghĩa là UDP.Student. GIẢ ĐỊNH: viết hoa đầu từng từ theo mã tham khảo."],"scope":"v1","status":"verified","version":"1","originalStatement":"[Mã câu h ỏi (qCode): QABGDFxd].  M ột chương trình server cho phép giao ti ếp qua giao th ức \u000aUDP tại cổng 2209. Yêu cầu là xây dựng một chương trình client trao đổi thông tin với server theo \u000akịch bản sau: \u000aĐối tượng trao đổi là thể hiện của lớp UDP.Student được mô tả: \u000a• Tên đầy đủ lớp: UDP.Student \u000a• Các thuộc tính: id String,code String, name String, email String \u000a• 02 Hàm khởi tạo:  \u000ao public Student(String id, String code, String name, String email) \u000ao public Student(String code) \u000a• Trường dữ liệu: private static final long serialVersionUID = 20171107 \u000aThực hiện: \u000a•       G ửi thông đi ệp là m ột chu ỗi ch ứa mã sinh viên và mã câu h ỏi theo đ ịnh d ạng \u000a“;studentCode;qCode”. Ví dụ: “;B15DCCN001;EE29C059” \u000ab. Nhận thông đi ệp chứa: 08 byte đ ầu chứa chuỗi requestId, các byte còn l ại chứa một đối \u000atượng là thể hiện của lớp Student từ server. Trong đó, các thông tin được thiết lập gồm id và name. \u000ac. Yêu cầu: \u000a- Chuẩn hóa tên theo quy t ắc: Chữ cái đầu tiên in hoa, các ch ữ cái còn lại in thường và gán \u000alại thuộc tính name của đối tượng \u000a- Tạo email ptit.edu.vn từ tên người dùng bằng cách lấy tên và các chữ cái bắt đầu của họ và \u000atên đệm. Ví dụ: nguyen van tuan nam → namnvt@ptit.edu.vn. Gán giá trị này cho thuộc tính email \u000acủa đối tượng nhận được \u000a- Gửi thông đi ệp chứa đối tượng xử lý ở bước c lên Server v ới cấu trúc: 08 byte đ ầu chứa \u000achuỗi requestId và các byte còn lại chứa đối tượng Customer đã được sửa đổi. \u000ad. Đóng socket và kết thúc chương trình.","statement":"Kết nối cổng 2209 bằng UDP. Gửi định danh, nhận đối tượng `UDP.Student` rồi trả đối tượng cùng kiểu. Chuẩn hóa tên viết hoa đầu từ, phần còn lại viết thường; sinh email bằng tên cuối và các chữ đầu họ/tên đệm, thêm @ptit.edu.vn. Giữ nguyên các trường không yêu cầu sửa.","tests":{"public":4,"hidden":6},"assumptions":["GIẢ ĐỊNH: Đối tượng trả về là UDP.Student; chữ Customer ở bước gửi là lỗi ghi nhầm."],"hints":["Dùng đúng lớp model và serialVersionUID.","Gửi định danh theo giao thức trước khi đọc đối tượng.","Tách 8 byte requestId và giữ nguyên khi gói phản hồi.","Chuẩn hóa tên viết hoa đầu từ, phần còn lại viết thường; sinh email bằng tên cuối và các chữ đầu họ/tên đệm, thêm @ptit.edu.vn.","Gửi đối tượng đã cập nhật và giữ nguyên các trường còn lại."]}
+{
+  "id": "udp-2209-bai-toan-quan-ly-sinh-vien",
+  "title": "Bài toán quản lý sinh viên",
+  "qcodes": [
+    "QABGDFxd"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
+      "ref": "Bài 7 · dòng 147"
+    }
+  ],
+  "protocol": "UDP",
+  "variant": "udp-object",
+  "port": 2209,
+  "service": null,
+  "model": {
+    "class": "UDP.Student",
+    "serialVersionUID": "20171107L",
+    "fields": [
+      [
+        "id",
+        "String"
+      ],
+      [
+        "code",
+        "String"
+      ],
+      [
+        "name",
+        "String"
+      ],
+      [
+        "email",
+        "String"
+      ]
+    ]
+  },
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "datagram-text",
+      "name": "identity",
+      "value": ";studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "datagram-object",
+      "name": "payload",
+      "requestIdBytes": 8,
+      "class": "UDP.Student",
+      "requestId": "capture"
+    },
+    {
+      "dir": "C->S",
+      "type": "datagram-object",
+      "name": "result",
+      "requestIdBytes": 8,
+      "class": "UDP.Student",
+      "requestId": "echo"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Chuẩn hóa tên viết hoa đầu từ, phần còn lại viết thường; sinh email bằng tên cuối và các chữ đầu họ/tên đệm, thêm @ptit.edu.vn.",
+  "examples": [
+    {
+      "input": "nguyen van tuan nam",
+      "output": "namnvt@ptit.edu.vn"
+    }
+  ],
+  "knowledge": [
+    "chuẩn hóa",
+    "email"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": "UDP/B21DCCN001/QLSinhVien.java",
+  "issues": [
+    "Đề gọi nhầm Customer ở bước gửi; model đã định nghĩa là UDP.Student. GIẢ ĐỊNH: viết hoa đầu từng từ theo mã tham khảo."
+  ],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "[Mã câu h ỏi (qCode): QABGDFxd].  M ột chương trình server cho phép giao ti ếp qua giao th ức \nUDP tại cổng 2209. Yêu cầu là xây dựng một chương trình client trao đổi thông tin với server theo \nkịch bản sau: \nĐối tượng trao đổi là thể hiện của lớp UDP.Student được mô tả: \n• Tên đầy đủ lớp: UDP.Student \n• Các thuộc tính: id String,code String, name String, email String \n• 02 Hàm khởi tạo:  \no public Student(String id, String code, String name, String email) \no public Student(String code) \n• Trường dữ liệu: private static final long serialVersionUID = 20171107 \nThực hiện: \n•       G ửi thông đi ệp là m ột chu ỗi ch ứa mã sinh viên và mã câu h ỏi theo đ ịnh d ạng \n“;studentCode;qCode”. Ví dụ: “;B15DCCN001;EE29C059” \nb. Nhận thông đi ệp chứa: 08 byte đ ầu chứa chuỗi requestId, các byte còn l ại chứa một đối \ntượng là thể hiện của lớp Student từ server. Trong đó, các thông tin được thiết lập gồm id và name. \nc. Yêu cầu: \n- Chuẩn hóa tên theo quy t ắc: Chữ cái đầu tiên in hoa, các ch ữ cái còn lại in thường và gán \nlại thuộc tính name của đối tượng \n- Tạo email ptit.edu.vn từ tên người dùng bằng cách lấy tên và các chữ cái bắt đầu của họ và \ntên đệm. Ví dụ: nguyen van tuan nam → namnvt@ptit.edu.vn. Gán giá trị này cho thuộc tính email \ncủa đối tượng nhận được \n- Gửi thông đi ệp chứa đối tượng xử lý ở bước c lên Server v ới cấu trúc: 08 byte đ ầu chứa \nchuỗi requestId và các byte còn lại chứa đối tượng Customer đã được sửa đổi. \nd. Đóng socket và kết thúc chương trình.",
+  "statement": "Kết nối cổng 2209 bằng UDP. Gửi định danh, nhận đối tượng `UDP.Student` rồi trả đối tượng cùng kiểu. Chuẩn hóa tên viết hoa đầu từ, phần còn lại viết thường; sinh email bằng tên cuối và các chữ đầu họ/tên đệm, thêm @ptit.edu.vn. Giữ nguyên các trường không yêu cầu sửa.",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [
+    "GIẢ ĐỊNH: Đối tượng trả về là UDP.Student; chữ Customer ở bước gửi là lỗi ghi nhầm."
+  ],
+  "hints": [
+    "Dùng đúng lớp model và serialVersionUID.",
+    "Gửi định danh theo giao thức trước khi đọc đối tượng.",
+    "Tách 8 byte requestId và giữ nguyên khi gói phản hồi.",
+    "Chuẩn hóa tên viết hoa đầu từ, phần còn lại viết thường; sinh email bằng tên cuối và các chữ đầu họ/tên đệm, thêm @ptit.edu.vn.",
+    "Gửi đối tượng đã cập nhật và giữ nguyên các trường còn lại."
+  ]
+}

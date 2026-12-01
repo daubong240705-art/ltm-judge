@@ -1,1 +1,86 @@
-{"id":"tcp-2207-tung-xuc-xac","title":"Tung xúc xắc","qcodes":["PpWEQ6F0"],"sources":[{"file":"TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf","ref":"ĐỀ SỐ 1 [B21DCCN370] · Bài 2 · dòng 55"}],"protocol":"TCP","variant":"tcp-data","port":2207,"service":null,"model":null,"flow":[{"dir":"C->S","type":"utf","name":"identity","value":"studentCode;qCode"},{"dir":"S->C","type":"int","name":"n"},{"dir":"S->C","type":"repeat","name":"rolls","format":"giá trị 1 đến 6","itemType":"int","count":{"ref":"n"}},{"dir":"C->S","type":"repeat","name":"probabilities","format":"thứ tự mặt 1–6","itemType":"float","count":6},{"dir":"close"}],"task":"Tính tần suất tương đối từng mặt xúc xắc.","examples":[{"input":"21;1,6,4,4,4,3,2,6,3,4,5,4,5,2,4,5,4,6,1,5,5","output":"0.0952381,0.0952381,0.0952381,0.33333334,0.232209524,0.14285715"}],"knowledge":["thống kê","float"],"difficulty":"medium","has_reference_solution":"ThiTCP_2310/TungXucXac.java","issues":["Ví dụ mặt 5 ghi 0.232209524 thay cho 5/21. Kiểu từng lượt là int theo mã tham khảo."],"scope":"v1","status":"verified","version":"1","originalStatement":"[Mã câu hỏi (qCode): PpWEQ6F0].  M ột chương trình servercho phép k ết nối qua TCP tại cổng \u000a2207 (hỗ trợ thời gian liên lạc tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu là xây dựng chương trình \u000aclient tương tác với server bằng các byte stream (DataInputStream/DataOutputStream) để trao đổi \u000athông tin theo trình tự sau: \u000aa. G ửi m ột chu ỗi ch ứa mã sinh viên và mã câu h ỏi ở định d ạng \"studentCode;qCode\". Ví d ụ: \u000a\"B10DCCN000;0D135D6A\". \u000ab. Nhận từ server một số nguyên n, là s ố lần tung xúc x ắc. Ví dụ: Nếu bạn nhận được n = 21 t ừ \u000amáy chủ, có nghĩa bạn sẽ nhận giá trị tung xúc xắc 21 lần. \u000ab. Nhận từ server các giá tr ị sau mỗi lần tung xúc x ắc. Ví d ụ: Server g ửi lần lượt 21 giá tr ị là \u000a1,6,4,4,4,3,2,6,3,4,5,4,5,2,4,5,4,6,1,5,5 \u000ac. Tính xác suất xuất hiện của các giá trị [1,2,3,4,5,6] khi tung xúc sắc và gửi lần lượt xác suất này \u000a(dưới dạng float) lên server theo đúng th ứ tự. Ví dụ gửi lên server lần lượt 6 giá trị là 0.0952381, \u000a0.0952381, 0.0952381, 0.33333334, 0.232209524, 0.14285715 \u000ad. Đóng kết nối và kết thúc chương trình.","statement":"Kết nối TCP cổng 2207, gửi định danh `studentCode;qCode` (utf). Nhận `n` (int). Nhận `rolls` (giá trị 1 đến 6). Gửi `probabilities` (thứ tự mặt 1–6). Tính tần suất tương đối từng mặt xúc xắc. Đóng kết nối sau khi gửi.","assumptions":["GIẢ ĐỊNH: Các lượt là int theo mã tham khảo; tính tần suất từ số lần đếm thay vì dùng số thập phân sai trong ví dụ."],"hints":["Gửi định danh rồi flush.","Đọc các trường theo đúng kiểu và thứ tự.","Tính tần suất tương đối từng mặt xúc xắc.","Gửi kết quả theo đúng thứ tự rồi đóng socket."],"tests":{"public":4,"hidden":6}}
+{
+  "id": "tcp-2207-tung-xuc-xac",
+  "title": "Tung xúc xắc",
+  "qcodes": [
+    "PpWEQ6F0"
+  ],
+  "sources": [
+    {
+      "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+      "ref": "ĐỀ SỐ 1 [B21DCCN370] · Bài 2 · dòng 55"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-data",
+  "port": 2207,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "utf",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "int",
+      "name": "n"
+    },
+    {
+      "dir": "S->C",
+      "type": "repeat",
+      "name": "rolls",
+      "format": "giá trị 1 đến 6",
+      "itemType": "int",
+      "count": {
+        "ref": "n"
+      }
+    },
+    {
+      "dir": "C->S",
+      "type": "repeat",
+      "name": "probabilities",
+      "format": "thứ tự mặt 1–6",
+      "itemType": "float",
+      "count": 6
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Tính tần suất tương đối từng mặt xúc xắc.",
+  "examples": [
+    {
+      "input": "21;1,6,4,4,4,3,2,6,3,4,5,4,5,2,4,5,4,6,1,5,5",
+      "output": "0.0952381,0.0952381,0.0952381,0.33333334,0.232209524,0.14285715"
+    }
+  ],
+  "knowledge": [
+    "thống kê",
+    "float"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": "ThiTCP_2310/TungXucXac.java",
+  "issues": [
+    "Ví dụ mặt 5 ghi 0.232209524 thay cho 5/21. Kiểu từng lượt là int theo mã tham khảo."
+  ],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "[Mã câu hỏi (qCode): PpWEQ6F0].  M ột chương trình servercho phép k ết nối qua TCP tại cổng \n2207 (hỗ trợ thời gian liên lạc tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu là xây dựng chương trình \nclient tương tác với server bằng các byte stream (DataInputStream/DataOutputStream) để trao đổi \nthông tin theo trình tự sau: \na. G ửi m ột chu ỗi ch ứa mã sinh viên và mã câu h ỏi ở định d ạng \"studentCode;qCode\". Ví d ụ: \n\"B10DCCN000;0D135D6A\". \nb. Nhận từ server một số nguyên n, là s ố lần tung xúc x ắc. Ví dụ: Nếu bạn nhận được n = 21 t ừ \nmáy chủ, có nghĩa bạn sẽ nhận giá trị tung xúc xắc 21 lần. \nb. Nhận từ server các giá tr ị sau mỗi lần tung xúc x ắc. Ví d ụ: Server g ửi lần lượt 21 giá tr ị là \n1,6,4,4,4,3,2,6,3,4,5,4,5,2,4,5,4,6,1,5,5 \nc. Tính xác suất xuất hiện của các giá trị [1,2,3,4,5,6] khi tung xúc sắc và gửi lần lượt xác suất này \n(dưới dạng float) lên server theo đúng th ứ tự. Ví dụ gửi lên server lần lượt 6 giá trị là 0.0952381, \n0.0952381, 0.0952381, 0.33333334, 0.232209524, 0.14285715 \nd. Đóng kết nối và kết thúc chương trình.",
+  "statement": "Kết nối TCP cổng 2207, gửi định danh `studentCode;qCode` (utf). Nhận `n` (int). Nhận `rolls` (giá trị 1 đến 6). Gửi `probabilities` (thứ tự mặt 1–6). Tính tần suất tương đối từng mặt xúc xắc. Đóng kết nối sau khi gửi.",
+  "assumptions": [
+    "GIẢ ĐỊNH: Các lượt là int theo mã tham khảo; tính tần suất từ số lần đếm thay vì dùng số thập phân sai trong ví dụ."
+  ],
+  "hints": [
+    "Gửi định danh rồi flush.",
+    "Đọc các trường theo đúng kiểu và thứ tự.",
+    "Tính tần suất tương đối từng mặt xúc xắc.",
+    "Gửi kết quả theo đúng thứ tự rồi đóng socket."
+  ],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  }
+}

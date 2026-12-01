@@ -30,7 +30,7 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
   const draft = user && (await db.query<{ files: SourceFile[]; main_class: string | null }>(
     'SELECT files,main_class FROM drafts WHERE user_id=$1 AND problem_version_id=$2', [user.id, problem.id])).rows[0];
   const identity = user?.student_code && `${user.student_code};${questionCode(user, problem)}`;
-  const ips = content.ips ?? (process.env.EXAM_IPS || '203.162.10.109,36.50.135.242').split(',').map(ip => ip.trim()).filter(Boolean);
+  const ips = content.ips ?? (process.env.EXAM_IPS || '203.162.10.109,36.50.135.242,172.188.19.218').split(',').map(ip => ip.trim()).filter(Boolean);
   const soap = problem.variant.startsWith('ws-'), rmi = problem.variant.startsWith('rmi-');
   return <>
     <Link className="breadcrumb" href="/problems">← Danh sách bài</Link><p className="eyebrow mono">{slug} / V{problem.version}</p>

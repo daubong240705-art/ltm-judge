@@ -1,1 +1,76 @@
-{"id":"tcp-2206-day-con-lien-tiep-tang-dai-nhat","title":"Dãy con liên tiếp tăng dài nhất","qcodes":["RnPqP3f7"],"sources":[{"file":"MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx","ref":"ĐỀ SỐ 3 [B21DCCN012] · Bài 1 · dòng 70"}],"protocol":"TCP","variant":"tcp-byte","port":2206,"service":null,"model":null,"flow":[{"dir":"C->S","type":"raw-text","name":"identity","value":"studentCode;qCode"},{"dir":"S->C","type":"raw-text","name":"numbers","format":"số nguyên cách nhau bằng dấu phẩy"},{"dir":"C->S","type":"raw-text","name":"length","format":"số nguyên thập phân"},{"dir":"close"}],"task":"Tìm độ dài đoạn con liên tiếp tăng nghiêm ngặt dài nhất.","examples":[{"input":"5,10,20,25,50,40,30,35","output":"4"}],"knowledge":["duyệt mảng"],"difficulty":"easy","has_reference_solution":"ThiTCP_2310/DayConTangDaiNhat.java","issues":["Ví dụ đề ghi 4, nhưng 50 nối tiếp đoạn tăng nên đúng theo yêu cầu là 5.","Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."],"scope":"v1","status":"verified","version":"1","originalStatement":"[Mã câu hỏi (qCode): RnPqP3f7].\u000aMột chương trình server hỗ trợ kết nối qua giao thức TCP tại cổng 2206 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu xây dựng chương trình client thực hiện kết nối tới server sử dụng luồng byte dữ liệu (InputStream/OutputStream) để trao đổi thông tin theo thứ tự:\u000aGửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\". Ví dụ: \"B16DCCN999;76B68B3B\".\u000aNhận dữ liệu từ server là một chuỗi các giá trị số nguyên được phân tách bởi ký tự \",\". Ví dụ: 5,10,20,25,50,40,30,35.\u000aTìm chuỗi con tăng dần dài nhất và gửi độ dài của chuỗi đó lên server. Ví dụ: 5,10,20,25 có độ dài 4.\u000aĐóng kết nối và kết thúc chương trình.","statement":"Kết nối TCP cổng 2206. Gửi `studentCode;qCode` dưới dạng byte UTF-8. Nhận số nguyên cách nhau bằng dấu phẩy. Tìm độ dài đoạn con liên tiếp tăng nghiêm ngặt dài nhất. Gửi số nguyên thập phân dưới dạng UTF-8 rồi đóng kết nối.","assumptions":["GIẢ ĐỊNH: Máy chủ mô phỏng đóng nửa ghi sau dữ liệu; client đọc đến EOF, vẫn ghi được phản hồi. Không thêm ký tự phân cách vào thông điệp.","GIẢ ĐỊNH: Đo độ dài đoạn liên tiếp tăng nghiêm ngặt; đoạn ví dụ chứa cả 50 và dài 5."],"hints":["Gửi định danh trước khi đọc dữ liệu.","Đọc luồng byte đến EOF và giải mã UTF-8.","Tìm độ dài đoạn con liên tiếp tăng nghiêm ngặt dài nhất.","Gửi đúng định dạng rồi đóng socket."],"tests":{"public":4,"hidden":6}}
+{
+  "id": "tcp-2206-day-con-lien-tiep-tang-dai-nhat",
+  "title": "Dãy con liên tiếp tăng dài nhất",
+  "qcodes": [
+    "RnPqP3f7"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx",
+      "ref": "ĐỀ SỐ 3 [B21DCCN012] · Bài 1 · dòng 70"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-byte",
+  "port": 2206,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "raw-text",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "raw-text",
+      "name": "numbers",
+      "format": "số nguyên cách nhau bằng dấu phẩy"
+    },
+    {
+      "dir": "C->S",
+      "type": "raw-text",
+      "name": "length",
+      "format": "số nguyên thập phân"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Tìm độ dài đoạn con liên tiếp tăng nghiêm ngặt dài nhất.",
+  "examples": [
+    {
+      "input": "5,10,20,25,50,40,30,35",
+      "output": "4"
+    }
+  ],
+  "knowledge": [
+    "duyệt mảng"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": "ThiTCP_2310/DayConTangDaiNhat.java",
+  "issues": [
+    "Ví dụ đề ghi 4, nhưng 50 nối tiếp đoạn tăng nên đúng theo yêu cầu là 5.",
+    "Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."
+  ],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "[Mã câu hỏi (qCode): RnPqP3f7].\nMột chương trình server hỗ trợ kết nối qua giao thức TCP tại cổng 2206 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu xây dựng chương trình client thực hiện kết nối tới server sử dụng luồng byte dữ liệu (InputStream/OutputStream) để trao đổi thông tin theo thứ tự:\nGửi mã sinh viên và mã câu hỏi theo định dạng \"studentCode;qCode\". Ví dụ: \"B16DCCN999;76B68B3B\".\nNhận dữ liệu từ server là một chuỗi các giá trị số nguyên được phân tách bởi ký tự \",\". Ví dụ: 5,10,20,25,50,40,30,35.\nTìm chuỗi con tăng dần dài nhất và gửi độ dài của chuỗi đó lên server. Ví dụ: 5,10,20,25 có độ dài 4.\nĐóng kết nối và kết thúc chương trình.",
+  "statement": "Kết nối TCP cổng 2206. Gửi `studentCode;qCode` dưới dạng byte UTF-8. Nhận số nguyên cách nhau bằng dấu phẩy. Tìm độ dài đoạn con liên tiếp tăng nghiêm ngặt dài nhất. Gửi số nguyên thập phân dưới dạng UTF-8 rồi đóng kết nối.",
+  "assumptions": [
+    "GIẢ ĐỊNH: Máy chủ mô phỏng đóng nửa ghi sau dữ liệu; client đọc đến EOF, vẫn ghi được phản hồi. Không thêm ký tự phân cách vào thông điệp.",
+    "GIẢ ĐỊNH: Đo độ dài đoạn liên tiếp tăng nghiêm ngặt; đoạn ví dụ chứa cả 50 và dài 5."
+  ],
+  "hints": [
+    "Gửi định danh trước khi đọc dữ liệu.",
+    "Đọc luồng byte đến EOF và giải mã UTF-8.",
+    "Tìm độ dài đoạn con liên tiếp tăng nghiêm ngặt dài nhất.",
+    "Gửi đúng định dạng rồi đóng socket."
+  ],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  }
+}

@@ -1,1 +1,89 @@
-{"id":"rmi-rmiobjectservice-san-pham-1","title":"Sản phẩm – 1","qcodes":["dx3nt4Ij"],"sources":[{"file":"MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf","ref":"ĐỀ SỐ 1 [B21DCCN319] · Bài 4 · dòng 178"}],"protocol":"RMI","variant":"rmi-object","port":1099,"service":"RMIObjectService","model":{"class":"RMI.Product","serialVersionUID":"20151107L","fields":[["id","String"],["code","String"],["importPrice","double"],["exportPrice","double"]]},"flow":[{"dir":"S->C","type":"rpc-return","name":"input","method":"requestObject","args":["studentCode","qCode"],"javaType":"Product","declaredType":"Serializable"},{"dir":"C->S","type":"rpc-submit","name":"result","method":"submitObject","args":["studentCode","qCode","result"],"javaType":"Product","declaredType":"Serializable"},{"dir":"close"}],"task":"Đổi code thành chữ hoa và gán exportPrice = importPrice × 1,2.","examples":[],"knowledge":["RMI","Object"],"difficulty":"medium","has_reference_solution":"RMI/B21DCCN319/XuLySanPham1.java","issues":["Constructor trong PDF khai giá String nhưng thuộc tính và model Java dùng double."],"scope":"later","status":"verified","assumptions":["GIẢ ĐỊNH: Dùng constructor với hai giá double theo model RMI.Product gốc."],"ips":["203.162.10.109"],"version":1}
+{
+  "id": "rmi-rmiobjectservice-san-pham-1",
+  "title": "Sản phẩm – 1",
+  "qcodes": [
+    "dx3nt4Ij"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+      "ref": "ĐỀ SỐ 1 [B21DCCN319] · Bài 4 · dòng 178"
+    }
+  ],
+  "protocol": "RMI",
+  "variant": "rmi-object",
+  "port": 1099,
+  "service": "RMIObjectService",
+  "model": {
+    "class": "RMI.Product",
+    "serialVersionUID": "20151107L",
+    "fields": [
+      [
+        "id",
+        "String"
+      ],
+      [
+        "code",
+        "String"
+      ],
+      [
+        "importPrice",
+        "double"
+      ],
+      [
+        "exportPrice",
+        "double"
+      ]
+    ]
+  },
+  "flow": [
+    {
+      "dir": "S->C",
+      "type": "rpc-return",
+      "name": "input",
+      "method": "requestObject",
+      "args": [
+        "studentCode",
+        "qCode"
+      ],
+      "javaType": "Product",
+      "declaredType": "Serializable"
+    },
+    {
+      "dir": "C->S",
+      "type": "rpc-submit",
+      "name": "result",
+      "method": "submitObject",
+      "args": [
+        "studentCode",
+        "qCode",
+        "result"
+      ],
+      "javaType": "Product",
+      "declaredType": "Serializable"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Đổi code thành chữ hoa và gán exportPrice = importPrice × 1,2.",
+  "examples": [],
+  "knowledge": [
+    "RMI",
+    "Object"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": "RMI/B21DCCN319/XuLySanPham1.java",
+  "issues": [
+    "Constructor trong PDF khai giá String nhưng thuộc tính và model Java dùng double."
+  ],
+  "scope": "later",
+  "status": "published",
+  "assumptions": [
+    "GIẢ ĐỊNH: Dùng constructor với hai giá double theo model RMI.Product gốc."
+  ],
+  "ips": [
+    "203.162.10.109"
+  ],
+  "version": 1
+}

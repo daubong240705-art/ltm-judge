@@ -1,1 +1,76 @@
-{"id":"tcp-2206-lon-thu-hai","title":"Lớn thứ hai","qcodes":["4XNRzWzl"],"sources":[{"file":"TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf","ref":"ĐỀ SỐ 1 [B21DCCN370] · Bài 1 · dòng 43"}],"protocol":"TCP","variant":"tcp-byte","port":2206,"service":null,"model":null,"flow":[{"dir":"C->S","type":"raw-text","name":"identity","value":"studentCode;qCode"},{"dir":"S->C","type":"raw-text","name":"numbers","format":"số nguyên cách nhau bằng dấu phẩy"},{"dir":"C->S","type":"raw-text","name":"result","format":"value,index, chỉ số từ 0"},{"dir":"close"}],"task":"Tìm giá trị lớn thứ hai và vị trí trong mảng gốc.","examples":[{"input":"1,3,9,19,33,20","output":"20,5"}],"knowledge":["thứ tự thống kê"],"difficulty":"easy","has_reference_solution":"ThiTCP_2310/secMax.java","issues":["GIẢ ĐỊNH: giá trị phân biệt, lấy vị trí đầu nếu trùng.","Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."],"scope":"v1","status":"verified","version":"1","originalStatement":"[Mã câu hỏi (qCode): 4XNRzWzl].  Một chương trình server cho phép kết nối qua giao thức TCP \u000atại cổng 2206 (thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương \u000atrình client tương tác tới server ở trên sử dụng các luồng byte (InputStream/OutputStream) để trao \u000ađổi thông tin theo thứ tự:  \u000aa. Gửi mã sinh viên và mã câu h ỏi theo đ ịnh d ạng \"studentCode;qCode\". Ví d ụ: \u000a\"B16DCCN999;2B3A6510\" \u000ab. Nhận dữ liệu từ server là một chuỗi các giá trị số nguyên được phân tách nhau bởi ký tự \",\". \u000aVí dụ: 1,3,9,19,33,20 \u000ac. Tìm và gửi lên server giá trị lớn thứ hai cùng vị trí xuất hiện của nó trong chuỗi.Ví dụ: 20,5 \u000ad. Đóng kết nối và kết thúc chương trình.","statement":"Kết nối TCP cổng 2206. Gửi `studentCode;qCode` dưới dạng byte UTF-8. Nhận số nguyên cách nhau bằng dấu phẩy. Tìm giá trị lớn thứ hai và vị trí trong mảng gốc. Gửi value,index, chỉ số từ 0 dưới dạng UTF-8 rồi đóng kết nối.","assumptions":["GIẢ ĐỊNH: Máy chủ mô phỏng đóng nửa ghi sau dữ liệu; client đọc đến EOF, vẫn ghi được phản hồi. Không thêm ký tự phân cách vào thông điệp.","GIẢ ĐỊNH: Xếp hạng theo giá trị phân biệt; nếu trùng giá trị, lấy vị trí xuất hiện đầu tiên, tính từ 0."],"hints":["Gửi định danh trước khi đọc dữ liệu.","Đọc luồng byte đến EOF và giải mã UTF-8.","Tìm giá trị lớn thứ hai và vị trí trong mảng gốc.","Gửi đúng định dạng rồi đóng socket."],"tests":{"public":4,"hidden":6}}
+{
+  "id": "tcp-2206-lon-thu-hai",
+  "title": "Lớn thứ hai",
+  "qcodes": [
+    "4XNRzWzl"
+  ],
+  "sources": [
+    {
+      "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+      "ref": "ĐỀ SỐ 1 [B21DCCN370] · Bài 1 · dòng 43"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-byte",
+  "port": 2206,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "raw-text",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "raw-text",
+      "name": "numbers",
+      "format": "số nguyên cách nhau bằng dấu phẩy"
+    },
+    {
+      "dir": "C->S",
+      "type": "raw-text",
+      "name": "result",
+      "format": "value,index, chỉ số từ 0"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Tìm giá trị lớn thứ hai và vị trí trong mảng gốc.",
+  "examples": [
+    {
+      "input": "1,3,9,19,33,20",
+      "output": "20,5"
+    }
+  ],
+  "knowledge": [
+    "thứ tự thống kê"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": "ThiTCP_2310/secMax.java",
+  "issues": [
+    "GIẢ ĐỊNH: giá trị phân biệt, lấy vị trí đầu nếu trùng.",
+    "Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."
+  ],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "originalStatement": "[Mã câu hỏi (qCode): 4XNRzWzl].  Một chương trình server cho phép kết nối qua giao thức TCP \ntại cổng 2206 (thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương \ntrình client tương tác tới server ở trên sử dụng các luồng byte (InputStream/OutputStream) để trao \nđổi thông tin theo thứ tự:  \na. Gửi mã sinh viên và mã câu h ỏi theo đ ịnh d ạng \"studentCode;qCode\". Ví d ụ: \n\"B16DCCN999;2B3A6510\" \nb. Nhận dữ liệu từ server là một chuỗi các giá trị số nguyên được phân tách nhau bởi ký tự \",\". \nVí dụ: 1,3,9,19,33,20 \nc. Tìm và gửi lên server giá trị lớn thứ hai cùng vị trí xuất hiện của nó trong chuỗi.Ví dụ: 20,5 \nd. Đóng kết nối và kết thúc chương trình.",
+  "statement": "Kết nối TCP cổng 2206. Gửi `studentCode;qCode` dưới dạng byte UTF-8. Nhận số nguyên cách nhau bằng dấu phẩy. Tìm giá trị lớn thứ hai và vị trí trong mảng gốc. Gửi value,index, chỉ số từ 0 dưới dạng UTF-8 rồi đóng kết nối.",
+  "assumptions": [
+    "GIẢ ĐỊNH: Máy chủ mô phỏng đóng nửa ghi sau dữ liệu; client đọc đến EOF, vẫn ghi được phản hồi. Không thêm ký tự phân cách vào thông điệp.",
+    "GIẢ ĐỊNH: Xếp hạng theo giá trị phân biệt; nếu trùng giá trị, lấy vị trí xuất hiện đầu tiên, tính từ 0."
+  ],
+  "hints": [
+    "Gửi định danh trước khi đọc dữ liệu.",
+    "Đọc luồng byte đến EOF và giải mã UTF-8.",
+    "Tìm giá trị lớn thứ hai và vị trí trong mảng gốc.",
+    "Gửi đúng định dạng rồi đóng socket."
+  ],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  }
+}
