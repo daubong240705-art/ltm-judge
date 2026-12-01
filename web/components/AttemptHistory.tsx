@@ -8,10 +8,14 @@ import { Mascot } from './Mascot';
 import { Pager } from './Pager';
 
 const attemptTime = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit',
-  year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', fractionalSecondDigits: 3, hourCycle: 'h23' });
+  year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
 function timestamp(value: string) {
   const parts = Object.fromEntries(attemptTime.formatToParts(new Date(value)).map(part => [part.type, part.value]));
-  return `${parts.hour}:${parts.minute}:${parts.second}.${parts.fractionalSecond} ${parts.day}/${parts.month}/${parts.year}`;
+  return `${parts.hour}:${parts.minute}:${parts.second} ${parts.day}/${parts.month}/${parts.year}`;
+}
+// Bỏ phần "[hex …]" mà các lượt chạy cũ (TCP Byte) đã lưu kèm, chỉ giữ văn bản dễ đọc.
+export function withoutHex(value: string | null) {
+  return (value ?? '').replace(/ \[hex(?: [0-9a-f]{2})+(?: …)?\]/gi, '');
 }
 
 export function AttemptHistory({ slug, endpoint, initial, path, search, live = true }: {
@@ -80,7 +84,7 @@ export function AttemptHistory({ slug, endpoint, initial, path, search, live = t
           <div className="section-head attempt-head"><span className="verdict">{label}</span>
             <time dateTime={entry.started_at} className="mono">{timestamp(entry.started_at)}</time></div>
           <dl className="attempt-values">{([['Input', entry.input_text], ['Expected', entry.expected_text], ['Submitted', entry.submitted_text]]).map(([name, value]) =>
-            <div key={name}><dt>{name}</dt><dd className="mono">{value || '—'}</dd></div>)}</dl>
+            <div key={name}><dt>{name}</dt><dd className="mono">{withoutHex(value) || '—'}</dd></div>)}</dl>
         </li>;
       })}</ol> : !error && <p className="empty muted">{live ? 'Chưa có lần kết nối nào — chạy chương trình của bạn với mã câu hỏi ở trên.' : 'Chưa có lần kết nối nào.'}</p>}
       <Pager window={history.window} path={path} search={search} noun="Lượt" pageKey="attemptPage" sizeKey="attemptSize" anchor="attempts" />

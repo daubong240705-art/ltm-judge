@@ -126,11 +126,7 @@ final class ExamAttempt {
     private static String preview(Object value, int depth) {
         if (value == null || value instanceof Number || value instanceof Character || value instanceof Boolean || value instanceof String)
             return clip(String.valueOf(value), 1024);
-        if (value instanceof byte[] raw) {
-            int size = Math.min(96, raw.length);
-            return clip(new String(raw, 0, size, StandardCharsets.UTF_8), 128) + " [hex "
-                    + HexFormat.ofDelimiter(" ").formatHex(raw, 0, size) + (size < raw.length ? " …]" : "]");
-        }
+        if (value instanceof byte[] raw) return clip(new String(raw, StandardCharsets.UTF_8), 1024);
         // Ngày giờ của WS (dateTime): hiển thị dạng yyyy-MM-dd cho dễ đọc thay vì XMLGregorianCalendarImpl{}.
         if (value instanceof javax.xml.datatype.XMLGregorianCalendar calendar)
             return String.format("%04d-%02d-%02d", calendar.getYear(), calendar.getMonth(), calendar.getDay());
