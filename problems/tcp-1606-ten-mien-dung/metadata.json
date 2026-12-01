@@ -69,5 +69,6 @@
   },
   "ips": [
     "172.188.19.218"
-  ]
+  ],
+  "statementMarkdown": "Server cho phép kết nối qua giao thức TCP tại cổng 1606, với thời gian giao tiếp tối đa 5 giây cho mỗi yêu cầu. Viết chương trình client sử dụng luồng ký tự (`BufferedWriter`/`BufferedReader`) theo kịch bản sau.\n\na. Gửi chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng `MaSV;MaCauhoi`.\n\n**Ví dụ:** `B20DCCN999;ABCDEF`\n\nb. Nhận một chuỗi ngẫu nhiên là danh sách tên miền từ server.\n\n**Ví dụ:** `giHgWHwkLf0Rd0.io, I7jpjuRw13D.io, wXf6GP3KP.vn, MdpIzhxDVtTFTF.edu, TUHuMfn25chmw.vn, HHjE9.com, 4hJld2m2yiweto.vn, y2L4SQwH.vn, s2aUrZGdzS.com, 4hXfJe9giAA.edu`\n\nc. Tìm các tên miền `.edu` và gửi lên server.\n\n**Ví dụ:** `MdpIzhxDVtTFTF.edu, 4hXfJe9giAA.edu`\n\nd. Đóng kết nối và kết thúc chương trình."
 }

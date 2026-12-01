@@ -68,5 +68,6 @@
   "tests": {
     "public": 4,
     "hidden": 6
-  }
+  },
+  "statementMarkdown": "Server giao tiếp qua giao thức UDP tại cổng 2207. Viết chương trình client trao đổi thông điệp dạng chuỗi với server theo kịch bản sau.\n\na. Gửi gói tin chứa chuỗi gồm mã sinh viên và mã câu hỏi theo định dạng `;studentCode;qCode`.\n\n**Ví dụ:** `;B15DCCN001;825EE3A7`\n\nb. Nhận chuỗi theo định dạng `requestId;strEncode;s`, trong đó `requestId` là chuỗi ngẫu nhiên duy nhất, `strEncode` là thông điệp đã mã hóa Caesar và `s` là số nguyên chỉ độ dịch.\n\nc. Giải mã thông điệp và gửi kết quả theo định dạng `requestId;strDecode`.\n\nd. Đóng socket và kết thúc chương trình.\n\n> Ghi chú: Dịch lùi để giải mã, chỉ đổi chữ ASCII."
 }

@@ -64,5 +64,6 @@
   "ips": [
     "203.162.10.109"
   ],
-  "version": 1
+  "version": 1,
+  "statementMarkdown": "RMI Server cung cấp giao diện gọi từ xa. Viết chương trình RMI client kết nối tới registry tại cổng 1099 và tra cứu tên đăng ký `RMICharacterService`.\n\n**Giao diện từ xa:**\n\n```java\npackage RMI;\n\nimport java.rmi.Remote;\nimport java.rmi.RemoteException;\n\npublic interface CharacterService extends Remote {\n    String requestCharacter(String studentCode, String qCode) throws RemoteException;\n    void submitCharacter(String studentCode, String qCode, String strSubmit) throws RemoteException;\n}\n```\n\na. Gọi `requestCharacter` để nhận chuỗi đầu vào.\n\nb. Đếm số lần xuất hiện của từng ký tự, kể cả dấu cách. Theo thứ tự xuất hiện lần đầu, ghép từng ký tự với số lần xuất hiện theo mẫu `<Ký tự><Số lần xuất hiện>`. **Ví dụ:** `AAABBC` → `A3B2C1`.\n\nc. Gọi `submitCharacter` để gửi chuỗi kết quả.\n\nd. Kết thúc chương trình client."
 }

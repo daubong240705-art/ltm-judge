@@ -82,5 +82,6 @@
   "tests": {
     "public": 4,
     "hidden": 6
-  }
+  },
+  "statementMarkdown": "Server cho phép kết nối qua giao thức TCP tại cổng 2207, với thời gian giao tiếp tối đa 5 giây cho mỗi yêu cầu. Viết chương trình client sử dụng luồng dữ liệu (`DataInputStream`/`DataOutputStream`) theo kịch bản sau.\n\na. Gửi chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng `studentCode;qCode`.\n\n**Ví dụ:** `B10DCCN000;0D135D6A`\n\nb. Nhận số nguyên `n` là số lần tung xúc xắc. **Ví dụ:** `n = 21`.\n\nc. Nhận lần lượt giá trị của `n` lần tung.\n\n**Ví dụ:** `1,6,4,4,4,3,2,6,3,4,5,4,5,2,4,5,4,6,1,5,5`\n\nd. Tính xác suất xuất hiện của từng mặt từ `1` đến `6` và gửi lần lượt sáu giá trị `float` theo đúng thứ tự.\n\n**Ví dụ trong đề gốc:** `0.0952381, 0.0952381, 0.0952381, 0.33333334, 0.232209524, 0.14285715`\n\ne. Đóng kết nối và kết thúc chương trình.\n\n> Ghi chú: Các lượt nhận là `int`; tính xác suất từ tần suất thực tế, không dùng các số thập phân bị sai trong ví dụ gốc."
 }

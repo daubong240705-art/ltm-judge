@@ -63,5 +63,6 @@
   },
   "ips": [
     "172.188.19.218"
-  ]
+  ],
+  "statementMarkdown": "Server cho phép kết nối qua giao thức TCP tại cổng 1606, với thời gian giao tiếp tối đa 5 giây cho mỗi yêu cầu. Viết chương trình client sử dụng luồng ký tự (`BufferedWriter`/`BufferedReader`) theo kịch bản sau.\n\na. Gửi chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng `studentCode;qCode`.\n\n**Ví dụ:** `B20DCCN999;ABCDEF`\n\nb. Nhận từ server một chuỗi chỉ chứa ký tự thường.\n\nc. Loại bỏ các nguyên âm trong chuỗi và gửi kết quả lên server.\n\nd. Đóng kết nối và kết thúc chương trình."
 }

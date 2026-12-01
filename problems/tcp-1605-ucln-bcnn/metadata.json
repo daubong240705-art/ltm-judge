@@ -73,5 +73,6 @@
   },
   "ips": [
     "172.188.19.218"
-  ]
+  ],
+  "statementMarkdown": "Server cho phép kết nối qua giao thức TCP tại cổng 1605, với thời gian giao tiếp tối đa 5 giây cho mỗi yêu cầu. Viết chương trình client sử dụng luồng dữ liệu (`DataInputStream`/`DataOutputStream`) theo kịch bản sau.\n\na. Gửi chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng `studentCode;qCode`.\n\n**Ví dụ:** `B20DCCN999;ABCDEF`\n\nb. Nhận lần lượt hai số nguyên `a` và `b` từ server.\n\nc. Gửi lần lượt ước chung lớn nhất và bội chung nhỏ nhất của hai số lên server theo đúng thứ tự.\n\nd. Đóng kết nối và kết thúc chương trình."
 }
