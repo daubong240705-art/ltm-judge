@@ -3953,8 +3953,7 @@
     "has_reference_solution": "RMI/B21DCCN319/XuLyVanBan.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-phan-tu-xuat-hien-nhieu-lan-nhat",
@@ -4518,8 +4517,7 @@
       "Ví dụ A;HELLO → IFMMN không tương ứng với XOR ký tự ASCII A."
     ],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Ví dụ A;HELLO → IFMMN không tương ứng với XOR ký tự ASCII A."
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-chuyen-doi-he-bat-phan",
@@ -4801,8 +4799,7 @@
     "has_reference_solution": "RMI/B21DCCN012/DemSoLanXH2.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-phep-xor-2",
@@ -5079,8 +5076,7 @@
     "has_reference_solution": "RMI/B21DCCN015/ChuyenDoiLaMaThapPhan.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-giai-ma",
@@ -5333,8 +5329,7 @@
     "has_reference_solution": "RMI/B21DCCN021/MaHoaVigen.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmiobjectservice-bai-toan-quan-ly-he-thong-thuong-mai-dien-tu",
@@ -5544,8 +5539,7 @@
       "Tên nói mã hóa, bước xử lý yêu cầu giải mã."
     ],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Tên nói mã hóa, bước xử lý yêu cầu giải mã."
+    "status": "published"
   },
   {
     "id": "rmi-rmiobjectservice-bai-toan-quan-ly-sinh-vien",
@@ -5877,8 +5871,7 @@
     "has_reference_solution": "RMI/B21DCCN029/MaHoaBase64.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmiobjectservice-to-chuc-su-kien",
@@ -6041,8 +6034,7 @@
     "has_reference_solution": "RMI/B21DCCN032/ChuyenDoiThapPhanLaMa.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-ma-hoa-hexa",
@@ -6463,8 +6455,7 @@
     "has_reference_solution": "RMI/B21DCCN053/MaHoaURL.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-phan-tu-lon-thu-k",

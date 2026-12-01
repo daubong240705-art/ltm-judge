@@ -64,7 +64,7 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | udp-2207-sap-xep-theo-vi-tri-ban-dau | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | udp-2208-tong-hai-so-nhi-phan | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmidataservice-bo-ba-so-pytago | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmicharacterservice-xu-ly-xau-ky-tu | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmicharacterservice-xu-ly-xau-ky-tu | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-phan-tu-xuat-hien-nhieu-lan-nhat | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmiobjectservice-san-pham-1 | rmi-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmidataservice-hoan-vi-ke-tiep | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
@@ -72,35 +72,35 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | rmi-rmibyteservice-phan-tu-xuat-hien-it-lan-nhat | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmiobjectservice-san-pham-2 | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Phần gửi gọi nhầm Product; lớp được định nghĩa là ProductX. |
 | rmi-rmidataservice-phan-tu-lon-thu-k | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmicharacterservice-phep-xor-1 | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Ví dụ A;HELLO → IFMMN không tương ứng với XOR ký tự ASCII A. |
+| rmi-rmicharacterservice-phep-xor-1 | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-chuyen-doi-he-bat-phan | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-1 | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Đề viết “số chữ số của pageCount” nhưng ví dụ dùng giá trị 345; quy tắc đếm chữ của tiêu đề cần đối chiếu log. |
 | rmi-rmidataservice-doi-tien | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmicharacterservice-dem-so-lan-xuat-hien-2 | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmicharacterservice-dem-so-lan-xuat-hien-2 | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-phep-xor-2 | rmi-byte | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-2 | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmidataservice-liet-ke-so-nguyen-to | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmicharacterservice-chuyen-doi-la-ma-thap-phan | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmicharacterservice-chuyen-doi-la-ma-thap-phan | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-giai-ma | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmidataservice-phuong-sai-do-lech-chuan | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmidataservice-liet-ke-so-doi-xung | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmicharacterservice-ma-hoa-vigenere | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmicharacterservice-ma-hoa-vigenere | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmiobjectservice-bai-toan-quan-ly-he-thong-thuong-mai-dien-tu | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmidataservice-phan-tich-ra-thua-so-nguyen-to | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmicharacterservice-ma-hoa-caesar-1 | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Tên nói mã hóa, bước xử lý yêu cầu giải mã. |
+| rmi-rmicharacterservice-ma-hoa-caesar-1 | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmiobjectservice-bai-toan-quan-ly-sinh-vien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmidataservice-liet-ke-so-chinh-phuong | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-ma-hoa-caesar-2 | rmi-byte | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmibyteservice-sap-xep-chan-le | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmicharacterservice-ma-hoa-base64 | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmicharacterservice-ma-hoa-base64 | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmiobjectservice-to-chuc-su-kien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Constructor đề ghi id int, nhưng danh sách thuộc tính và Java ghi String; ví dụ LCR1205 cũng không khớp quy tắc đầu/cuối của Charity Run. |
-| rmi-rmicharacterservice-chuyen-doi-thap-phan-la-ma | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmicharacterservice-chuyen-doi-thap-phan-la-ma | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-ma-hoa-hexa | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-nen-rle | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmiobjectservice-bai-toan-quan-ly-nhan-vien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmiobjectservice-quan-ly-ve-su-kien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmidataservice-sinh-to-hop | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmicharacterservice-ma-hoa-url | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmicharacterservice-ma-hoa-url | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-phan-tu-lon-thu-k | rmi-byte | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. “Vị trí của K” diễn giải là vị trí phần tử được chọn, không phải byte chứa tham số K. |
 | ws-dataservice-phan-tich-ra-thua-so-nguyen-to | ws-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | ws-characterservice-sap-xep-chuoi-theo-so-nguyen-am | ws-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
@@ -162,7 +162,7 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | ws-data-jnp-961 | ws-data | draft | Ngoài phạm vi 12b (`rmi-data`); chưa có bộ chấm WS ở cổng 2221. Gần `ws-dataservice-tim-so-lon-nhat` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
 | tcp-data-jnp-988 | tcp-data | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 
-**Tổng:** 85 published, 0 verified, 72 draft.
+**Tổng:** 94 published, 0 verified, 63 draft.
 
 ## Giai đoạn 12b — RMI Data
 
@@ -173,3 +173,12 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 - `java judge/tools/SelfTest.java`: PASS 45/45; lời giải đúng đạt 130/130 test mỗi lượt. `java judge/tools/ExamServerTest.java`: 85 AC, 33 WA. Kiểm tra kết nối loopback riêng trên 2221: registry và stub RMI dùng 2221; WSDL SOAP công bố `http://localhost:2221/JNPWS/DataService?wsdl`.
 - `python scripts/check_statements.py`: 85/85 đạt. `python scripts/check_flows.py` với stdout UTF-8: 85/85 flow khớp schema.
 - Tệp thay đổi: 10 thư mục đề và 10 báo cáo tương ứng trong `docs/verify/`, `problems/_inventory.json`, `problems/_bank.json`, `docs/EXTERNAL_IMPORT.md`, báo cáo này; `judge/src/judge/{ExamRpc,ExamServer,ProblemSpec,RmiServer,RpcProblems,RpcSession,SoapServer}.java` và `judge/tools/VerifyProblems.java`.
+
+## Giai đoạn 12b — RMI Character
+
+- Xuất bản 9 đề; tổng cộng 10/10 đề `rmi-character` đã xuất bản, không còn đề nháp trong dạng này. Các đề đều giữ registry 1099 và hợp đồng `RMI.CharacterService`; không có model tuần tự hóa mới.
+- GIẢ ĐỊNH: XOR theo phép toán trên từng ký tự như mô tả và lời giải tham khảo, không theo ví dụ sai `A;HELLO → IFMMN`. Caesar dịch lùi theo bước b và c của đề gốc. Quy ước còn lại nằm trong báo cáo từng đề: JSON phẳng và thứ tự cặp, La Mã 1–3999, bảng chữ cái Vigenère, Base64 UTF-8, URL ASCII với khoảng trắng `%20`.
+- Mỗi đề mới đạt `VerifyProblems --only <id>`: lời giải chuẩn 10/10; hai lời giải sai lần lượt nhận `Protocol Error` và `WA` sau hai lượt cùng seed.
+- `python scripts/check_statements.py`: 94/94 đạt; `python scripts/check_flows.py`: 94/94 flow khớp schema (stdout UTF-8).
+- Cổng 2221 đã được hỗ trợ theo catalog, nhưng không có đề RMI Character nào dùng cổng này. Đề WS dùng 2221 để lượt tương ứng; không sửa Compose. Không chạy trên máy chủ thi thật.
+- Tệp thay đổi: 9 thư mục đề trong `problems/`, 9 báo cáo tương ứng trong `docs/verify/`, `problems/_inventory.json`, `problems/_bank.json`, `judge/src/judge/RpcProblems.java` và báo cáo này.

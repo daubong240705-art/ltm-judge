@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"B AAb!!b!B  "},"expected":{"result":"{\"B\": 2, \" \": 3, \"A\": 2, \"b\": 2, \"!\": 3}"}},
+  {"ordinal":2,"input":{"input":"B A bbbb "},"expected":{"result":"{\"B\": 1, \" \": 3, \"A\": 1, \"b\": 4}"}},
+  {"ordinal":3,"input":{"input":"B AcB!?bca  "},"expected":{"result":"{\"B\": 2, \" \": 3, \"A\": 1, \"c\": 2, \"!\": 1, \"?\": 1, \"b\": 1, \"a\": 1}"}},
+  {"ordinal":4,"input":{"input":"B A?bAa! Aa?b?c?B?!bb"},"expected":{"result":"{\"B\": 2, \" \": 2, \"A\": 3, \"?\": 5, \"b\": 4, \"a\": 2, \"!\": 2, \"c\": 1}"}}
+]

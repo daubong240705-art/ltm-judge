@@ -13,6 +13,15 @@ final class RpcProblems {
             case "rmi-rmibyteservice-nen-rle" -> new Registry(id, "rmi-byte", 1099, new CompressRmiRle(), null);
             case "rmi-rmibyteservice-chuyen-doi-he-bat-phan" -> new Registry(id, "rmi-byte", 1099, new OctalSpec(), null);
             case "rmi-rmicharacterservice-dem-so-lan-xuat-hien-1" -> new Registry(id, "rmi-character", 1099, new FrequencySpec(), null);
+            case "rmi-rmicharacterservice-xu-ly-xau-ky-tu" -> new Registry(id, "rmi-character", 1099, new JsonParitySpec(), null);
+            case "rmi-rmicharacterservice-phep-xor-1" -> new Registry(id, "rmi-character", 1099, new CharacterXorSpec(), null);
+            case "rmi-rmicharacterservice-dem-so-lan-xuat-hien-2" -> new Registry(id, "rmi-character", 1099, new JsonFrequencySpec(), null);
+            case "rmi-rmicharacterservice-chuyen-doi-la-ma-thap-phan" -> new Registry(id, "rmi-character", 1099, new RomanToDecimalSpec(), null);
+            case "rmi-rmicharacterservice-chuyen-doi-thap-phan-la-ma" -> new Registry(id, "rmi-character", 1099, new DecimalToRomanSpec(), null);
+            case "rmi-rmicharacterservice-ma-hoa-vigenere" -> new Registry(id, "rmi-character", 1099, new VigenereSpec(), null);
+            case "rmi-rmicharacterservice-ma-hoa-caesar-1" -> new Registry(id, "rmi-character", 1099, new DecryptCaesarSpec(), null);
+            case "rmi-rmicharacterservice-ma-hoa-base64" -> new Registry(id, "rmi-character", 1099, new EncodeBase64Spec(), null);
+            case "rmi-rmicharacterservice-ma-hoa-url" -> new Registry(id, "rmi-character", 1099, new EncodeUrlSpec(), null);
             case "rmi-rmidataservice-phan-tu-lon-thu-k" -> new Registry(id, "rmi-data", 1099, new RankSpec(), null);
             case "rmi-rmidataservice-bo-ba-so-pytago" -> new Registry(id, "rmi-data", 1099, new PythagoreanTriples(), null);
             case "rmi-rmidataservice-hoan-vi-ke-tiep" -> new Registry(id, "rmi-data", 1099, new NextPermutation(), null);
