@@ -18,6 +18,10 @@ record Registry(String id, String variant, int port, ProblemSpec spec, Class<?> 
             case "tcp-2206-day-con-lien-tiep-khong-lap-dai-nhat" -> new Registry(id, "tcp-byte", 2206, new DayConLienTiepKhongLapDaiNhat(), null);
             case "tcp-2206-lon-thu-hai" -> new Registry(id, "tcp-byte", 2206, new LonThuHai(), null);
             case "tcp-2206-day-so-collatz" -> new Registry(id, "tcp-byte", 2206, new DaySoCollatz(), null);
+            case "tcp-byte-jnp-1511" -> new Registry(id, "tcp-byte", 2206, new UnsignedByteChecksum(), null);
+            case "tcp-byte-jnp-1811" -> new Registry(id, "tcp-byte", 2206, new PrimePositionChecksum(), null);
+            case "tcp-byte-jnp-700" -> new Registry(id, "tcp-byte", 2206, new PipeSeparatedSum(), null);
+            case "tcp-byte-jnp-704" -> new Registry(id, "tcp-byte", 2206, new LongestIncreasingSubsequence(), null);
             case "tcp-2206-sap-xep-chan-le" -> new Registry(id, "tcp-byte", 2206, new SapXepChanLe(), null);
             case "tcp-2206-khoang-cach-nho-nhat" -> new Registry(id, "tcp-byte", 2206, new KhoangCachNhoNhat(), null);
             case "tcp-2206-tong-gap-doi-trung-binh" -> new Registry(id, "tcp-byte", 2206, new TongGapDoiTrungBinh(), null);

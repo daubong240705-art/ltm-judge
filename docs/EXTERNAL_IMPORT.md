@@ -23,7 +23,7 @@ Khi nhập, các đề WS nguồn ngoài ghi cổng 2221 được giữ cổng g
 | `dbpshit-client/master_jnp_questions_bank.json` | `JNP-1452` | Loại | `—` | Biến thể `TCP_NIO` ngoài phạm vi. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `JNP-1453` | Loại | `—` | Biến thể `TCP_NIO` ngoài phạm vi. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `JNP-1455` | Loại | `—` | Biến thể `TCP_NIO` ngoài phạm vi. |
-| `dbpshit-client/master_jnp_questions_bank.json` | `Q1511` | Mới | `tcp-byte-jnp-1511` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
+| `dbpshit-client/master_jnp_questions_bank.json` | `Q1511` | Mới | `tcp-byte-jnp-1511` | Đã xuất bản ở giai đoạn 12b; mã tham chiếu lấy từ `userAlias`. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `Q1521` | Mới | `tcp-data-jnp-1521` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `Q1522` | Mới | `tcp-data-jnp-1522` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `Q1531` | Mới | `tcp-char-jnp-1531` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
@@ -31,7 +31,7 @@ Khi nhập, các đề WS nguồn ngoài ghi cổng 2221 được giữ cổng g
 | `dbpshit-client/master_jnp_questions_bank.json` | `Q1542` | Mới | `tcp-object-jnp-1542` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `Q1561` | Loại | `—` | Biến thể `TCP_NIO` ngoài phạm vi. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `Q1562` | Loại | `—` | Biến thể `TCP_NIO` ngoài phạm vi. |
-| `dbpshit-client/master_jnp_questions_bank.json` | `Q1811` | Mới | `tcp-byte-jnp-1811` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
+| `dbpshit-client/master_jnp_questions_bank.json` | `Q1811` | Mới | `tcp-byte-jnp-1811` | Đã xuất bản ở giai đoạn 12b; mã tham chiếu lấy từ `userAlias`. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `Q1821` | Mới | `tcp-data-jnp-1821` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `Q1822` | Mới | `tcp-data-jnp-1822` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `Q1831` | Mới | `tcp-char-jnp-1831` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
@@ -68,10 +68,10 @@ Khi nhập, các đề WS nguồn ngoài ghi cổng 2221 được giữ cổng g
 | `dbpshit-client/master_jnp_questions_bank.json` | `Q2252` | Loại | `—` | Biến thể `SOAP_CHARACTER` ngoài phạm vi. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `Q2262` | Loại | `—` | Biến thể `SOAP_OBJECT` ngoài phạm vi. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `JNP-600` | Mới | `tcp-char-jnp-600` | Chưa có bộ chấm được kiểm chứng qua Exam Server. Gần `tcp-1606-ten-mien-dung` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
-| `dbpshit-client/master_jnp_questions_bank.json` | `JNP-700` | Mới | `tcp-byte-jnp-700` | Chưa có bộ chấm được kiểm chứng qua Exam Server. Gần `tcp-1604-tong-cac-so` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
+| `dbpshit-client/master_jnp_questions_bank.json` | `JNP-700` | Mới | `tcp-byte-jnp-700` | Đã xuất bản ở giai đoạn 12b; mã tham chiếu lấy từ `userAlias`. Gần `tcp-1604-tong-cac-so` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `JNP-701` | Trùng | `tcp-2206-khoang-cach-nho-nhat` |  |
 | `dbpshit-client/master_jnp_questions_bank.json` | `JNP-702` | Trùng | `tcp-2206-lon-thu-hai` |  |
-| `dbpshit-client/master_jnp_questions_bank.json` | `JNP-704` | Mới | `tcp-byte-jnp-704` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
+| `dbpshit-client/master_jnp_questions_bank.json` | `JNP-704` | Mới | `tcp-byte-jnp-704` | Đã xuất bản ở giai đoạn 12b; mã tham chiếu lấy từ `userAlias`. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `JNP-705` | Trùng | `tcp-2206-day-con-lien-tiep-khong-lap-dai-nhat` |  |
 | `dbpshit-client/master_jnp_questions_bank.json` | `JNP-721` | Trùng | `tcp-2208-dem-so-lan-xuat-hien` |  |
 | `dbpshit-client/master_jnp_questions_bank.json` | `JNP-800` | Mới | `tcp-data-jnp-800` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |

@@ -137,13 +137,13 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | ws-character-jnp-1428 | ws-character | draft | Ngoài phạm vi 12b (`rmi-data`); chưa có bộ chấm WS ở cổng 2221. Gần `ws-characterservice-nhom-cac-tu-theo-cung-so-nguyen-am` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
 | ws-object-jnp-1433 | ws-object | draft | Ngoài phạm vi 12b (`rmi-data`); chưa có bộ chấm WS ở cổng 2221. Gần `ws-objectservice-bai-toan-quan-ly-nhan-vien` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
 | ws-object-jnp-1439 | ws-object | draft | Ngoài phạm vi 12b (`rmi-data`); chưa có bộ chấm WS ở cổng 2221. Gần `ws-objectservice-bai-toan-quan-ly-khach-hang-theo-dia-diem` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
-| tcp-byte-jnp-1511 | tcp-byte | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-byte-jnp-1511 | tcp-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-data-jnp-1521 | tcp-data | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 | tcp-data-jnp-1522 | tcp-data | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 | tcp-char-jnp-1531 | tcp-char | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 | tcp-object-jnp-1541 | tcp-object | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 | tcp-object-jnp-1542 | tcp-object | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
-| tcp-byte-jnp-1811 | tcp-byte | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-byte-jnp-1811 | tcp-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-data-jnp-1821 | tcp-data | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 | tcp-data-jnp-1822 | tcp-data | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 | tcp-char-jnp-1831 | tcp-char | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
@@ -154,15 +154,15 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | rmi-data-jnp-1922 | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-object-jnp-1941 | rmi-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-char-jnp-600 | tcp-char | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-byte-jnp-700 | tcp-byte | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
-| tcp-byte-jnp-704 | tcp-byte | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-byte-jnp-700 | tcp-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-byte-jnp-704 | tcp-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-data-jnp-800 | tcp-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-object-jnp-917 | tcp-object | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 | tcp-object-jnp-918 | tcp-object | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 | ws-data-jnp-961 | ws-data | draft | Ngoài phạm vi 12b (`rmi-data`); chưa có bộ chấm WS ở cổng 2221. Gần `ws-dataservice-tim-so-lon-nhat` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
 | tcp-data-jnp-988 | tcp-data | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 
-**Tổng:** 105 published, 0 verified, 52 draft.
+**Tổng:** 109 published, 0 verified, 48 draft.
 
 ## Giai đoạn 12b — RMI Data
 
