@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "problemId": "udp-2209-san-pham",
+  "variant": "udp-object",
+  "port": 2209,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "type": "udpText",
+      "timeoutMs": 2500
+    },
+    {
+      "op": "send",
+      "name": "product",
+      "type": "udpObject",
+      "timeoutMs": 2000,
+      "value": {
+        "ref": "product"
+      },
+      "requestId": {
+        "mode": "capture",
+        "key": "requestId",
+        "bytes": 8
+      },
+      "model": "UDP.Product"
+    },
+    {
+      "op": "expect",
+      "name": "updatedProduct",
+      "type": "udpObject",
+      "timeoutMs": 2000,
+      "value": {
+        "ref": "updatedProduct"
+      },
+      "requestId": {
+        "mode": "echo",
+        "key": "requestId",
+        "bytes": 8
+      },
+      "compare": "exact",
+      "model": "UDP.Product"
+    }
+  ]
+}

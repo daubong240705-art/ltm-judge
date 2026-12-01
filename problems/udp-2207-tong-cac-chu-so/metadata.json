@@ -1,0 +1,25 @@
+{
+  "id": "udp-2207-tong-cac-chu-so",
+  "version": "1",
+  "status": "draft",
+  "title": "Tổng các chữ số",
+  "qcodes": [
+    "0Iend7Pp"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
+      "ref": "Bài 10 · dòng 210"
+    }
+  ],
+  "variant": "udp-text",
+  "port": 2207,
+  "model": null,
+  "task": "Cộng các chữ số của số nguyên lớn, không ép số vào int/long.",
+  "examples": [],
+  "issues": [],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  }
+}

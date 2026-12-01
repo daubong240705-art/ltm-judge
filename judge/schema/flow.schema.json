@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "problemId", "variant", "port", "timeoutMs", "steps"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "problemId": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "variant": {"enum": ["tcp-byte", "tcp-data", "tcp-char", "tcp-object", "udp-text", "udp-object"]},
+    "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+    "timeoutMs": {"$ref": "#/$defs/timeout"},
+    "charset": {"const": "UTF-8"},
+    "lineEndings": {"enum": ["lf", "lfOrCrLf"]},
+    "steps": {
+      "type": "array", "minItems": 2, "maxItems": 256,
+      "prefixItems": [{"$ref": "#/$defs/identity"}],
+      "items": {"oneOf": [{"$ref": "#/$defs/transfer"}, {"$ref": "#/$defs/repeat"}, {"$ref": "#/$defs/close"}]}
+    }
+  },
+  "if": {"properties": {"variant": {"const": "tcp-char"}}},
+  "then": {"required": ["lineEndings"]},
+  "else": {"not": {"required": ["lineEndings"]}},
+  "$defs": {
+    "timeout": {"type": "integer", "minimum": 1, "maximum": 60000},
+    "key": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*$", "maxLength": 64},
+    "ref": {"type": "object", "required": ["ref"], "additionalProperties": false, "properties": {"ref": {"$ref": "#/$defs/key"}}},
+    "value": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": ["string", "number", "boolean", "null"]}]},
+    "framing": {
+      "type": "object", "required": ["mode"], "additionalProperties": false,
+      "properties": {
+        "mode": {"enum": ["fixedBytes", "delimiter", "eof"]},
+        "length": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "integer", "minimum": 1, "maximum": 262144}]},
+        "delimiter": {"type": "string", "minLength": 1, "maxLength": 32}
+      },
+      "oneOf": [
+        {"properties": {"mode": {"const": "fixedBytes"}}, "required": ["length"], "not": {"required": ["delimiter"]}},
+        {"properties": {"mode": {"const": "delimiter"}}, "required": ["delimiter"], "not": {"required": ["length"]}},
+        {"properties": {"mode": {"const": "eof"}}, "not": {"anyOf": [{"required": ["length"]}, {"required": ["delimiter"]}]}}
+      ]
+    },
+    "compare": {
+      "oneOf": [
+        {"enum": ["exact", "trim", "int", "setUnordered"]},
+        {"type": "object", "additionalProperties": false, "required": ["mode", "eps"], "properties": {"mode": {"const": "double"}, "eps": {"type": "number", "minimum": 0}}},
+        {"type": "object", "additionalProperties": false, "required": ["mode", "checker"], "properties": {"mode": {"const": "custom"}, "checker": {"$ref": "#/$defs/key"}}}
+      ]
+    },
+    "requestId": {
+      "type": "object", "additionalProperties": false, "required": ["mode", "key"],
+      "properties": {"mode": {"enum": ["capture", "echo"]}, "key": {"$ref": "#/$defs/key"}, "bytes": {"const": 8}, "delimiter": {"const": ";"}},
+      "oneOf": [{"required": ["bytes"]}, {"required": ["delimiter"]}]
+    },
+    "identity": {
+      "type": "object", "additionalProperties": false, "required": ["op", "name", "type", "timeoutMs"],
+      "properties": {
+        "op": {"const": "expectCode"}, "name": {"$ref": "#/$defs/key"},
+        "type": {"enum": ["bytes", "utf", "line", "object", "udpText"]},
+        "timeoutMs": {"$ref": "#/$defs/timeout"}, "framing": {"$ref": "#/$defs/framing"}
+      },
+      "allOf": [{"$ref": "#/$defs/requireFraming"}],
+      "not": {"required": ["framing"], "properties": {"framing": {"properties": {"mode": {"const": "eof"}}}}}
+    },
+    "requireFraming": {
+      "if": {"properties": {"type": {"const": "bytes"}}},
+      "then": {"required": ["framing"]}, "else": {"not": {"required": ["framing"]}}
+    },
+    "transfer": {
+      "type": "object", "additionalProperties": false, "required": ["op", "name", "type", "value", "timeoutMs"],
+      "properties": {
+        "op": {"enum": ["send", "expect"]}, "name": {"$ref": "#/$defs/key"}, "timeoutMs": {"$ref": "#/$defs/timeout"},
+        "type": {"enum": ["bytes", "utf", "int", "long", "float", "double", "line", "object", "udpText", "udpObject"]},
+        "value": {"$ref": "#/$defs/value"}, "framing": {"$ref": "#/$defs/framing"}, "compare": {"$ref": "#/$defs/compare"},
+        "model": {"type": "string", "pattern": "^(TCP|UDP)[.][A-Za-z][A-Za-z0-9]*$"},
+        "requestId": {"$ref": "#/$defs/requestId"},
+        "format": {"type": "string", "maxLength": 512}, "layout": {"$ref": "#/$defs/key"}
+      },
+      "allOf": [
+        {"$ref": "#/$defs/requireFraming"},
+        {"if": {"properties": {"op": {"const": "expect"}}}, "then": {"required": ["compare"]}, "else": {"not": {"required": ["compare"]}}},
+        {"if": {"properties": {"type": {"enum": ["object", "udpObject"]}}}, "then": {"required": ["model"]}, "else": {"not": {"required": ["model"]}}},
+        {"if": {"properties": {"type": {"const": "udpObject"}}}, "then": {"required": ["requestId"], "properties": {"requestId": {"required": ["bytes"]}}}},
+        {"if": {"properties": {"type": {"const": "udpText"}}}, "then": {"required": ["requestId"], "properties": {"requestId": {"required": ["delimiter"]}}}},
+        {"if": {"properties": {"type": {"enum": ["bytes", "utf", "line", "udpText"]}}}, "else": {"not": {"required": ["layout"]}}},
+        {"if": {"properties": {"type": {"enum": ["udpText", "udpObject"]}}}, "else": {"not": {"required": ["requestId"]}}},
+        {"if": {"properties": {"op": {"const": "send"}}}, "then": {"properties": {"requestId": {"properties": {"mode": {"const": "capture"}}}}}, "else": {"properties": {"requestId": {"properties": {"mode": {"const": "echo"}}}}}
+      ]
+    },
+    "repeat": {
+      "type": "object", "additionalProperties": false, "required": ["op", "name", "count", "timeoutMs", "steps"],
+      "properties": {
+        "op": {"const": "repeat"}, "name": {"$ref": "#/$defs/key"}, "timeoutMs": {"$ref": "#/$defs/timeout"},
+        "count": {"anyOf": [{"type": "integer", "minimum": 0, "maximum": 4096}, {"$ref": "#/$defs/ref"}]},
+        "steps": {"type": "array", "minItems": 1, "maxItems": 32, "items": {"$ref": "#/$defs/transfer"}}
+      }
+    },
+    "close": {
+      "type": "object", "additionalProperties": false, "required": ["op", "name", "timeoutMs"],
+      "properties": {"op": {"const": "expectClose"}, "name": {"$ref": "#/$defs/key"}, "timeoutMs": {"$ref": "#/$defs/timeout"}}
+    }
+  }
+}

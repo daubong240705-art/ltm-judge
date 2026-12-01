@@ -1,0 +1,46 @@
+{
+  "id": "tcp-2209-san-pham-tinh-giam-gia-theo-gia",
+  "version": "1",
+  "status": "draft",
+  "title": "Sản phẩm – tính giảm giá theo giá",
+  "qcodes": [
+    "151GNZvT"
+  ],
+  "sources": [
+    {
+      "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+      "ref": "ĐỀ SỐ 1 [B21DCCN370] · Bài 3 · dòng 77"
+    }
+  ],
+  "variant": "tcp-object",
+  "port": 2209,
+  "model": {
+    "class": "TCP.Product",
+    "serialVersionUID": "20231107L",
+    "fields": [
+      [
+        "id",
+        "int"
+      ],
+      [
+        "discount",
+        "int"
+      ],
+      [
+        "price",
+        "double"
+      ],
+      [
+        "name",
+        "String"
+      ]
+    ]
+  },
+  "task": "Gán discount bằng tổng chữ số phần nguyên của price.",
+  "examples": [],
+  "issues": [],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  }
+}

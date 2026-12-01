@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "problemId": "tcp-2209-san-pham-tinh-giam-gia-theo-gia",
+  "variant": "tcp-object",
+  "port": 2209,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "type": "object",
+      "timeoutMs": 2500
+    },
+    {
+      "op": "send",
+      "name": "product",
+      "type": "object",
+      "timeoutMs": 2000,
+      "value": {
+        "ref": "product"
+      },
+      "model": "TCP.Product"
+    },
+    {
+      "op": "expect",
+      "name": "updatedProduct",
+      "type": "object",
+      "timeoutMs": 2000,
+      "value": {
+        "ref": "updatedProduct"
+      },
+      "compare": "exact",
+      "model": "TCP.Product"
+    },
+    {
+      "op": "expectClose",
+      "name": "close",
+      "timeoutMs": 2000
+    }
+  ]
+}

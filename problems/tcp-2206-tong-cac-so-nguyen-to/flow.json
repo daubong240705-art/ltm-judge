@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "problemId": "tcp-2206-tong-cac-so-nguyen-to",
+  "variant": "tcp-byte",
+  "port": 2206,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "type": "bytes",
+      "timeoutMs": 2500,
+      "framing": {
+        "mode": "fixedBytes",
+        "length": {
+          "ref": "identityBytes"
+        }
+      }
+    },
+    {
+      "op": "send",
+      "name": "numbers",
+      "type": "bytes",
+      "timeoutMs": 2000,
+      "value": {
+        "ref": "numbers"
+      },
+      "framing": {
+        "mode": "fixedBytes",
+        "length": {
+          "ref": "inputBytes"
+        }
+      }
+    },
+    {
+      "op": "expect",
+      "name": "sum",
+      "type": "bytes",
+      "timeoutMs": 2000,
+      "value": {
+        "ref": "sum"
+      },
+      "compare": "int",
+      "framing": {
+        "mode": "eof"
+      },
+      "layout": "unsignedDecimal"
+    },
+    {
+      "op": "expectClose",
+      "name": "close",
+      "timeoutMs": 2000
+    }
+  ]
+}

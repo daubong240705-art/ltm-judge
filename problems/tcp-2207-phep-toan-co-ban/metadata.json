@@ -1,0 +1,25 @@
+{
+  "id": "tcp-2207-phep-toan-co-ban",
+  "version": "1",
+  "status": "draft",
+  "title": "Phép toán cơ bản",
+  "qcodes": [
+    "nkBwM6AE"
+  ],
+  "sources": [
+    {
+      "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+      "ref": "ĐỀ SỐ 2[B21DCCN222] · Bài 3 · dòng 148"
+    }
+  ],
+  "variant": "tcp-data",
+  "port": 2207,
+  "model": null,
+  "task": "Tính UCLN, BCNN, tổng và tích theo thứ tự.",
+  "examples": [],
+  "issues": [],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "problemId": "tcp-2207-phep-toan-co-ban",
+  "variant": "tcp-data",
+  "port": 2207,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "type": "utf",
+      "timeoutMs": 2500
+    },
+    {
+      "op": "send",
+      "name": "a",
+      "type": "int",
+      "timeoutMs": 2000,
+      "value": {
+        "ref": "a"
+      }
+    },
+    {
+      "op": "send",
+      "name": "b",
+      "type": "int",
+      "timeoutMs": 2000,
+      "value": {
+        "ref": "b"
+      }
+    },
+    {
+      "op": "expect",
+      "name": "gcd",
+      "type": "int",
+      "timeoutMs": 2000,
+      "value": {
+        "ref": "gcd"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expect",
+      "name": "lcm",
+      "type": "int",
+      "timeoutMs": 2000,
+      "value": {
+        "ref": "lcm"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expect",
+      "name": "sum",
+      "type": "int",
+      "timeoutMs": 2000,
+      "value": {
+        "ref": "sum"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expect",
+      "name": "product",
+      "type": "int",
+      "timeoutMs": 2000,
+      "value": {
+        "ref": "product"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expectClose",
+      "name": "close",
+      "timeoutMs": 2000
+    }
+  ]
+}

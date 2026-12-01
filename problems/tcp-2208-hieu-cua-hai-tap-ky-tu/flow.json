@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "problemId": "tcp-2208-hieu-cua-hai-tap-ky-tu",
+  "variant": "tcp-char",
+  "port": 2208,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "lineEndings": "lfOrCrLf",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "type": "line",
+      "timeoutMs": 2500
+    },
+    {
+      "op": "send",
+      "name": "first",
+      "type": "line",
+      "timeoutMs": 2000,
+      "value": {
+        "ref": "first"
+      }
+    },
+    {
+      "op": "send",
+      "name": "second",
+      "type": "line",
+      "timeoutMs": 2000,
+      "value": {
+        "ref": "second"
+      }
+    },
+    {
+      "op": "expect",
+      "name": "difference",
+      "type": "line",
+      "timeoutMs": 2000,
+      "value": {
+        "ref": "difference"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expectClose",
+      "name": "close",
+      "timeoutMs": 2000
+    }
+  ]
+}

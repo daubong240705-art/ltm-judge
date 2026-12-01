@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "problemId": "udp-2207-tong-cac-chu-so",
+  "variant": "udp-text",
+  "port": 2207,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "type": "udpText",
+      "timeoutMs": 2500
+    },
+    {
+      "op": "send",
+      "name": "digits",
+      "type": "udpText",
+      "timeoutMs": 2000,
+      "value": {
+        "ref": "digits"
+      },
+      "requestId": {
+        "mode": "capture",
+        "key": "requestId",
+        "delimiter": ";"
+      }
+    },
+    {
+      "op": "expect",
+      "name": "sum",
+      "type": "udpText",
+      "timeoutMs": 2000,
+      "value": {
+        "ref": "sum"
+      },
+      "requestId": {
+        "mode": "echo",
+        "key": "requestId",
+        "delimiter": ";"
+      },
+      "compare": "int",
+      "layout": "unsignedDecimal"
+    }
+  ]
+}

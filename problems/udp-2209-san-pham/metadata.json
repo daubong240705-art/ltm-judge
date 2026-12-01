@@ -1,0 +1,51 @@
+{
+  "id": "udp-2209-san-pham",
+  "version": "1",
+  "status": "draft",
+  "title": "Sản phẩm",
+  "qcodes": [
+    "kZqFKEDL"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN BÀI KT 2 - UDP.pdf",
+      "ref": "Bài 2 · dòng 23"
+    }
+  ],
+  "variant": "udp-object",
+  "port": 2209,
+  "model": {
+    "class": "UDP.Product",
+    "serialVersionUID": "20161107L",
+    "fields": [
+      [
+        "id",
+        "String"
+      ],
+      [
+        "code",
+        "String"
+      ],
+      [
+        "name",
+        "String"
+      ],
+      [
+        "quantity",
+        "int"
+      ]
+    ]
+  },
+  "task": "Hoán đổi từ đầu và cuối tên sản phẩm, đảo chữ số quantity.",
+  "examples": [
+    {
+      "input": "T520 thinkpad lenovo;1899",
+      "output": "lenovo thinkpad T520;9981"
+    }
+  ],
+  "issues": [],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  }
+}

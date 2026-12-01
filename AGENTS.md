@@ -27,6 +27,10 @@ Chỉ làm đúng phạm vi giai đoạn được giao; ghi việc phát sinh v�
 6. **Không commit, không push, không tạo tag** — người kiểm tra (Claude) sẽ làm sau khi duyệt.
 7. **Không cài phụ thuộc toàn cục** và không sửa cấu hình hệ thống. Nếu cần mạng để cài package mà sandbox chặn, dừng phần đó và ghi vào báo cáo.
 8. Mỗi giai đoạn có code phải có **ít nhất một lệnh kiểm thử chạy được** và ghi lệnh đó trong báo cáo.
+9. **Không dừng lại để hỏi.** Bạn chạy ở chế độ không tương tác, không ai trả lời câu hỏi. Gặp điểm chưa rõ thì chọn
+   phương án hợp lý nhất, ghi `GIẢ ĐỊNH:` và làm tiếp đến hết phạm vi giai đoạn.
+10. Người kiểm tra có thể thêm/sửa file trong lúc bạn chạy (đặc biệt `docs/codex-tasks/*`, `AGENTS.md`, `.gitattributes`).
+    Đó là thay đổi dự kiến: **bỏ qua**, không sửa/xoá chúng, không dừng vì chúng.
 
 ## Ngôn ngữ & phong cách
 
