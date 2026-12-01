@@ -4,7 +4,17 @@
 `docs/JUDGE_DESIGN.md`, `worker/README.md`. Worker + sandbox (giai đoạn 4) và ngân hàng đề (giai đoạn 5) đã có.
 
 ## Phạm vi
-Next.js (App Router) + TypeScript trong `web/`, Prisma + PostgreSQL (dùng chung schema với worker), Monaco Editor.
+Next.js 15 (App Router) + TypeScript trong `web/`, PostgreSQL qua thư viện `pg` (KHÔNG dùng Prisma), Monaco Editor.
+
+**Phụ thuộc đã được cài sẵn** trong `web/node_modules` (xem `web/package.json`): next, react, react-dom, pg, @node-rs/argon2,
+monaco-editor, @monaco-editor/react, zod, typescript, vitest, @types/*. Sandbox của bạn KHÔNG có mạng: **không thêm package mới**;
+nếu thật sự cần, ghi vào báo cáo. Monaco phải chạy **offline/self-host** (cấu hình loader trỏ `monaco-editor` trong node_modules,
+không tải từ CDN). Không dùng `next/font/google` (tải mạng) — tự host font.
+
+**Cơ sở dữ liệu:** chuyển `worker/schema.sql` thành migration đầu tiên trong `db/migrations/001_init.sql` (dùng chung cho web + worker),
+thêm các migration tiếp theo cho bảng của web (sessions, settings, drafts, rate_limits, …) theo `docs/DATABASE_DESIGN.md`;
+viết `db/migrate.mjs` (chạy tuần tự, ghi bảng `schema_migrations`, idempotent) và dùng nó trong Compose thay cho
+mount `schema.sql` vào initdb. Cập nhật `docs/DATABASE_DESIGN.md` cho đúng (bỏ Prisma).
 Giao diện **tiếng Việt**, ưu tiên máy tính.
 
 1. **Tài khoản:** đăng ký (username, mật khẩu ≥8 ký tự, MSV tuỳ chọn), đăng nhập, đăng xuất, đổi mật khẩu, hồ sơ.
@@ -25,13 +35,14 @@ Giao diện **tiếng Việt**, ưu tiên máy tính.
    (dark mặc định + light kem, `[data-theme]`, nút chuyển, nhớ lựa chọn), font Inter + mono tự host từ `public/fonts`
    (kèm license OFL), mascot SVG từ `src/assets/mascot/original/` (kèm LICENSE MIT gốc) vào `web/public/mascot/`,
    component `<Mascot code state />` theo `OriginalMascot.tsx` + `mascot.css` (tắt animation khi `prefers-reduced-motion`).
-7. `web/Dockerfile` (multi-stage, chạy user thường), cập nhật `docker-compose.yml` (web không mount docker.sock;
-   migrate Prisma khi khởi động; port web cấu hình bằng `WEB_PORT`).
+7. `web/Dockerfile` (multi-stage, `output: 'standalone'`, chạy user thường), cập nhật `docker-compose.yml` (web không mount docker.sock;
+   service/lệnh chạy `db/migrate.mjs` trước web+worker; port web cấu hình bằng `WEB_PORT`, mặc định publish `127.0.0.1:${WEB_PORT:-3000}`).
+8. Nạp đề: script `scripts/load-problems.mjs` đọc các thư mục `problems/*/metadata.json` (+ `_bank.json` nếu có) và upsert vào DB
+   (không đưa dữ liệu test ẩn vào DB). Web chỉ hiện đề `published` cho user thường.
 
 ## Kiểm thử
 - Unit test cho auth (hash, session, rate limit) và quyền xem submission.
-- Nếu cài được package: `npm run build` + test pass. Nếu sandbox không có mạng: viết đủ code + lockfile? (không bịa
-  lockfile) — ghi "CHƯA CHẠY npm install/build", người kiểm tra sẽ chạy.
+- Chạy thật `npm --prefix web run typecheck`, `npm --prefix web test` và `npm --prefix web run build` (offline được vì package đã cài) — phải pass.
 - Cập nhật `docs/IMPLEMENTATION_CHECKLIST.md`, `web/README.md`, `README.md` gốc (cách chạy dev bằng Compose).
 
 Báo cáo theo mẫu trong `AGENTS.md`.
