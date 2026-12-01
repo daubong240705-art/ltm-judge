@@ -158,3 +158,10 @@ Phần cần Docker (sandbox, compose) có thể bị sandbox của Codex chặn
 1. Tạo `E:\GIT\ltm-judge`, chạy `git init -b main`, tạo `.gitignore`, `AGENTS.md`, `docs/codex-tasks/phase-0.md`, `phase-1.md`.
 2. Tạo repo public `daubong240705-art/ltm-judge`: cài `gh` rồi bạn chạy `gh auth login`, hoặc bạn tạo repo rỗng trên web. Sau đó push commit đầu tiên.
 3. Chạy Codex cho giai đoạn 0–1 (chạy nền). Claude kiểm tra bảng thống kê đề, rồi commit, tag `phase-1` và push. Báo bạn trước khi sang giai đoạn thiết kế.
+
+## Thay đổi hướng (2026-12-01): chế độ phòng thi
+
+Chủ dự án chốt: web hoạt động **giống hệ thống thi thật** — người dùng chạy code Java trên máy mình, kết nối tới
+**Exam Server** (mở port router về máy chủ), web chỉ hiện đề (dễ đọc, có nút sao chép Mã câu hỏi / Exam Server) và
+**lịch sử giao tiếp** đầy đủ (Input / Expected / Submitted). Bỏ chấm code trên web (worker + sandbox), bỏ landing
+(vào thẳng danh sách bài), bỏ giai đoạn 7. Thực hiện ở giai đoạn 10a (Exam Server + API nội bộ) và 10b (giao diện + đề đọc được).
