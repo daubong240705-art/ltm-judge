@@ -2,7 +2,7 @@
 
 ```text
 Trình duyệt (Monaco) → Cloudflare Tunnel → Web/API (Next.js App Router + TS)
-                                            │ Prisma
+                                            │ pg / SQL
                                             ▼
                                   PostgreSQL (jobs và kết quả)
                                             ▲

@@ -9,7 +9,7 @@ docker compose --profile sandbox-build build sandbox
 docker compose up --build db worker
 ```
 
-`worker/schema.sql` tự chạy khi PostgreSQL khởi tạo volume mới. Với DB đã có dữ liệu, đối chiếu schema rồi áp dụng migration riêng; không xóa volume. Đây là schema tối thiểu (chưa có auth, nội dung đề hoặc quyền DB sản xuất). Tạo snapshot `submissions`, `submission_files` và job `pending` cùng transaction; `problems.slug` khớp ID trong JAR, `problem_versions.version = 1`. Đường dẫn file Java tương đối phân cách bằng `/`, tối đa 128 file và 1 MiB tổng cộng. Không nhận cổng, image, mount hoặc tham số Docker từ bài nộp.
+Compose chạy `db/migrate.mjs` và nạp ngân hàng đề trước khi khởi động worker. Với DB cũ đã dùng `worker/schema.sql`, sao lưu và xác nhận baseline theo `docs/DATABASE_DESIGN.md`; không xóa volume. Web tạo snapshot `submissions`, `submission_files` và job `pending` cùng transaction; `problems.slug` khớp ID trong JAR, `problem_versions.version = 1`. Đường dẫn file Java tương đối phân cách bằng `/`, tối đa 128 file và 1 MiB tổng cộng. Không nhận cổng, image, mount hoặc tham số Docker từ bài nộp.
 
 - `WORKER_CONCURRENCY` mặc định 2; `SANDBOX_TIMEOUT_MS` 90000, `SANDBOX_MEMORY_MB` 512, `SANDBOX_CPUS` 1, `SANDBOX_PIDS` 256. Tăng `WORKER_STOP_GRACE_PERIOD` nếu tăng timeout. Worker chỉ mount subpath của job dưới `/work/submission` ở chế độ chỉ đọc.
 - Claim bằng `FOR UPDATE SKIP LOCKED`, lease hữu hạn dài hơn ngân sách thực thi và không cần heartbeat theo nhịp test. Khi reclaim, dọn container cũ trước. Chỉ token và generation đang hoạt động được ghi kết quả. Lỗi hạ tầng thử tối đa ba lượt chạy, sau đó Judge Error; verdict bài nộp không retry. Khi DB gián đoạn, vòng lặp thử lại và job chưa finalize sẽ được reclaim khi hết lease.

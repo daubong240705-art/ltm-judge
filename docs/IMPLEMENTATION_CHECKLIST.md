@@ -26,6 +26,9 @@
 
 ## Giai đoạn 6 — Website làm bài
 
+- [x] Chạy `npm --prefix web run typecheck`, `npm --prefix web test` và `node scripts/load-problems.mjs --check`.
+- [ ] Chạy `npm --prefix web run build` đầy đủ. Sandbox Windows chặn spawn worker; biên dịch Next.js ở chế độ `compile` đã chạy, chưa thay thế được build đầy đủ.
+- [ ] Khởi động PostgreSQL và chạy hai lượt migrate/nạp đề để kiểm tra idempotency trên DB thật; kiểm tra cổng bind loopback và web không có Docker socket.
 - [ ] Trên `docker compose up`, đăng ký hai tài khoản; lưu MSV; lọc đề theo giao thức, độ khó, trạng thái; sửa và tải lại bản nháp Monaco nhiều file còn nguyên nội dung.
 - [ ] Qua UI, chạy thử chỉ ca public; nộp bài cho đủ ca theo chế độ chấm và quan sát AC/WA/CE, lịch sử, timeline public và trạng thái không có test khi CE.
 - [ ] Tài khoản A không đọc được nguồn, lịch sử hoặc kết quả của B qua URL/API; kiểm tra phản hồi ca ẩn không có payload, event, hex hay stdout/stderr.

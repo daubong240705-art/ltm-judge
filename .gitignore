@@ -38,3 +38,6 @@ build/
 Thumbs.db
 .idea/
 .vscode/
+
+# Thư viện tải ngoài (tải lại bằng script/Dockerfile, kiểm sha1)
+third_party/jaxws-ri/

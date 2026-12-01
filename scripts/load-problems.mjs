@@ -1,0 +1,91 @@
+import { readdir, readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { basename } from 'node:path';
+
+const root = new URL('../problems/', import.meta.url);
+const raw = new URL('../sources/raw/', import.meta.url);
+const read = url => readFile(url, 'utf8');
+async function optional(url) {
+  try { return await read(url); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+}
+const parse = text => JSON.parse(text.replace(/^\uFEFF/, ''));
+const bankText = await optional(new URL('_bank.json', root));
+const bank = bankText ? parse(bankText) : null;
+const overrides = bank?.problems ?? bank ?? {};
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const javaPath = /^(?:[A-Za-z_$][\w$]*\/)*[A-Za-z_$][\w$]*\.java$/;
+const steps = list => (list ?? []).map(({ op, name, type, timeoutMs, steps: children }) => ({ op, name, type, timeoutMs, ...(children && { steps: steps(children) }) }));
+
+async function original(meta) {
+  if (typeof meta.statement_original === 'string') return meta.statement_original;
+  for (const source of meta.sources ?? []) {
+    if (basename(source.file) !== source.file) continue;
+    const anchor = Number(source.ref.match(/dòng (\d+)$/u)?.[1]);
+    if (!anchor) continue;
+    const text = await optional(new URL(encodeURIComponent(source.file.replace(/\.[^.]+$/, '.txt')), raw));
+    if (!text) continue;
+    const lines = text.split(/\r?\n/).slice(anchor - 1);
+    if (!meta.qcodes.some(code => lines[0]?.includes(code))) continue;
+    const end = lines.findIndex((line, index) => index > 0 && /^\s*(?:B[ÀA]I\s+\d+\s*[.:]|ĐỀ\s+SỐ|Acc\s+\d+\.|\[Mã câu hỏi|HẾT\s*$)/iu.test(line));
+    return lines.slice(0, end < 0 ? lines.length : end).filter(line => !/^\s*(?:--- page \d+ ---|Trang \d+)\s*$/i.test(line)).join('\n').trim();
+  }
+}
+
+const problems = [];
+for (const folder of (await readdir(root, { withFileTypes: true })).sort((left, right) => left.name.localeCompare(right.name))) {
+  if (!folder.isDirectory() || !slugPattern.test(folder.name)) continue;
+  const directory = new URL(`${folder.name}/`, root);
+  const manifest = await optional(new URL('metadata.json', directory));
+  if (!manifest) continue;
+  const meta = parse(manifest);
+  const override = Array.isArray(overrides) ? overrides.find(entry => entry.id === meta.id && (!entry.version || String(entry.version) === String(meta.version))) : overrides[meta.id];
+  const { status = 'draft', difficulty = null } = { ...meta, ...override };
+  const version = Number(meta.version);
+  if (meta.id !== folder.name || !Number.isSafeInteger(version) || version < 1 || !['draft','verified','published'].includes(status) ||
+      (difficulty !== null && !['easy','medium','hard'].includes(difficulty)) || !meta.title || !meta.variant ||
+      !Number.isInteger(meta.port) || meta.port < 1 || meta.port > 65535 || !Array.isArray(meta.qcodes) ||
+      !meta.qcodes.length || !meta.qcodes.every(code => typeof code === 'string' && /^[A-Za-z0-9]{1,64}$/.test(code))) {
+    throw Error(`Metadata không hợp lệ: ${folder.name}`);
+  }
+  const flow = parse(await read(new URL('flow.json', directory)));
+  if (flow.problemId !== meta.id || flow.variant !== meta.variant || flow.port !== meta.port) throw Error(`Flow không khớp: ${meta.id}`);
+  const modelPath = meta.model?.class?.replaceAll('.', '/') + '.java';
+  const modelSource = meta.model && javaPath.test(modelPath) ? await read(new URL(`model/${modelPath}`, directory)) : undefined;
+  const starterSource = await optional(new URL('starter/Main.java', directory));
+  const content = {
+    task: meta.statement_normalized ?? meta.task, original: await original(meta),
+    sources: (meta.sources ?? []).map(({ file, ref }) => ({ file, ref })), qcodes: meta.qcodes,
+    examples: (meta.examples ?? []).map(({ input, output }) => ({ input, output })), issues: meta.issues ?? [],
+    steps: steps(flow.steps), ips: meta.ips,
+    model: modelSource === undefined ? undefined : { path: modelPath, source: modelSource },
+    starter: starterSource === undefined ? undefined : { files: [{ path: 'Main.java', source: starterSource }], mainClass: '' },
+  };
+  problems.push({ meta, version, status, difficulty, content });
+}
+
+if (!problems.length) throw Error('Không tìm thấy đề để nạp.');
+if (process.argv.includes('--check')) {
+  for (const { meta, status, content } of problems) console.log(`${meta.id}: ${status}; đề gốc: ${content.original ? 'có' : 'không'}`);
+} else {
+  if (!process.env.DATABASE_URL) throw Error('Cần đặt DATABASE_URL.');
+  const { Client } = createRequire(new URL('../web/package.json', import.meta.url))('pg');
+  const client = new Client({ connectionString: process.env.DATABASE_URL });
+  await client.connect();
+  try {
+    await client.query('BEGIN');
+    for (const { meta, version, status, difficulty, content } of problems) {
+      const { rows: [{ id }] } = await client.query(`INSERT INTO problems (slug) VALUES ($1)
+        ON CONFLICT (slug) DO UPDATE SET slug=excluded.slug RETURNING id`, [meta.id]);
+      await client.query(`INSERT INTO problem_versions (problem_id,version,status,title,variant,port,difficulty,content)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT (problem_id,version) DO UPDATE SET
+        status=excluded.status,title=excluded.title,variant=excluded.variant,port=excluded.port,difficulty=excluded.difficulty,content=excluded.content`,
+      [id, version, status, meta.title, meta.variant, meta.port, difficulty, JSON.stringify(content)]);
+    }
+    await client.query('COMMIT');
+    console.log(`Đã nạp ${problems.length} đề.`);
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally { await client.end(); }
+}
