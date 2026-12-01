@@ -1,0 +1,8267 @@
+[
+  {
+    "id": "tcp-1605-ucln-bcnn",
+    "title": "Ucln/bcnn",
+    "qcodes": [
+      "i9VhkNb"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN BÀI KT 1 - TCP.pdf",
+        "ref": "Bài 1 · dòng 17"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-data",
+    "port": 1605,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "utf",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "int",
+        "name": "a"
+      },
+      {
+        "dir": "S->C",
+        "type": "int",
+        "name": "b"
+      },
+      {
+        "dir": "C->S",
+        "type": "int",
+        "name": "gcd"
+      },
+      {
+        "dir": "C->S",
+        "type": "int",
+        "name": "lcm"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tính UCLN và BCNN.",
+    "examples": [],
+    "knowledge": [
+      "Euclid",
+      "số học"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiThu/UCLNVaBCNN.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-1604-luy-thua",
+    "title": "Luỹ thừa",
+    "qcodes": [
+      "nxMRj8z"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN BÀI KT 1 - TCP.pdf",
+        "ref": "Bài 2 · dòng 29"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-byte",
+    "port": 1604,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "raw-text",
+        "name": "input",
+        "format": "a|b"
+      },
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "result",
+        "format": "số nguyên thập phân"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tính a mũ b.",
+    "examples": [
+      {
+        "input": "2|5",
+        "output": "32"
+      }
+    ],
+    "knowledge": [
+      "lũy thừa"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiThu/LuyThua.java",
+    "issues": [
+      "Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-1606-loai-bo-nguyen-am",
+    "title": "Loại bỏ nguyên âm",
+    "qcodes": [
+      "x8c45mq"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN BÀI KT 1 - TCP.pdf",
+        "ref": "Bài 3 · dòng 49"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-char",
+    "port": 1606,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "line",
+        "name": "input",
+        "format": "chuỗi chữ thường"
+      },
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "result"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Bỏ nguyên âm trong chuỗi chữ thường.",
+    "examples": [],
+    "knowledge": [
+      "lọc chuỗi"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiThu/LoaiBoNguyenAm.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-1606-ten-mien-dung",
+    "title": "Tên miền đúng",
+    "qcodes": [
+      "n6Ag5dA"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN BÀI KT 1 - TCP.pdf",
+        "ref": "Bài 4 · dòng 60"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-char",
+    "port": 1606,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "line",
+        "name": "domains",
+        "format": "tên miền cách nhau bằng dấu phẩy"
+      },
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "result",
+        "format": "tên miền cách nhau bằng dấu phẩy và khoảng trắng"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Lọc tên miền kết thúc bằng .edu, giữ thứ tự.",
+    "examples": [
+      {
+        "input": "giHgWHwkLf0Rd0.io, I7jpjuRw13D.io, wXf6GP3KP.vn, MdpIzhxDVtTFTF.edu, TUHuMfn25chmw.vn, HHjE9.com, 4hJld2m2yiweto.vn, y2L4SQwH.vn, s2aUrZGdzS.com, 4hXfJe9giAA.edu",
+        "output": "MdpIzhxDVtTFTF.edu, 4hXfJe9giAA.edu"
+      }
+    ],
+    "knowledge": [
+      "lọc chuỗi"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiThu/TenMienDung.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-1604-tong-cac-so",
+    "title": "Tổng các số",
+    "qcodes": [
+      "PUh9Ki1"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN BÀI KT 1 - TCP.pdf",
+        "ref": "Bài 5 · dòng 76"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-byte",
+    "port": 1604,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "raw-text",
+        "name": "numbers",
+        "format": "số nguyên cách nhau bằng |"
+      },
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "sum",
+        "format": "số nguyên thập phân"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Cộng tất cả số nguyên nhận được.",
+    "examples": [
+      {
+        "input": "2|5|9|11",
+        "output": "27"
+      }
+    ],
+    "knowledge": [
+      "tách chuỗi",
+      "tổng"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiThu/TongCacSo.java",
+    "issues": [
+      "Mô tả nói hai số nhưng ví dụ có bốn. GIẢ ĐỊNH: nhận danh sách dài tùy ý.",
+      "Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-1605-tong-hieu-tich",
+    "title": "Tổng hiệu tích",
+    "qcodes": [
+      "1T6hNnZ"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN BÀI KT 1 - TCP.pdf",
+        "ref": "Bài 6 · dòng 95"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-data",
+    "port": 1605,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "utf",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "int",
+        "name": "a"
+      },
+      {
+        "dir": "S->C",
+        "type": "int",
+        "name": "b"
+      },
+      {
+        "dir": "C->S",
+        "type": "int",
+        "name": "sum"
+      },
+      {
+        "dir": "C->S",
+        "type": "int",
+        "name": "difference"
+      },
+      {
+        "dir": "C->S",
+        "type": "int",
+        "name": "product"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tính tổng, hiệu a − b, tích.",
+    "examples": [],
+    "knowledge": [
+      "số học"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiThu/TongHieuTich.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-1606-dao-nguoc-chuoi",
+    "title": "Đảo ngược chuỗi",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN BÀI KT 1 - TCP.pdf",
+        "ref": "Bài 7 · dòng 105"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-char",
+    "port": 1606,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "line",
+        "name": "input"
+      },
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "result"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đảo thứ tự ký tự trong chuỗi.",
+    "examples": [],
+    "knowledge": [
+      "đảo chuỗi"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiThu/DaoNguocChuoi.java",
+    "issues": [
+      "Đề không công bố qCode; mã tham khảo dùng BdxyEqh với cổng 1605 và UTF, không đủ căn cứ để coi là bí danh của đề cổng 1606."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2207-ma-hoa-caesar",
+    "title": "Mã hoá Caesar",
+    "qcodes": [
+      "doW5fnkq"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx",
+        "ref": "ĐỀ SỐ 1 [B21DCCN003] · Bài 1 · dòng 19"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-data",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "utf",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "utf",
+        "name": "ciphertext"
+      },
+      {
+        "dir": "S->C",
+        "type": "int",
+        "name": "shift"
+      },
+      {
+        "dir": "C->S",
+        "type": "utf",
+        "name": "plaintext"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Giải mã Caesar bằng dịch lùi; giữ nguyên ký tự không phải chữ và bảo toàn hoa/thường.",
+    "examples": [],
+    "knowledge": [
+      "Caesar",
+      "modulo"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/MaHoaCaesar.java",
+    "issues": [
+      "Mở đầu dùng A → D nhưng phần giải xác nhận dịch lùi. GIẢ ĐỊNH: bảng chữ cái ASCII."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2208-hieu-cua-hai-tap-ky-tu",
+    "title": "Hiệu của hai tập ký tự",
+    "qcodes": [
+      "wWTzyRuY"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx",
+        "ref": "ĐỀ SỐ 1 [B21DCCN003] · Bài 2 · dòng 29"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-char",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "line",
+        "name": "first"
+      },
+      {
+        "dir": "S->C",
+        "type": "line",
+        "name": "second"
+      },
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "result"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Bỏ khỏi chuỗi thứ nhất các ký tự xuất hiện trong chuỗi thứ hai, giữ thứ tự.",
+    "examples": [],
+    "knowledge": [
+      "tập ký tự"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/HieuHaiTapHop.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2209-san-pham-khoi-phuc-ten-va-so-luong",
+    "title": "Sản phẩm – khôi phục tên và số lượng",
+    "qcodes": [
+      "PoFyczA9"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx",
+        "ref": "ĐỀ SỐ 1 [B21DCCN003] · Bài 3 · dòng 36"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-object",
+    "port": 2209,
+    "service": null,
+    "model": {
+      "class": "TCP.Product917",
+      "serialVersionUID": "917L",
+      "fields": [
+        [
+          "id",
+          "int"
+        ],
+        [
+          "code",
+          "String"
+        ],
+        [
+          "name",
+          "String"
+        ],
+        [
+          "quantity",
+          "int"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "object-string",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "object",
+        "name": "product",
+        "class": "TCP.Product917"
+      },
+      {
+        "dir": "C->S",
+        "type": "object",
+        "name": "updatedProduct",
+        "class": "TCP.Product917"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đổi chỗ từ đầu và cuối tên, đảo chữ số quantity.",
+    "examples": [
+      {
+        "input": "T520 thinkpad lenovo;1899",
+        "output": "lenovo thinkpad T520;9981"
+      }
+    ],
+    "knowledge": [
+      "đảo chuỗi",
+      "serialization"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": null,
+    "issues": [
+      "Không dùng TCP.Laptop thay TCP.Product917 vì khác tên và UID."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2209-khach-hang",
+    "title": "Khách hàng",
+    "qcodes": [
+      "6Tw3qHNF"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx",
+        "ref": "ĐỀ SỐ 2 [B21CCN004] · Bài · dòng 52"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-object",
+    "port": 2209,
+    "service": null,
+    "model": {
+      "class": "TCP.Customer918",
+      "serialVersionUID": "918L",
+      "fields": [
+        [
+          "id",
+          "int"
+        ],
+        [
+          "code",
+          "String"
+        ],
+        [
+          "name",
+          "String"
+        ],
+        [
+          "dayOfBirth",
+          "String"
+        ],
+        [
+          "userName",
+          "String"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "object-string",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "object",
+        "name": "customer",
+        "class": "TCP.Customer918"
+      },
+      {
+        "dir": "C->S",
+        "type": "object",
+        "name": "updatedCustomer",
+        "class": "TCP.Customer918"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "In hoa từ cuối rồi thêm dấu phẩy và phần tên trước ở dạng viết hoa đầu từng từ; đổi mm-dd-yyyy sang dd/mm/yyyy; username ghép chữ đầu các từ trước với toàn bộ từ cuối, viết thường.",
+    "examples": [
+      {
+        "input": "nguyen van hai duong;10-11-2012",
+        "output": "DUONG, Nguyen Van Hai;11/10/2012;nvhduong"
+      }
+    ],
+    "knowledge": [
+      "chuẩn hóa tên",
+      "ngày"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "ThiTCP_2310/KhachHang.java",
+    "issues": [
+      "Mã dùng TCP.Customer, không khớp tên và UID của đề."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2206-day-con-lien-tiep-tang-dai-nhat",
+    "title": "Dãy con liên tiếp tăng dài nhất",
+    "qcodes": [
+      "RnPqP3f7"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx",
+        "ref": "ĐỀ SỐ 3 [B21DCCN012] · Bài 1 · dòng 70"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-byte",
+    "port": 2206,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "raw-text",
+        "name": "numbers",
+        "format": "số nguyên cách nhau bằng dấu phẩy"
+      },
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "length",
+        "format": "số nguyên thập phân"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tìm độ dài đoạn con liên tiếp tăng nghiêm ngặt dài nhất.",
+    "examples": [
+      {
+        "input": "5,10,20,25,50,40,30,35",
+        "output": "4"
+      }
+    ],
+    "knowledge": [
+      "duyệt mảng"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/DayConTangDaiNhat.java",
+    "issues": [
+      "Ví dụ đề ghi 4, nhưng 50 nối tiếp đoạn tăng nên đúng theo yêu cầu là 5.",
+      "Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2208-loc-ky-tu",
+    "title": "Lọc ký tự",
+    "qcodes": [
+      "mhUhFT2v"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx",
+        "ref": "ĐỀ SỐ 4 [B21DCCN016] · Bài · dòng 78"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-char",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "line",
+        "name": "input"
+      },
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "result"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Bỏ ký tự đặc biệt, số và các lần lặp; giữ thứ tự lần đầu.",
+    "examples": [],
+    "knowledge": [
+      "tập ký tự"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/LocKyTu.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2206-day-con-lien-tiep-khong-lap-dai-nhat",
+    "title": "Dãy con liên tiếp không lặp dài nhất",
+    "qcodes": [
+      "HyHAk4P5"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ TCP (Bổ sung).docx",
+        "ref": "ĐỀ SỐ 5 [B21DCCN214] · Bài 1 · dòng 85"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-byte",
+    "port": 2206,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "raw-text",
+        "name": "input",
+        "format": "chuỗi dài 10–1000 ký tự"
+      },
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "result",
+        "format": "longestsubstring;length"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tìm xâu con liên tiếp không lặp dài nhất; hòa thì lấy xâu bắt đầu sớm nhất.",
+    "examples": [
+      {
+        "input": "abcabcbb",
+        "output": "abc;3"
+      }
+    ],
+    "knowledge": [
+      "cửa sổ trượt"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "ThiTCP_2310/DayConKhongLapDaiNhat.java",
+    "issues": [
+      "Ví dụ dài 8, dưới mức tối thiểu 10.",
+      "Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2206-lon-thu-hai",
+    "title": "Lớn thứ hai",
+    "qcodes": [
+      "4XNRzWzl"
+    ],
+    "sources": [
+      {
+        "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+        "ref": "ĐỀ SỐ 1 [B21DCCN370] · Bài 1 · dòng 43"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-byte",
+    "port": 2206,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "raw-text",
+        "name": "numbers",
+        "format": "số nguyên cách nhau bằng dấu phẩy"
+      },
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "result",
+        "format": "value,index, chỉ số từ 0"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tìm giá trị lớn thứ hai và vị trí trong mảng gốc.",
+    "examples": [
+      {
+        "input": "1,3,9,19,33,20",
+        "output": "20,5"
+      }
+    ],
+    "knowledge": [
+      "thứ tự thống kê"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/secMax.java",
+    "issues": [
+      "GIẢ ĐỊNH: giá trị phân biệt, lấy vị trí đầu nếu trùng.",
+      "Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2207-tung-xuc-xac",
+    "title": "Tung xúc xắc",
+    "qcodes": [
+      "PpWEQ6F0"
+    ],
+    "sources": [
+      {
+        "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+        "ref": "ĐỀ SỐ 1 [B21DCCN370] · Bài 2 · dòng 55"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-data",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "utf",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "int",
+        "name": "n"
+      },
+      {
+        "dir": "S->C",
+        "type": "repeat",
+        "name": "rolls",
+        "format": "giá trị 1 đến 6",
+        "itemType": "int",
+        "count": {
+          "ref": "n"
+        }
+      },
+      {
+        "dir": "C->S",
+        "type": "repeat",
+        "name": "probabilities",
+        "format": "thứ tự mặt 1–6",
+        "itemType": "float",
+        "count": 6
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tính tần suất tương đối từng mặt xúc xắc.",
+    "examples": [
+      {
+        "input": "21;1,6,4,4,4,3,2,6,3,4,5,4,5,2,4,5,4,6,1,5,5",
+        "output": "0.0952381,0.0952381,0.0952381,0.33333334,0.232209524,0.14285715"
+      }
+    ],
+    "knowledge": [
+      "thống kê",
+      "float"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "ThiTCP_2310/TungXucXac.java",
+    "issues": [
+      "Ví dụ mặt 5 ghi 0.232209524 thay cho 5/21. Kiểu từng lượt là int theo mã tham khảo."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2209-san-pham-tinh-giam-gia-theo-gia",
+    "title": "Sản phẩm – tính giảm giá theo giá",
+    "qcodes": [
+      "151GNZvT"
+    ],
+    "sources": [
+      {
+        "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+        "ref": "ĐỀ SỐ 1 [B21DCCN370] · Bài 3 · dòng 77"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-object",
+    "port": 2209,
+    "service": null,
+    "model": {
+      "class": "TCP.Product",
+      "serialVersionUID": "20231107L",
+      "fields": [
+        [
+          "id",
+          "int"
+        ],
+        [
+          "discount",
+          "int"
+        ],
+        [
+          "price",
+          "double"
+        ],
+        [
+          "name",
+          "String"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "object-string",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "object",
+        "name": "product",
+        "class": "TCP.Product"
+      },
+      {
+        "dir": "C->S",
+        "type": "object",
+        "name": "updatedProduct",
+        "class": "TCP.Product"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Gán discount bằng tổng chữ số phần nguyên của price.",
+    "examples": [],
+    "knowledge": [
+      "số học",
+      "serialization"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "TCP/SanPham.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2208-sap-xep-chuoi",
+    "title": "Sắp xếp chuỗi",
+    "qcodes": [
+      "lXo9m21K"
+    ],
+    "sources": [
+      {
+        "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+        "ref": "ĐỀ SỐ 1 [B21DCCN370] · Bài 4 · dòng 92"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-char",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "line",
+        "name": "input",
+        "format": "từ cách nhau bằng khoảng trắng"
+      },
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "result",
+        "format": "các từ đã sắp xếp"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Sắp theo từ điển, phân biệt hoa thường.",
+    "examples": [],
+    "knowledge": [
+      "sắp xếp chuỗi"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/SapXepChuoi.java",
+    "issues": [
+      "Đóng kết nối là quy ước vòng đời; bài kết thúc mô tả ở bước gửi."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2206-sap-xep-chan-le",
+    "title": "Sắp xếp chẵn lẻ",
+    "qcodes": [
+      "rMdCliDV"
+    ],
+    "sources": [
+      {
+        "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+        "ref": "ĐỀ SỐ 2[B21DCCN222] · Bài 1 · dòng 113"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-byte",
+    "port": 2206,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "raw-text",
+        "name": "numbers",
+        "format": "số nguyên cách nhau bằng dấu phẩy"
+      },
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "result",
+        "format": "[chẵn tăng];[lẻ tăng], mục phân cách bằng dấu phẩy và khoảng trắng"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tách nhóm chẵn/lẻ, sắp tăng mỗi nhóm rồi gửi chẵn trước.",
+    "examples": [
+      {
+        "input": "2,15,4,3,6,8,10,7,1",
+        "output": "[2, 4, 6, 8, 10];[1, 3, 7, 15]"
+      }
+    ],
+    "knowledge": [
+      "sắp xếp",
+      "chẵn lẻ"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/SapXepChanLe.java",
+    "issues": [
+      "Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2208-dem-so-lan-xuat-hien",
+    "title": "Đếm số lần xuất hiện",
+    "qcodes": [
+      "CVkVQheX"
+    ],
+    "sources": [
+      {
+        "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+        "ref": "ĐỀ SỐ 2[B21DCCN222] · Bài 2 · dòng 126"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-char",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "line",
+        "name": "input"
+      },
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "result",
+        "format": "chữHoặcSố:tầnSuất, có dấu phẩy cuối"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Liệt kê chữ và số lặp hơn một lần, phân biệt hoa/thường, kèm tần suất.",
+    "examples": [
+      {
+        "input": "dgUOo ch2k22ldsOo",
+        "output": "d:2,O:2,o:2,2:3,"
+      }
+    ],
+    "knowledge": [
+      "đếm tần suất"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/Dem.java",
+    "issues": [
+      "GIẢ ĐỊNH: xuất theo thứ tự xuất hiện đầu tiên như ví dụ."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2207-phep-toan-co-ban",
+    "title": "Phép toán cơ bản",
+    "qcodes": [
+      "nkBwM6AE"
+    ],
+    "sources": [
+      {
+        "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+        "ref": "ĐỀ SỐ 2[B21DCCN222] · Bài 3 · dòng 148"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-data",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "utf",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "int",
+        "name": "a"
+      },
+      {
+        "dir": "S->C",
+        "type": "int",
+        "name": "b"
+      },
+      {
+        "dir": "C->S",
+        "type": "int",
+        "name": "gcd"
+      },
+      {
+        "dir": "C->S",
+        "type": "int",
+        "name": "lcm"
+      },
+      {
+        "dir": "C->S",
+        "type": "int",
+        "name": "sum"
+      },
+      {
+        "dir": "C->S",
+        "type": "int",
+        "name": "product"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tính UCLN, BCNN, tổng và tích theo thứ tự.",
+    "examples": [],
+    "knowledge": [
+      "Euclid",
+      "số học"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/PhepToanCoBan.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2209-sinh-vien",
+    "title": "Sinh viên",
+    "qcodes": [
+      "j5ELZdmS"
+    ],
+    "sources": [
+      {
+        "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+        "ref": "ĐỀ SỐ 2[B21DCCN222] · Bài 4 · dòng 160"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-object",
+    "port": 2209,
+    "service": null,
+    "model": {
+      "class": "TCP.Student",
+      "serialVersionUID": "20151107L",
+      "fields": [
+        [
+          "id",
+          "int"
+        ],
+        [
+          "code",
+          "String"
+        ],
+        [
+          "gpaLetter",
+          "String"
+        ],
+        [
+          "gpa",
+          "float"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "object-string",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "object",
+        "name": "student",
+        "class": "TCP.Student"
+      },
+      {
+        "dir": "C->S",
+        "type": "object",
+        "name": "updatedStudent",
+        "class": "TCP.Student"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Gán gpaLetter theo các mức A/B/C/D/F với ngưỡng 3.7/3.0/2.0/1.0.",
+    "examples": [],
+    "knowledge": [
+      "phân loại",
+      "serialization"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "TCP/SinhVien.java",
+    "issues": [
+      "Các khoảng chồng biên. GIẢ ĐỊNH: xét ngưỡng từ cao xuống thấp."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2206-khoang-cach-nho-nhat",
+    "title": "Khoảng cách nhỏ nhất",
+    "qcodes": [
+      "TbzkNfL3"
+    ],
+    "sources": [
+      {
+        "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+        "ref": "ĐỀ SỐ 3 [B21DCCN624] · Bài 1 · dòng 185"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-byte",
+    "port": 2206,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "raw-text",
+        "name": "numbers",
+        "format": "số nguyên cách nhau bằng dấu phẩy"
+      },
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "result",
+        "format": "distance,first,second"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tìm khoảng cách tuyệt đối nhỏ nhất, nếu hòa chọn hai giá trị lớn nhất tạo khoảng cách đó, gửi số nhỏ trước.",
+    "examples": [
+      {
+        "input": "1,3,9,19,33,20",
+        "output": "1,19,20"
+      }
+    ],
+    "knowledge": [
+      "sắp xếp",
+      "khoảng cách"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "ThiTCP_2310/KhoangCachNhoNhat.java",
+    "issues": [
+      "Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2206-phuong-sai",
+    "title": "Phương sai",
+    "qcodes": [
+      "1pKJUCce"
+    ],
+    "sources": [
+      {
+        "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+        "ref": "ĐỀ SỐ 3 [B21DCCN624] · Bài 2 · dòng 199"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-data",
+    "port": 2206,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "utf",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "int",
+        "name": "n"
+      },
+      {
+        "dir": "S->C",
+        "type": "repeat",
+        "name": "numbers",
+        "itemType": "int",
+        "count": {
+          "ref": "n"
+        }
+      },
+      {
+        "dir": "C->S",
+        "type": "int",
+        "name": "sum"
+      },
+      {
+        "dir": "C->S",
+        "type": "float",
+        "name": "mean"
+      },
+      {
+        "dir": "C->S",
+        "type": "float",
+        "name": "variance"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Gửi tổng, trung bình và phương sai; hai float không làm tròn.",
+    "examples": [],
+    "knowledge": [
+      "thống kê",
+      "float"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "ThiTCP_2310/PhuongSai.java",
+    "issues": [
+      "Giữ 2206 theo đề dù mã dùng 2207. GIẢ ĐỊNH: tiền tố n, n int, tổng int và phương sai chia n theo mã."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2208-tim-tu-dai-nhat",
+    "title": "Tìm từ dài nhất",
+    "qcodes": [
+      "TdOpiEAP"
+    ],
+    "sources": [
+      {
+        "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+        "ref": "ĐỀ SỐ 4 [B21DCCN546, B21DCCN718] · Bài 1 · dòng 222"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-char",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "line",
+        "name": "input"
+      },
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "longest"
+      },
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "index",
+        "format": "chỉ số thập phân từ 0"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tìm từ dài nhất và vị trí bắt đầu theo String.indexOf.",
+    "examples": [],
+    "knowledge": [
+      "tách từ",
+      "chỉ số"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/TimTuDaiNhat.java",
+    "issues": [
+      "GIẢ ĐỊNH: hòa thì lấy từ đầu tiên."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2208-loc-ky-tu-thanh-hai-chuoi",
+    "title": "Lọc ký tự thành hai chuỗi",
+    "qcodes": [
+      "uQWRjN4f"
+    ],
+    "sources": [
+      {
+        "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
+        "ref": "ĐỀ SỐ 4 [B21DCCN546, B21DCCN718] · Bài 2 · dòng 239"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-char",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "line",
+        "name": "input"
+      },
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "lettersDigits"
+      },
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "specials"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tách chữ và số khỏi ký tự đặc biệt, gửi hai chuỗi theo thứ tự.",
+    "examples": [],
+    "knowledge": [
+      "phân nhóm ký tự"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/TachChuoi.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-807-doi-chieu-va-bien-thien",
+    "title": "Đổi chiều và biến thiên",
+    "qcodes": [
+      "oNGj55wV"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
+        "ref": "Acc 1. B21DCCN169 · Bài 1 · dòng 24"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-data",
+    "port": 807,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "utf",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "utf",
+        "name": "numbers",
+        "format": "số nguyên cách nhau bằng dấu phẩy"
+      },
+      {
+        "dir": "C->S",
+        "type": "int",
+        "name": "turns"
+      },
+      {
+        "dir": "C->S",
+        "type": "int",
+        "name": "variation"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đếm số lần chuyển tăng↔giảm và cộng trị tuyệt đối các hiệu kề nhau.",
+    "examples": [
+      {
+        "input": "1,3,2,5,4,7,6",
+        "output": "5;11"
+      }
+    ],
+    "knowledge": [
+      "duyệt mảng"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "ThiTCP_2310/B21DCCN169_HE/DoiChieuBienThien.java",
+    "issues": [
+      "Giữ 807 như đề dù mã dùng 2207. GIẢ ĐỊNH: hiệu 0 không tạo hướng mới."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2207-dao-nguoc-doan-dai-k",
+    "title": "Đảo ngược đoạn dài k",
+    "qcodes": [
+      "dCNDHojG"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
+        "ref": "Acc 1. B21DCCN169 · Bài 2 · dòng 34"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-data",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "utf",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "int",
+        "name": "k"
+      },
+      {
+        "dir": "S->C",
+        "type": "utf",
+        "name": "list",
+        "format": "số nguyên cách nhau bằng dấu phẩy"
+      },
+      {
+        "dir": "C->S",
+        "type": "utf",
+        "name": "result",
+        "format": "số nguyên cách nhau bằng dấu phẩy"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đảo từng đoạn dài k, kể cả đoạn cuối ngắn hơn k.",
+    "examples": [
+      {
+        "input": "3;1,2,3,4,5,6,7,8",
+        "output": "3,2,1,6,5,4,8,7"
+      }
+    ],
+    "knowledge": [
+      "xử lý mảng",
+      "đảo đoạn"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/B21DCCN169_HE/DaoNguocDoanDaiK.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2206-tong-gap-doi-trung-binh",
+    "title": "Tổng gấp đôi trung bình",
+    "qcodes": [
+      "TL9Pol9D"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
+        "ref": "Acc 1. B21DCCN169 · Bài 3 · dòng 45"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-byte",
+    "port": 2206,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "raw-text",
+        "name": "numbers",
+        "format": "số nguyên cách nhau bằng dấu phẩy"
+      },
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "result",
+        "format": "num1,num2"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Chọn hai phần tử có tổng gần nhất với hai lần trung bình dãy.",
+    "examples": [
+      {
+        "input": "10,5,15,20,25,30,35",
+        "output": "15,25"
+      }
+    ],
+    "knowledge": [
+      "tìm cặp",
+      "sai số"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "ThiTCP_2310/B21DCCN169_HE/Tong_x2_TB.java",
+    "issues": [
+      "Có nhiều cặp tối ưu trong ví dụ. GIẢ ĐỊNH: chỉ sinh nghiệm duy nhất đến khi xác nhận quy tắc hòa.",
+      "Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2206-tong-cac-so-nguyen-to",
+    "title": "Tổng các số nguyên tố",
+    "qcodes": [
+      "ZRFRsEcM"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
+        "ref": "Acc 1. B21DCCN169 · Bài 4 · dòng 54"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-byte",
+    "port": 2206,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "raw-text",
+        "name": "numbers",
+        "format": "số nguyên cách nhau bằng dấu phẩy"
+      },
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "sum",
+        "format": "số nguyên thập phân"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tính tổng các phần tử là số nguyên tố.",
+    "examples": [
+      {
+        "input": "8,4,2,10,5,6,1,3",
+        "output": "10"
+      }
+    ],
+    "knowledge": [
+      "số nguyên tố"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/B21DCCN169_HE/TongCacSNT.java",
+    "issues": [
+      "Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2206-vi-tri-can-bang-tong",
+    "title": "Vị trí cân bằng tổng",
+    "qcodes": [
+      "zmNHK0Y7"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
+        "ref": "Acc 1. B21DCCN169 · Bài 5 · dòng 63"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-byte",
+    "port": 2206,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "raw-text",
+        "name": "numbers",
+        "format": "số nguyên cách nhau bằng dấu phẩy"
+      },
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "result",
+        "format": "index,leftSum,rightSum,difference"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tìm chỉ số từ 0 có độ lệch tuyệt đối nhỏ nhất giữa hai tổng hai bên, không tính phần tử ở chỉ số đó.",
+    "examples": [
+      {
+        "input": "3,7,2,5,8,1",
+        "output": "3,12,9,3"
+      }
+    ],
+    "knowledge": [
+      "tổng tiền tố"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "ThiTCP_2310/B21DCCN169_HE/ViTriCanBang.java",
+    "issues": [
+      "GIẢ ĐỊNH: chỉ sinh nghiệm duy nhất đến khi chốt quy tắc hòa.",
+      "Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2208-sap-xep-theo-do-dai",
+    "title": "Sắp xếp theo độ dài",
+    "qcodes": [
+      "we3kcWxZ"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
+        "ref": "Acc 1. B21DCCN169 · Bài 6 · dòng 72"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-char",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "line",
+        "name": "input",
+        "format": "từ cách nhau bằng khoảng trắng"
+      },
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "result",
+        "format": "từ cách nhau bằng dấu phẩy và khoảng trắng"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Sắp xếp từ theo độ dài tăng dần, giữ thứ tự ban đầu khi cùng độ dài.",
+    "examples": [
+      {
+        "input": "hello world this is a test example",
+        "output": "a, is, this, test, hello, world, example"
+      }
+    ],
+    "knowledge": [
+      "sắp xếp chuỗi"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/B21DCCN169_HE/SapXepTheoDoDai.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2208-nen-rle",
+    "title": "Nén RLE",
+    "qcodes": [
+      "ji3fQD3Q"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
+        "ref": "Acc 1. B21DCCN169 · Bài 7 · dòng 78"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-char",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "line",
+        "name": "input",
+        "format": "từ cách nhau bằng khoảng trắng"
+      },
+      {
+        "dir": "C->S",
+        "type": "line",
+        "name": "result",
+        "format": "từ đã đảo và nén, cách nhau bằng khoảng trắng"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đảo ký tự trong từng từ rồi nén đoạn lặp liên tiếp dưới dạng ký tự và số lần; không ghi số 1.",
+    "examples": [
+      {
+        "input": "hello world programming is fun",
+        "output": "ol2eh dlrow gnim2argorp si nuf"
+      }
+    ],
+    "knowledge": [
+      "RLE",
+      "đảo chuỗi"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "ThiTCP_2310/B21DCCN169_HE/NenRLE.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-809-dia-chi-khach-hang",
+    "title": "Địa chỉ khách hàng",
+    "qcodes": [
+      "XtWjagNp"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
+        "ref": "Acc 1. B21DCCN169 · Bài 8 · dòng 87"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-object",
+    "port": 809,
+    "service": null,
+    "model": {
+      "class": "TCP.Address",
+      "serialVersionUID": "20180801L",
+      "fields": [
+        [
+          "id",
+          "int"
+        ],
+        [
+          "code",
+          "String"
+        ],
+        [
+          "addressLine",
+          "String"
+        ],
+        [
+          "city",
+          "String"
+        ],
+        [
+          "postalCode",
+          "String"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "object-string",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "object",
+        "name": "address",
+        "class": "TCP.Address"
+      },
+      {
+        "dir": "C->S",
+        "type": "object",
+        "name": "updatedAddress",
+        "class": "TCP.Address"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Viết hoa đầu từ và viết thường phần còn lại, bỏ ký tự đặc biệt và khoảng trắng thừa trong addressLine; chỉ giữ số và dấu gạch ngang trong postalCode.",
+    "examples": [
+      {
+        "input": "123 nguyen!!! van cu",
+        "output": "123 Nguyen Van Cu"
+      }
+    ],
+    "knowledge": [
+      "chuẩn hóa",
+      "serialization"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "ThiTCP_2310/B21DCCN169_HE/DiaChi.java",
+    "issues": [
+      "Giữ 809 theo đề dù mã dùng 2209."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2207-he-co-so-8-va-16",
+    "title": "Hệ cơ số 8 và 16",
+    "qcodes": [
+      "0LTGyX4p"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
+        "ref": "Acc2. B21DCCN377 · Bài 1 · dòng 97"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-data",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "utf",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "int",
+        "name": "number"
+      },
+      {
+        "dir": "C->S",
+        "type": "utf",
+        "name": "result",
+        "format": "octal;HEX"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đổi sang bát phân và hex viết hoa.",
+    "examples": [
+      {
+        "input": "255",
+        "output": "377;FF"
+      }
+    ],
+    "knowledge": [
+      "hệ cơ số"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/B21DCCN377_HE/HeCoSo8.java",
+    "issues": [
+      "“Gửi lần lượt” mơ hồ. GIẢ ĐỊNH: một UTF ghép dấu chấm phẩy theo ví dụ và mã."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2206-day-so-collatz",
+    "title": "Dãy số Collatz",
+    "qcodes": [
+      "BDF0CKv5"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
+        "ref": "Acc 3. B22DCCN007 · Bài 1 · dòng 105"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-byte",
+    "port": 2206,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "raw-text",
+        "name": "number",
+        "format": "số nguyên thập phân nhỏ hơn 400"
+      },
+      {
+        "dir": "C->S",
+        "type": "raw-text",
+        "name": "result",
+        "format": "chuỗi cách nhau bằng dấu cách; độ dài"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Sinh dãy Collatz từ n đến 1; chẵn chia 2, lẻ nhân 3 cộng 1. Gửi dãy và số phần tử.",
+    "examples": [
+      {
+        "input": "7",
+        "output": "7 22 11 34 17 52 26 13 40 20 10 5 16 8 4 2 1; 17"
+      }
+    ],
+    "knowledge": [
+      "Collatz"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/B22DCCN007/DaySoCollazt.java",
+    "issues": [
+      "GIẢ ĐỊNH: n dương để dãy kết thúc.",
+      "Đề không xác định cách phân khung TCP thô; không coi một lần read() là một thông điệp."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2207-he-co-so-2-va-16",
+    "title": "Hệ cơ số 2 và 16",
+    "qcodes": [
+      "UsLuWWET"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
+        "ref": "Acc 4. B22DCCN008 · Bài 1 · dòng 118"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-data",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "utf",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "int",
+        "name": "number"
+      },
+      {
+        "dir": "C->S",
+        "type": "utf",
+        "name": "result",
+        "format": "binary;HEX"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đổi sang nhị phân và hex viết hoa, ghép dấu chấm phẩy.",
+    "examples": [
+      {
+        "input": "15226",
+        "output": "11101101111010;3B7A"
+      }
+    ],
+    "knowledge": [
+      "hệ cơ số"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/B22DCCN008/HeCoSo2Va16.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "tcp-2207-he-co-so-2",
+    "title": "Hệ cơ số 2",
+    "qcodes": [
+      "hNO8EoAz"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI TCP BỔ SUNG (Tính đến 24.10.2025).docx",
+        "ref": "Acc 5. B22DCCN017 · Bài 1 · dòng 125"
+      }
+    ],
+    "protocol": "TCP",
+    "variant": "tcp-data",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "utf",
+        "name": "identity",
+        "value": "studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "int",
+        "name": "number"
+      },
+      {
+        "dir": "C->S",
+        "type": "utf",
+        "name": "result",
+        "format": "binary"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đổi sang nhị phân.",
+    "examples": [
+      {
+        "input": "45",
+        "output": "101101"
+      }
+    ],
+    "knowledge": [
+      "hệ cơ số"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiTCP_2310/B22DCCN017/HeCoSo2.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2207-gia-tri-nho-nhat-gia-tri-lon-nhat",
+    "title": "Giá trị nhỏ nhất – giá trị lớn nhất",
+    "qcodes": [
+      "uWKK8u3W"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN BÀI KT 2 - UDP.pdf",
+        "ref": "Bài 1 · dòng 10"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-text",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-text",
+        "name": "payload",
+        "format": "requestId;a1,a2,...,a50",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "result",
+        "format": "requestId;max,min",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tìm lớn nhất và nhỏ nhất trong 50 số, gửi max trước min.",
+    "examples": [],
+    "knowledge": [
+      "cực trị"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiThuUDP/MaxMin.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2209-san-pham",
+    "title": "Sản phẩm",
+    "qcodes": [
+      "kZqFKEDL"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN BÀI KT 2 - UDP.pdf",
+        "ref": "Bài 2 · dòng 23"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-object",
+    "port": 2209,
+    "service": null,
+    "model": {
+      "class": "UDP.Product",
+      "serialVersionUID": "20161107L",
+      "fields": [
+        [
+          "id",
+          "String"
+        ],
+        [
+          "code",
+          "String"
+        ],
+        [
+          "name",
+          "String"
+        ],
+        [
+          "quantity",
+          "int"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-object",
+        "name": "payload",
+        "requestIdBytes": 8,
+        "class": "UDP.Product",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-object",
+        "name": "result",
+        "requestIdBytes": 8,
+        "class": "UDP.Product",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Hoán đổi từ đầu và cuối tên sản phẩm, đảo chữ số quantity.",
+    "examples": [
+      {
+        "input": "T520 thinkpad lenovo;1899",
+        "output": "lenovo thinkpad T520;9981"
+      }
+    ],
+    "knowledge": [
+      "serialization",
+      "đảo chuỗi"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "UDP/SanPham.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2208-chuan-hoa-xau-ky-tu",
+    "title": "Chuẩn hoá xâu ký tự",
+    "qcodes": [
+      "NRVwBVvx",
+      "tmczgSLy"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
+        "ref": "Bài 8 · dòng 173"
+      },
+      {
+        "file": "MẪU ĐỀ ÔN BÀI KT 2 - UDP.pdf",
+        "ref": "Bài 3 · dòng 51"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-text",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-text",
+        "name": "payload",
+        "format": "requestId;data",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "result",
+        "format": "requestId;data",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Viết hoa đầu mỗi từ, viết thường phần còn lại.",
+    "examples": [],
+    "knowledge": [
+      "chuẩn hóa chuỗi"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "UDP/B21DCCN001/ChuanHoaXauKyTu.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2207-nho-thu-hai-va-lon-thu-2",
+    "title": "Nhỏ thứ hai và lớn thứ 2",
+    "qcodes": [
+      "oQifsr90"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN BÀI KT 2 - UDP.pdf",
+        "ref": "Bài 4 · dòng 66"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-text",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-text",
+        "name": "payload",
+        "format": "requestId;z1,z2,...,z50",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "result",
+        "format": "requestId;secondMax,secondMin",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tìm giá trị lớn thứ hai và nhỏ thứ hai trong 50 số, gửi theo thứ tự đó.",
+    "examples": [],
+    "knowledge": [
+      "thứ tự thống kê"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "ThiThuUDP/MaxMin2.java",
+    "issues": [
+      "GIẢ ĐỊNH: tính trên các giá trị phân biệt nếu có trùng."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2207-tim-so-con-thieu",
+    "title": "Tìm số còn thiếu",
+    "qcodes": [
+      "wAKCZwjj"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
+        "ref": "Bài 1 · dòng 24"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-text",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-text",
+        "name": "payload",
+        "format": "requestId;n;A1,A2,...,Am",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "result",
+        "format": "requestId;B1,B2,...,Bk",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Liệt kê số còn thiếu trong 1..n, n < 100, m ≤ n và đầu vào có thể lặp.",
+    "examples": [
+      {
+        "input": "requestId;10;2,3,5,6,5",
+        "output": "requestId;1,4,7,8,9,10"
+      }
+    ],
+    "knowledge": [
+      "tập hợp"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "UDP/B21DCCN001/TimSoConThieu.java",
+    "issues": [
+      "GIẢ ĐỊNH: kết quả tăng dần theo ví dụ."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2208-dem-so-lan-xuat-hien",
+    "title": "Đếm số lần xuất hiện",
+    "qcodes": [
+      "vSgxl3HQ"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
+        "ref": "Bài 2 · dòng 38"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-text",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-text",
+        "name": "payload",
+        "format": "requestId;data",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "result",
+        "format": "requestId;processedData",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đếm tần suất toàn xâu rồi ghép số lần trước ký tự theo thứ tự xuất hiện đầu tiên; không phải RLE liên tiếp.",
+    "examples": [
+      {
+        "input": "requestId;aaabbbccdaa",
+        "output": "requestId;5a3b2c1d"
+      }
+    ],
+    "knowledge": [
+      "đếm tần suất"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "UDP/B21DCCN001/DemSoLanXH.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2208-loc-ky-tu",
+    "title": "Lọc ký tự",
+    "qcodes": [
+      "GfeNSBMT"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
+        "ref": "Bài 3 · dòng 62"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-text",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-text",
+        "name": "payload",
+        "format": "requestId;strInput",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "result",
+        "format": "requestId;strOutput",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Bỏ ký tự đặc biệt, số và lần lặp; giữ thứ tự lần đầu.",
+    "examples": [],
+    "knowledge": [
+      "tập ký tự"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "UDP/B21DCCN002/LocKyTu.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2207-ma-hoa-caesar",
+    "title": "Mã hoá Caesar",
+    "qcodes": [
+      "J5SE2YXc"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
+        "ref": "Bài 4 · dòng 76"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-text",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-text",
+        "name": "payload",
+        "format": "requestId;strEncode;s",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "result",
+        "format": "requestId;strDecode",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Giải mã Caesar để lấy thông điệp gốc.",
+    "examples": [],
+    "knowledge": [
+      "Caesar",
+      "modulo"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "UDP/B21DCCN003/MaHoaCaesar.java",
+    "issues": [
+      "Mở đầu A → D và mã tham khảo (qCode khác) dịch tiến. GIẢ ĐỊNH: dịch lùi theo yêu cầu giải mã, giữ hoa/thường và ký tự ngoài ASCII."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2208-ky-tu-xuat-hien-nhieu-lan-nhat",
+    "title": "Ký tự xuất hiện nhiều lần nhất",
+    "qcodes": [
+      "CvlqJmaa"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
+        "ref": "Bài 5 · dòng 99"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-text",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-text",
+        "name": "payload",
+        "format": "requestId;data",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "result",
+        "format": "requestId;character:position1,position2,...,",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tìm ký tự có tần suất cao nhất, trả ký tự và các vị trí xuất hiện theo thứ tự.",
+    "examples": [
+      {
+        "input": "requestId;Qnc8d5x78aldSGWWmaAAjyg3",
+        "output": "requestId;8:4,9,"
+      }
+    ],
+    "knowledge": [
+      "tần suất",
+      "chỉ số"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "UDP/B21DCCN003/XHMax.java",
+    "issues": [
+      "Ví dụ không cho thấy 8 có tần suất cao nhất duy nhất. GIẢ ĐỊNH: chỉ số từ 1, giữ dấu phẩy cuối; chỉ sinh nghiệm duy nhất cho đến khi chốt hòa."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2209-khach-hang",
+    "title": "Khách hàng",
+    "qcodes": [
+      "4MpxJ947"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
+        "ref": "Bài 6 · dòng 113"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-object",
+    "port": 2209,
+    "service": null,
+    "model": {
+      "class": "UDP.Customer",
+      "serialVersionUID": "20151107L",
+      "fields": [
+        [
+          "id",
+          "String"
+        ],
+        [
+          "code",
+          "String"
+        ],
+        [
+          "name",
+          "String"
+        ],
+        [
+          "dayOfBirth",
+          "String"
+        ],
+        [
+          "userName",
+          "String"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-object",
+        "name": "payload",
+        "requestIdBytes": 8,
+        "class": "UDP.Customer",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-object",
+        "name": "result",
+        "requestIdBytes": 8,
+        "class": "UDP.Customer",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Viết hoa từ cuối rồi thêm dấu phẩy và phần tên trước dạng viết hoa đầu từ; đổi mm-dd-yyyy sang dd/mm/yyyy; username viết thường gồm chữ đầu các từ trước và toàn bộ từ cuối.",
+    "examples": [
+      {
+        "input": "nguyen van hai duong;10-11-2012",
+        "output": "DUONG, Nguyen Van Hai;11/10/2012;nvhduong"
+      }
+    ],
+    "knowledge": [
+      "chuẩn hóa tên",
+      "ngày"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "UDP/B17DCAT176/KhachHang.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2209-bai-toan-quan-ly-sinh-vien",
+    "title": "Bài toán quản lý sinh viên",
+    "qcodes": [
+      "QABGDFxd"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
+        "ref": "Bài 7 · dòng 147"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-object",
+    "port": 2209,
+    "service": null,
+    "model": {
+      "class": "UDP.Student",
+      "serialVersionUID": "20171107L",
+      "fields": [
+        [
+          "id",
+          "String"
+        ],
+        [
+          "code",
+          "String"
+        ],
+        [
+          "name",
+          "String"
+        ],
+        [
+          "email",
+          "String"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-object",
+        "name": "payload",
+        "requestIdBytes": 8,
+        "class": "UDP.Student",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-object",
+        "name": "result",
+        "requestIdBytes": 8,
+        "class": "UDP.Student",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Chuẩn hóa tên viết hoa đầu từ, phần còn lại viết thường; sinh email bằng tên cuối và các chữ đầu họ/tên đệm, thêm @ptit.edu.vn.",
+    "examples": [
+      {
+        "input": "nguyen van tuan nam",
+        "output": "namnvt@ptit.edu.vn"
+      }
+    ],
+    "knowledge": [
+      "chuẩn hóa",
+      "email"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "UDP/B21DCCN001/QLSinhVien.java",
+    "issues": [
+      "Đề gọi nhầm Customer ở bước gửi; model đã định nghĩa là UDP.Student. GIẢ ĐỊNH: viết hoa đầu từng từ theo mã tham khảo."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2208-hieu-cua-hai-tap-ky-tu",
+    "title": "Hiệu của hai tập ký tự",
+    "qcodes": [
+      "JQCO3izC"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
+        "ref": "Bài 9 · dòng 195"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-text",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-text",
+        "name": "payload",
+        "format": "requestId;str1;str2",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "result",
+        "format": "requestId;strOutput",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Loại bỏ ký tự của str1 xuất hiện trong str2, giữ thứ tự.",
+    "examples": [],
+    "knowledge": [
+      "tập ký tự"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "UDP/B21DCCN020/HieuHaiTapTu.java",
+    "issues": [
+      "Chú thích đầu bài nói bỏ ký tự đặc biệt và trùng; bước c chỉ nói hiệu hai chuỗi. GIẢ ĐỊNH: theo bước c, không lọc bổ sung nếu chưa xác nhận."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2207-tong-cac-chu-so",
+    "title": "Tổng các chữ số",
+    "qcodes": [
+      "0Iend7Pp"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
+        "ref": "Bài 10 · dòng 210"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-text",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-text",
+        "name": "payload",
+        "format": "requestId;num",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "result",
+        "format": "requestId;sumDigits",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Cộng các chữ số của số nguyên lớn, không ép số vào int/long.",
+    "examples": [],
+    "knowledge": [
+      "chuỗi số"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "UDP/B21DCCN001/TongCacChuSo.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2207-liet-ke-so-nguyen-to",
+    "title": "Liệt kê số nguyên tố",
+    "qcodes": [
+      "78CCQ6xD"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
+        "ref": "Bài 11 · dòng 222"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-text",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-text",
+        "name": "payload",
+        "format": "requestId;n, n",
+        "requestId": "capture",
+        "proposedFormat": "requestId;n"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "result",
+        "format": "requestId;p1,p2,...,pn",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Liệt kê n số nguyên tố đầu tiên; n ≤ 100.",
+    "examples": [],
+    "knowledge": [
+      "số nguyên tố"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "UDP/B17DCAT176/LietKeSNT.java",
+    "issues": [
+      "Đề in “n, n” nhưng chỉ mô tả một n; mã đọc một n. GIẢ ĐỊNH: dạng chạy thử requestId;n, cần xác nhận trên fixture; flow ghi riêng định dạng in và phương án dự thảo."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2207-tong-hai-so-nguyen-lon",
+    "title": "Tổng hai số nguyên lớn",
+    "qcodes": [
+      "2sIjAYaU"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI UDP BỔ SUNG (Tính đến ngày 24.10.2025).docx",
+        "ref": "Đề 1 – B21DCCN005 · Bài 1 · dòng 18"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-text",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-text",
+        "name": "payload",
+        "format": "requestId;a;b",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "result",
+        "format": "requestId;sum,difference",
+        "requestId": "echo",
+        "sourceFormat": "requestId;sum;difference"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Dùng BigInteger tính a+b và a−b, không dùng trị tuyệt đối; mỗi số ít nhất 100 chữ số theo mô tả.",
+    "examples": [
+      {
+        "input": "X1Y2Z3;9876543210;123456789",
+        "output": "X1Y2Z3;9999999999,9753086421"
+      }
+    ],
+    "knowledge": [
+      "số nguyên lớn"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "UDP/B21DCCN005_HE/TongSoNguyenLon.java",
+    "issues": [
+      "Đề dùng ; ở mô tả, dấu phẩy ở ví dụ kết quả và một ví dụ đầu vào. GIẢ ĐỊNH: nhận ; giữa a,b theo bước b và mã; gửi dấu phẩy giữa tổng, hiệu theo ví dụ và mã. Ví dụ ngắn hơn ràng buộc."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2208-sap-xep-theo-tu-dien-nguoc",
+    "title": "Sắp xếp theo từ điển ngược",
+    "qcodes": [
+      "9UfU4Vky"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI UDP BỔ SUNG (Tính đến ngày 24.10.2025).docx",
+        "ref": "Đề 1 – B21DCCN005 · Bài 2 · dòng 30"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-text",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-text",
+        "name": "payload",
+        "format": "requestId;data",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "result",
+        "format": "requestId;word1,word2,...,wordN",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Sắp từ theo từ điển giảm dần, không phân biệt hoa thường khi so sánh, giữ nguyên chữ của từ đầu vào.",
+    "examples": [
+      {
+        "input": "EF56GH78;The quick brown fox",
+        "output": "EF56GH78;quick,fox,brown,The"
+      }
+    ],
+    "knowledge": [
+      "sắp xếp chuỗi"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "UDP/B21DCCN005_HE/SapXepTuDienNguoc.java",
+    "issues": [
+      "Ví dụ xếp The sau brown nhưng ghi chú yêu cầu không phân biệt hoa/thường, theo đó The đứng đầu. GIẢ ĐỊNH: theo ghi chú."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2209-chuan-hoa-thong-tin-sach",
+    "title": "Chuẩn hoá thông tin sách",
+    "qcodes": [
+      "LFACr5Bi"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI UDP BỔ SUNG (Tính đến ngày 24.10.2025).docx",
+        "ref": "Đề 1 – B21DCCN005 · Bài 3 · dòng 44"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-object",
+    "port": 2209,
+    "service": null,
+    "model": {
+      "class": "UDP.Book",
+      "serialVersionUID": "20251107L",
+      "fields": [
+        [
+          "id",
+          "String"
+        ],
+        [
+          "title",
+          "String"
+        ],
+        [
+          "author",
+          "String"
+        ],
+        [
+          "isbn",
+          "String"
+        ],
+        [
+          "publishDate",
+          "String"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-object",
+        "name": "payload",
+        "requestIdBytes": 8,
+        "class": "UDP.Book",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-object",
+        "name": "result",
+        "requestIdBytes": 8,
+        "class": "UDP.Book",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Viết hoa đầu từ của title; author viết họ (từ đầu) in hoa rồi dấu phẩy và tên viết hoa đầu từ; ISBN nhóm 3-1-2-6-1; publishDate từ yyyy-mm-dd sang mm/yyyy.",
+    "examples": [
+      {
+        "input": "wAsSegd NCAxhCY hPaSVlUJC YRUyI; cFPISv tlpiAvv TzfHf hSgRO vhorbuZXe RtKAxjdPK; 2485368573116; 2007-05-16",
+        "output": "Wassegd Ncaxhcy Hpasvlujc Yruyi; CFPISV, Tlpiavv Tzfhf Hsgro Vhorbuzxe Rtkaxjdpk; 248-5-36-857311-6; 05/2007"
+      }
+    ],
+    "knowledge": [
+      "chuẩn hóa",
+      "ISBN",
+      "ngày"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "UDP/B21DCCN005_HE/ChuanHoaThongTinSach.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2209-quan-ly-thong-tin-nhan-vien",
+    "title": "Quản lý thông tin nhân viên",
+    "qcodes": [
+      "ySsumsIE"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI UDP BỔ SUNG (Tính đến ngày 24.10.2025).docx",
+        "ref": "Đề 1 – B21DCCN005 · Bài 4 · dòng 72"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-object",
+    "port": 2209,
+    "service": null,
+    "model": {
+      "class": "UDP.Employee",
+      "serialVersionUID": "20261107L",
+      "fields": [
+        [
+          "id",
+          "String"
+        ],
+        [
+          "name",
+          "String"
+        ],
+        [
+          "hireDate",
+          "String"
+        ],
+        [
+          "salary",
+          "double"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-object",
+        "name": "payload",
+        "requestIdBytes": 8,
+        "class": "UDP.Employee",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-object",
+        "name": "result",
+        "requestIdBytes": 8,
+        "class": "UDP.Employee",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Chuẩn hóa tên viết hoa đầu mỗi từ, định dạng lại hireDate yyyy-mm-dd thành dd/mm/yyyy và tăng salary x%.",
+    "examples": [
+      {
+        "input": "2023-07-15",
+        "output": "15/07/2023"
+      }
+    ],
+    "knowledge": [
+      "chuẩn hóa",
+      "phần trăm"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "UDP/B21DCCN005_HE/QuanLyTTNhanVien.java",
+    "issues": [
+      "Đề nói tổng chữ số năm sinh nhưng không có trường năm sinh. GIẢ ĐỊNH: lấy năm trong hireDate theo mã, cần xác nhận."
+    ],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2207-phan-tu-lon-nhat-cua-day-con",
+    "title": "Phần tử lớn nhất của dãy con",
+    "qcodes": [
+      "iv00Hrq6"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI UDP BỔ SUNG (Tính đến ngày 24.10.2025).docx",
+        "ref": "Đề 2 – B22DCCN007 · Bài 1 · dòng 91"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-text",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-text",
+        "name": "payload",
+        "format": "requestId;n;k;z1,z2,...,zn",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "result",
+        "format": "requestId;max1,max2,...,maxm",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tìm max cho từng cửa sổ k liên tiếp, k<n; m=n−k+1.",
+    "examples": [
+      {
+        "input": "requestId;5;3;1,5,2,3,4",
+        "output": "requestId;5,5,4"
+      }
+    ],
+    "knowledge": [
+      "cửa sổ trượt",
+      "deque"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "UDP/B22DCCN007/CuaSoTruot.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2207-sap-xep-theo-vi-tri-ban-dau",
+    "title": "Sắp xếp theo vị trí ban đầu",
+    "qcodes": [
+      "aKZwZxWk"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI UDP BỔ SUNG (Tính đến ngày 24.10.2025).docx",
+        "ref": "Đề 3 – B22DCCN014 · Bài 1 · dòng 105"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-text",
+    "port": 2207,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-text",
+        "name": "payload",
+        "format": "requestId;word1:index1,word2:index2,...",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "result",
+        "format": "requestId;word1,word2,...",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Sắp các chuỗi con theo chỉ số gốc tăng dần, bỏ chỉ số khi gửi.",
+    "examples": [
+      {
+        "input": "veM3xgA1g:4,IPFfgEanY:5,aWXlSzDwe:2,PHupvPc:3,PR3gH8ahN:6,UEEKHLIt:7,M6dpWTE:1",
+        "output": "M6dpWTE,aWXlSzDwe,PHupvPc,veM3xgA1g,IPFfgEanY,PR3gH8ahN,UEEKHLIt"
+      }
+    ],
+    "knowledge": [
+      "sắp xếp",
+      "chỉ số"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "UDP/B22DCCN015/SXTheoVTGoc.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "udp-2208-tong-hai-so-nhi-phan",
+    "title": "Tổng hai số nhị phân",
+    "qcodes": [
+      "lIQVug9S"
+    ],
+    "sources": [
+      {
+        "file": "ĐỀ THI UDP BỔ SUNG (Tính đến ngày 24.10.2025).docx",
+        "ref": "Đề 4 – B22DCCN016 · Bài 1 · dòng 114"
+      }
+    ],
+    "protocol": "UDP",
+    "variant": "udp-text",
+    "port": 2208,
+    "service": null,
+    "model": null,
+    "flow": [
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "identity",
+        "value": ";studentCode;qCode"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-text",
+        "name": "payload",
+        "format": "requestId;b1,b2",
+        "requestId": "capture"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "result",
+        "format": "requestId;sum",
+        "requestId": "echo"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Cộng hai số nhị phân và gửi tổng ở dạng thập phân.",
+    "examples": [
+      {
+        "input": "requestId;0100011111001101,1101000111110101",
+        "output": "requestId;72130"
+      }
+    ],
+    "knowledge": [
+      "hệ cơ số"
+    ],
+    "difficulty": "easy",
+    "has_reference_solution": "UDP/B22DCCN016/TongHaiSoNhiPhan.java",
+    "issues": [],
+    "scope": "v1",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmidataservice-bo-ba-so-pytago",
+    "title": "Bộ ba số pytago",
+    "qcodes": [
+      "NMATI6Zw"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 1 [B21DCCN319] · Bài 1 · dòng 87"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-data",
+    "port": 1099,
+    "service": "RMIDataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "Integer",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<List<Integer>>",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Liệt kê mọi bộ a<b<c≤N thỏa định lý Pytago.",
+    "examples": [
+      {
+        "input": "20",
+        "output": "[(3,4,5),(5,12,13),(8,15,17)]"
+      }
+    ],
+    "knowledge": [
+      "RMI",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN319/BoBaPytago.java",
+    "issues": [
+      "Ví dụ N=20 bỏ sót các bộ không nguyên thủy."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmicharacterservice-xu-ly-xau-ky-tu",
+    "title": "Xử lý xâu ký tự",
+    "qcodes": [
+      "NFldNPp6"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 1 [B21DCCN319] · Bài 2 · dòng 111"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-character",
+    "port": 1099,
+    "service": "RMICharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestCharacter",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacter",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tách các cặp key: value của JSON theo chỉ số xuất hiện, chẵn trước lẻ sau, nối hai nhóm bằng dấu chấm phẩy.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN319/XuLyVanBan.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmibyteservice-phan-tu-xuat-hien-nhieu-lan-nhat",
+    "title": "Phần tử xuất hiện nhiều lần nhất",
+    "qcodes": [
+      "1mPMIkGJ"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 1 [B21DCCN319] · Bài 3 · dòng 147"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-byte",
+    "port": 1099,
+    "service": "RMIByteService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Trả byte xuất hiện nhiều nhất và tần suất, hòa lấy phần tử xuất hiện trước.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Byte"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN319/XHMax.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmiobjectservice-san-pham-1",
+    "title": "Sản phẩm – 1",
+    "qcodes": [
+      "dx3nt4Ij"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 1 [B21DCCN319] · Bài 4 · dòng 178"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-object",
+    "port": 1099,
+    "service": "RMIObjectService",
+    "model": {
+      "class": "RMI.Product",
+      "serialVersionUID": "20151107L",
+      "fields": [
+        [
+          "id",
+          "String"
+        ],
+        [
+          "code",
+          "String"
+        ],
+        [
+          "importPrice",
+          "double"
+        ],
+        [
+          "exportPrice",
+          "double"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestObject",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "Product",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitObject",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "Product",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đổi code thành chữ hoa và gán exportPrice = importPrice × 1,2.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN319/XuLySanPham1.java",
+    "issues": [
+      "Constructor trong PDF khai giá String nhưng thuộc tính và model Java dùng double."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmidataservice-hoan-vi-ke-tiep",
+    "title": "Hoán vị kế tiếp",
+    "qcodes": [
+      "3Qe0Qb5w"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 2 [B21DCCN564] · Bài 1 · dòng 224"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-data",
+    "port": 1099,
+    "service": "RMIDataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Sinh hoán vị kế tiếp theo từ điển, quay về nhỏ nhất nếu đang ở hoán vị cuối.",
+    "examples": [
+      {
+        "input": "1,2,3",
+        "output": "1,3,2"
+      }
+    ],
+    "knowledge": [
+      "RMI",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN564/HoanViTiepTheo.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmicharacterservice-dem-so-lan-xuat-hien-1",
+    "title": "Đếm số lần xuất hiện – 1",
+    "qcodes": [
+      "U5BEBBOW"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 2 [B21DCCN564] · Bài 2 · dòng 249"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-character",
+    "port": 1099,
+    "service": "RMICharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestCharacter",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacter",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đếm tần suất mỗi ký tự, xuất ký tự trước số lần.",
+    "examples": [
+      {
+        "input": "AAABBC",
+        "output": "A3B2C1"
+      }
+    ],
+    "knowledge": [
+      "RMI",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN564/DemSoLanXH1.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmibyteservice-phan-tu-xuat-hien-it-lan-nhat",
+    "title": "Phần tử xuất hiện ít lần nhất",
+    "qcodes": [
+      "L7A2NPQU"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 2 [B21DCCN564] · Bài 3 · dòng 281"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-byte",
+    "port": 1099,
+    "service": "RMIByteService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Trả byte ít gặp nhất và tần suất; hòa lấy phần tử xuất hiện trước.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Byte"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN564/XHMin.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmiobjectservice-san-pham-2",
+    "title": "Sản phẩm – 2",
+    "qcodes": [
+      "PY43T66m"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 2 [B21DCCN564] · Bài 4 · dòng 312"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-object",
+    "port": 1099,
+    "service": "RMIObjectService",
+    "model": {
+      "class": "RMI.ProductX",
+      "serialVersionUID": "20171107L",
+      "fields": [
+        [
+          "id",
+          "String"
+        ],
+        [
+          "code",
+          "String"
+        ],
+        [
+          "discountCode",
+          "String"
+        ],
+        [
+          "discount",
+          "int"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestObject",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "ProductX",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitObject",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "ProductX",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tổng các chữ số discountCode, gán discount.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN564/XuLySanPham2.java",
+    "issues": [
+      "Phần gửi gọi nhầm Product; lớp được định nghĩa là ProductX."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmidataservice-phan-tu-lon-thu-k",
+    "title": "Phần tử lớn thứ k",
+    "qcodes": [
+      "wzG6G9ji"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 3 [B21DCCN008] · Bài 1 · dòng 360"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-data",
+    "port": 1099,
+    "service": "RMIDataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "Integer",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tách chuỗi danh sách số và K bằng dấu chấm phẩy; gửi phần tử lớn thứ K.",
+    "examples": [
+      {
+        "input": "3,1,5,12,2,11;3",
+        "output": "5"
+      }
+    ],
+    "knowledge": [
+      "RMI",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN008/SoLonThuK.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmicharacterservice-phep-xor-1",
+    "title": "Phép XOR - 1",
+    "qcodes": [
+      "Xidb0Thk"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 3 [B21DCCN008] · Bài 2 · dòng 383"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-character",
+    "port": 1099,
+    "service": "RMICharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestCharacter",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacter",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tách khóa và văn bản tại dấu chấm phẩy, XOR lặp khóa.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN008/PhepXOR1.java",
+    "issues": [
+      "Ví dụ A;HELLO → IFMMN không tương ứng với XOR ký tự ASCII A."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmibyteservice-chuyen-doi-he-bat-phan",
+    "title": "Chuyển đổi hệ bát phân",
+    "qcodes": [
+      "HhPAxeDw"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 3 [B21DCCN008] · Bài 3 · dòng 413"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-byte",
+    "port": 1099,
+    "service": "RMIByteService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đổi từng byte không dấu thành đúng ba chữ số bát phân rồi gửi các byte ASCII của chuỗi ghép.",
+    "examples": [
+      {
+        "input": "[72,101,108]",
+        "output": "110145154"
+      }
+    ],
+    "knowledge": [
+      "RMI",
+      "Byte"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN008/ChuyenDoiBatPhan.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-1",
+    "title": "Bài toán quản lý thư viện – 1",
+    "qcodes": [
+      "nCOdwcKJ"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 3 [B21DCCN008] · Bài 4 · dòng 442"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-object",
+    "port": 1099,
+    "service": "RMIObjectService",
+    "model": {
+      "class": "RMI.Book",
+      "serialVersionUID": "20241123L",
+      "fields": [
+        [
+          "id",
+          "String"
+        ],
+        [
+          "title",
+          "String"
+        ],
+        [
+          "author",
+          "String"
+        ],
+        [
+          "yearPublished",
+          "int"
+        ],
+        [
+          "pageCount",
+          "int"
+        ],
+        [
+          "code",
+          "String"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestObject",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "Book",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitObject",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "Book",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Ghép chữ đầu họ và tên cuối in hoa, hai chữ số năm, độ dài phần tiêu đề theo đề và số trang thành mã.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN008/QuanLyThuVien1.java",
+    "issues": [
+      "Đề viết “số chữ số của pageCount” nhưng ví dụ dùng giá trị 345; quy tắc đếm chữ của tiêu đề cần đối chiếu log."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmidataservice-doi-tien",
+    "title": "Đổi tiền",
+    "qcodes": [
+      "Iz06p8Zw"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 4 [B21DCCN012] · Bài 1 · dòng 504"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-data",
+    "port": 1099,
+    "service": "RMIDataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "Integer",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đổi amount bằng ít xu nhất từ các mệnh giá 1,2,5,10, gửi số xu và danh sách xu; không đổi được trả -1.",
+    "examples": [
+      {
+        "input": "18",
+        "output": "4; 10,5,2,1"
+      }
+    ],
+    "knowledge": [
+      "RMI",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN012/DoiTien.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmicharacterservice-dem-so-lan-xuat-hien-2",
+    "title": "Đếm số lần xuất hiện - 2",
+    "qcodes": [
+      "ctRfIejL"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 4 [B21DCCN012] · Bài 2 · dòng 538"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-character",
+    "port": 1099,
+    "service": "RMICharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestCharacter",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacter",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đếm tần suất từng ký tự, kể cả khoảng trắng, gửi chuỗi dạng đối tượng JSON, theo thứ tự xuất hiện như ví dụ.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN012/DemSoLanXH2.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmibyteservice-phep-xor-2",
+    "title": "Phép XOR – 2",
+    "qcodes": [
+      "4BraNTI5"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 4 [B21DCCN012] · Bài 3 · dòng 564"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-byte",
+    "port": 1099,
+    "service": "RMIByteService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "XOR mỗi byte ASCII với khóa PTIT lặp lại.",
+    "examples": [
+      {
+        "input": "[72,101,108,108,111]",
+        "output": "[24,49,37,56,63]"
+      }
+    ],
+    "knowledge": [
+      "RMI",
+      "Byte"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN012/PhepXOR2.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-2",
+    "title": "Bài toán quản lý thư viện - 2",
+    "qcodes": [
+      "CoWosBho"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 4 [B21DCCN012] · Bài 4 · dòng 599"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-object",
+    "port": 1099,
+    "service": "RMIObjectService",
+    "model": {
+      "class": "RMI.BookX",
+      "serialVersionUID": "20241124L",
+      "fields": [
+        [
+          "id",
+          "String"
+        ],
+        [
+          "title",
+          "String"
+        ],
+        [
+          "author",
+          "String"
+        ],
+        [
+          "yearPublished",
+          "int"
+        ],
+        [
+          "genre",
+          "String"
+        ],
+        [
+          "code",
+          "String"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestObject",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "BookX",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitObject",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "BookX",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Ghép ký tự đầu/cuối tác giả, hai chữ số cuối năm, số chữ cái genre và độ dài title modulo 10.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN012/QuanLyThuVien2.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmidataservice-liet-ke-so-nguyen-to",
+    "title": "Liệt kê số nguyên tố",
+    "qcodes": [
+      "nD8MdtME"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 5 [B21DCCN015] · Bài 1 · dòng 647"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-data",
+    "port": 1099,
+    "service": "RMIDataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "Integer",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<Integer>",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Liệt kê các số nguyên tố từ 1 đến N.",
+    "examples": [
+      {
+        "input": "10",
+        "output": "[2,3,5,7]"
+      }
+    ],
+    "knowledge": [
+      "RMI",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN015/LietKeSoNguyenTo.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmicharacterservice-chuyen-doi-la-ma-thap-phan",
+    "title": "Chuyển đổi La Mã – thập phân",
+    "qcodes": [
+      "0JaasIw6"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 5 [B21DCCN015] · Bài 2 · dòng 676"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-character",
+    "port": 1099,
+    "service": "RMICharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestCharacter",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacter",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đổi số La Mã sang biểu diễn thập phân.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN015/ChuyenDoiLaMaThapPhan.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmibyteservice-giai-ma",
+    "title": "Giải mã",
+    "qcodes": [
+      "oeJljCIf"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 5 [B21DCCN015] · Bài 3 · dòng 698"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-byte",
+    "port": 1099,
+    "service": "RMIByteService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Giải mã mảng byte chứa văn bản Base64 thành byte gốc.",
+    "examples": [
+      {
+        "input": "SGVsbG8gV29ybGQ=",
+        "output": "Hello World"
+      }
+    ],
+    "knowledge": [
+      "RMI",
+      "Byte"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN015/GiaiMaBase64.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmidataservice-phuong-sai-do-lech-chuan",
+    "title": "Phương sai – độ lệch chuẩn",
+    "qcodes": [
+      "uZMEY3Zg"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 6 [B21DCCN016] · Bài 1 · dòng 730"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-data",
+    "port": 1099,
+    "service": "RMIDataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tính phương sai tổng thể và căn bậc hai; định dạng hai chữ số thập phân khi xuất, không làm tròn trước.",
+    "examples": [
+      {
+        "input": "2.0,4.0,4.0,4.0,5.0,5.0,7.0,9.0",
+        "output": "4.00 : 2.00"
+      }
+    ],
+    "knowledge": [
+      "RMI",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN016/PhuongSai.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmidataservice-liet-ke-so-doi-xung",
+    "title": "Liệt kê số đối xứng",
+    "qcodes": [
+      "t3cBY2uk"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 7 [B21DCCN021] · Bài 1 · dòng 755"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-data",
+    "port": 1099,
+    "service": "RMIDataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<Integer>",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Liệt kê số đối xứng trong [N,K].",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN021/LietKeSoDoiXung.java",
+    "issues": [
+      "Kiểu mang hai cận là String theo mã tham khảo."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmicharacterservice-ma-hoa-vigenere",
+    "title": "Mã hoá Vigenere",
+    "qcodes": [
+      "Y7YMXHs4"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 7 [B21DCCN021] · Bài 2 · dòng 787"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-character",
+    "port": 1099,
+    "service": "RMICharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestCharacter",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacter",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tách khóa và thông điệp qua dấu chấm phẩy, mã hóa Vigenère.",
+    "examples": [
+      {
+        "input": "PTIT;HELLO",
+        "output": "WXTED"
+      }
+    ],
+    "knowledge": [
+      "RMI",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN021/MaHoaVigen.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmiobjectservice-bai-toan-quan-ly-he-thong-thuong-mai-dien-tu",
+    "title": "Bài toán quản lý hệ thống thương mại điện tử",
+    "qcodes": [
+      "vLJWvWpf"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 7 [B21DCCN021] · Bài 4 · dòng 818"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-object",
+    "port": 1099,
+    "service": "RMIObjectService",
+    "model": {
+      "class": "RMI.Order",
+      "serialVersionUID": "20241132L",
+      "fields": [
+        [
+          "id",
+          "String"
+        ],
+        [
+          "customerCode",
+          "String"
+        ],
+        [
+          "orderDate",
+          "String"
+        ],
+        [
+          "shippingType",
+          "String"
+        ],
+        [
+          "orderCode",
+          "String"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestObject",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "Order",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitObject",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "Order",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Ghép hai chữ đầu shippingType in hoa, ba ký tự cuối customerCode và ngày tháng ddMM thành orderCode.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN021/TDMT.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmidataservice-phan-tich-ra-thua-so-nguyen-to",
+    "title": "Phân tích ra thừa số nguyên tố",
+    "qcodes": [
+      "zzmmquoc"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 8 [B21DCCN022] · Bài 1 · dòng 860"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-data",
+    "port": 1099,
+    "service": "RMIDataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "Integer",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<Integer>",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Phân tích N thành thừa số nguyên tố, giữ số lần lặp.",
+    "examples": [
+      {
+        "input": "84",
+        "output": "[2,2,3,7]"
+      }
+    ],
+    "knowledge": [
+      "RMI",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN022/PhanTichTSNT.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmicharacterservice-ma-hoa-caesar-1",
+    "title": "Mã hoá Caesar - 1",
+    "qcodes": [
+      "j4rStb2a"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 8 [B21DCCN022] · Bài 2 · dòng 883"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-character",
+    "port": 1099,
+    "service": "RMICharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestCharacter",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacter",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Giải mã Caesar cho chuỗi ký tự với độ dịch bằng độ dài chuỗi modulo 7.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN022/MaHoaCaesar1.java",
+    "issues": [
+      "Tên nói mã hóa, bước xử lý yêu cầu giải mã."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmiobjectservice-bai-toan-quan-ly-sinh-vien",
+    "title": "Bài toán quản lý sinh viên",
+    "qcodes": [
+      "lNV6xzmk"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 9 [B21DCCN023] · Bài 4 · dòng 911"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-object",
+    "port": 1099,
+    "service": "RMIObjectService",
+    "model": {
+      "class": "RMI.Student",
+      "serialVersionUID": "20241130L",
+      "fields": [
+        [
+          "id",
+          "String"
+        ],
+        [
+          "name",
+          "String"
+        ],
+        [
+          "enrollmentYear",
+          "int"
+        ],
+        [
+          "code",
+          "String"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestObject",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "Student",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitObject",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "Student",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Chuẩn hóa họ tên; sinh mã B + hai số cuối năm nhập học + tên cuối in hoa + chữ đầu các từ còn lại in hoa.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN023/QuanLySinhVien.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmidataservice-liet-ke-so-chinh-phuong",
+    "title": "Liệt kê số chính phương",
+    "qcodes": [
+      "eTHcAYZh"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 10 [B21DCCN028] · Bài 1 · dòng 956"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-data",
+    "port": 1099,
+    "service": "RMIDataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "Integer",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<Integer>",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Liệt kê số chính phương dương nhỏ hơn N.",
+    "examples": [
+      {
+        "input": "20",
+        "output": "[1,4,9,16]"
+      }
+    ],
+    "knowledge": [
+      "RMI",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN028/LietKeSoCP.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmibyteservice-ma-hoa-caesar-2",
+    "title": "Mã hoá Caesar – 2",
+    "qcodes": [
+      "i0EVI2TB"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 10 [B21DCCN028] · Bài 3 · dòng 977"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-byte",
+    "port": 1099,
+    "service": "RMIByteService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Mã hóa Caesar trên byte ASCII, dùng số ký tự ASCII trong mảng làm độ dịch.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Byte"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN028/MaHoaCaesar2.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmibyteservice-sap-xep-chan-le",
+    "title": "Sắp xếp chẵn lẻ",
+    "qcodes": [
+      "A7hytb1V"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 11 [B21DCCN029] · Bài 1 · dòng 1010"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-byte",
+    "port": 1099,
+    "service": "RMIByteService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Phân hoạch ổn định: tất cả byte chẵn trước tất cả byte lẻ, giữ thứ tự trong từng nhóm.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Byte"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN029/SapXepChanLe.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmicharacterservice-ma-hoa-base64",
+    "title": "Mã hoá Base64",
+    "qcodes": [
+      "psd4Jmnt"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 11 [B21DCCN029] · Bài 2 · dòng 1039"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-character",
+    "port": 1099,
+    "service": "RMICharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestCharacter",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacter",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Mã hóa chuỗi thành Base64.",
+    "examples": [
+      {
+        "input": "HELLO",
+        "output": "SEVMTE8="
+      }
+    ],
+    "knowledge": [
+      "RMI",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN029/MaHoaBase64.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmiobjectservice-to-chuc-su-kien",
+    "title": "Tổ chức sự kiện",
+    "qcodes": [
+      "FKrGvwLM"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 11 [B21DCCN029] · Bài 4 · dòng 1063"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-object",
+    "port": 1099,
+    "service": "RMIObjectService",
+    "model": {
+      "class": "RMI.Event",
+      "serialVersionUID": "20241131L",
+      "fields": [
+        [
+          "id",
+          "String"
+        ],
+        [
+          "eventName",
+          "String"
+        ],
+        [
+          "eventDate",
+          "String"
+        ],
+        [
+          "eventCode",
+          "String"
+        ],
+        [
+          "expectedAttendance",
+          "int"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestObject",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "Event",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitObject",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "Event",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tạo eventCode bằng L (≥1000), M (500–999), S (<500), ghép chữ đầu/cuối tên in hoa và ngày ddMM.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN029/ToChucSuKien.java",
+    "issues": [
+      "Constructor đề ghi id int, nhưng danh sách thuộc tính và Java ghi String; ví dụ LCR1205 cũng không khớp quy tắc đầu/cuối của Charity Run."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmicharacterservice-chuyen-doi-thap-phan-la-ma",
+    "title": "Chuyển đổi thập phân – La Mã",
+    "qcodes": [
+      "ADu6zRYE"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 12 [B21DCCN032] · Bài 2 · dòng 1106"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-character",
+    "port": 1099,
+    "service": "RMICharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestCharacter",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacter",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Chuyển chuỗi thập phân thành số La Mã.",
+    "examples": [
+      {
+        "input": "58",
+        "output": "LVIII"
+      }
+    ],
+    "knowledge": [
+      "RMI",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN032/ChuyenDoiThapPhanLaMa.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmibyteservice-ma-hoa-hexa",
+    "title": "Mã hoá hexa",
+    "qcodes": [
+      "pK0IZNnt"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 12 [B21DCCN032] · Bài 3 · dòng 1136"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-byte",
+    "port": 1099,
+    "service": "RMIByteService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đổi từng byte thành cặp chữ số hex, gửi byte của chuỗi ghép.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Byte"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN032/MaHoaHexa.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmibyteservice-nen-rle",
+    "title": "Nén RLE",
+    "qcodes": [
+      "2uG0lQGi"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 13 [B21DCCN036] · Bài 3 · dòng 1160"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-byte",
+    "port": 1099,
+    "service": "RMIByteService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Nén RLE thành các cặp byte và số lần lặp liên tiếp.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Byte"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN036/NenRLE.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmiobjectservice-bai-toan-quan-ly-nhan-vien",
+    "title": "Bài toán quản lý nhân viên",
+    "qcodes": [
+      "7fSWnlHB"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 14 [B21DCCN038] · Bài 4 · dòng 1192"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-object",
+    "port": 1099,
+    "service": "RMIObjectService",
+    "model": {
+      "class": "RMI.Employee",
+      "serialVersionUID": "20241119L",
+      "fields": [
+        [
+          "id",
+          "String"
+        ],
+        [
+          "name",
+          "String"
+        ],
+        [
+          "baseSalary",
+          "double"
+        ],
+        [
+          "finalSalary",
+          "double"
+        ],
+        [
+          "experienceYears",
+          "int"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestObject",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "Employee",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitObject",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "Employee",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Gán finalSalary = baseSalary × (1 + (số năm + tổng chữ số + số ước của số năm)/100).",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN038/QuanLyNhanVien.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmiobjectservice-quan-ly-ve-su-kien",
+    "title": "Quản lý vé sự kiện",
+    "qcodes": [
+      "Uct8bABt"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 15 [B21DCCN048] · Bài 4 · dòng 1234"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-object",
+    "port": 1099,
+    "service": "RMIObjectService",
+    "model": {
+      "class": "RMI.Ticket",
+      "serialVersionUID": "20241133L",
+      "fields": [
+        [
+          "id",
+          "String"
+        ],
+        [
+          "eventName",
+          "String"
+        ],
+        [
+          "saleDate",
+          "String"
+        ],
+        [
+          "ticketCode",
+          "String"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestObject",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "Ticket",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitObject",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "Ticket",
+        "declaredType": "Serializable"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Ghép chữ đầu/cuối eventName in hoa, ngày MMdd, chữ số lớn nhất và nhỏ nhất không xuất hiện trong saleDate.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN048/QuanLySuKien.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmidataservice-sinh-to-hop",
+    "title": "Sinh tổ hợp",
+    "qcodes": [
+      "juC3u7C6"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 16 [B21DCCN053] · Bài 1 · dòng 1274"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-data",
+    "port": 1099,
+    "service": "RMIDataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<List<Integer>>",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Sinh mọi tổ hợp k phần tử, giữ trật tự mảng ban đầu; gửi danh sách lồng, không gửi String.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN053/SinhToHop.java",
+    "issues": [
+      "Chú thích sửa yêu cầu gửi chuỗi thành List<List<Integer>>."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmicharacterservice-ma-hoa-url",
+    "title": "Mã hoá URL",
+    "qcodes": [
+      "KkihaRAB"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 16 [B21DCCN053] · Bài 2 · dòng 1312"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-character",
+    "port": 1099,
+    "service": "RMICharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestCharacter",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacter",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String",
+        "declaredType": "String"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "URL-encode chuỗi; dấu cách thành %20 theo ví dụ.",
+    "examples": [
+      {
+        "input": "Hello World!",
+        "output": "Hello%20World%21"
+      }
+    ],
+    "knowledge": [
+      "RMI",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN053/MaHoaURL.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "rmi-rmibyteservice-phan-tu-lon-thu-k",
+    "title": "Phần tử lớn thứ k",
+    "qcodes": [
+      "uIKHCTWG"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+        "ref": "ĐỀ SỐ 17[B21DCCN066] · Bài 3 · dòng 1336"
+      }
+    ],
+    "protocol": "RMI",
+    "variant": "rmi-byte",
+    "port": 1099,
+    "service": "RMIByteService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "byte[]",
+        "declaredType": "byte[]"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Dùng byte cuối làm K, tìm giá trị lớn thứ K trong các byte còn lại, gửi giá trị và vị trí gốc từ 1.",
+    "examples": [],
+    "knowledge": [
+      "RMI",
+      "Byte"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "RMI/B21DCCN066/LonThuK.java",
+    "issues": [
+      "“Vị trí của K” diễn giải là vị trí phần tử được chọn, không phải byte chứa tham số K."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-dataservice-phan-tich-ra-thua-so-nguyen-to",
+    "title": "Phân tích ra thừa số nguyên tố",
+    "qcodes": [
+      "TwZpbqUg"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 1 [B21DCCN001] · Bài 1 · dòng 6"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-data",
+    "port": 8080,
+    "service": "DataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "getData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<Integer>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitDataStringArray",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<String>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Phân tích từng số thành thừa số nguyên tố và gửi một chuỗi cho mỗi số.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN001/PTichTSNT.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-characterservice-sap-xep-chuoi-theo-so-nguyen-am",
+    "title": "Sắp xếp chuỗi theo số nguyên âm",
+    "qcodes": [
+      "mDN1MFUJ",
+      "x5TIDg1S"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 1 [B21DCCN001] · Bài 2 · dòng 14"
+      },
+      {
+        "file": "HƯỚNG DẪN SETUP WS - MỚI.pdf",
+        "ref": "Ví dụ CharacterService, trang 3–4 · dòng 46"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-character",
+    "port": 8080,
+    "service": "CharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestStringArray",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<String>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacterStringArray",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<String>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Sắp xếp ổn định chuỗi theo số nguyên âm tăng dần.",
+    "examples": [
+      {
+        "input": "[apple,kiwi,banana,pear]",
+        "output": "[apple,kiwi,pear,banana]"
+      }
+    ],
+    "knowledge": [
+      "SOAP",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN002/SapXepChuoi.java",
+    "issues": [
+      "Hướng dẫn setup dùng String[] trong mô tả, List<String> trong Java. Tên phương thức rút gọn ở phần ví dụ không thay cho chữ ký chính."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-objectservice-bai-toan-quan-ly-sinh-vien",
+    "title": "Bài toán quản lý sinh viên",
+    "qcodes": [
+      "2RjVBzv0"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 1 [B21DCCN001] · Bài 3 · dòng 27"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-object",
+    "port": 8080,
+    "service": "ObjectService",
+    "model": {
+      "class": "vn.medianews.StudentY",
+      "serialVersionUID": null,
+      "fields": [
+        [
+          "studentId",
+          "String"
+        ],
+        [
+          "name",
+          "String"
+        ],
+        [
+          "subject",
+          "String"
+        ],
+        [
+          "score",
+          "float"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestListStudentY",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<StudentY>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitListStudentY",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<StudentY>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Giữ sinh viên điểm cao nhất mỗi môn, bảo toàn vị trí xuất hiện.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN001/QuanLySinhVien.java",
+    "issues": [
+      "Không nêu cách xử lý đồng điểm."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-dataservice-dem-so-lan-xuat-hien",
+    "title": "Đếm số lần xuất hiện",
+    "qcodes": [
+      "TU4ULIgh"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 2 [B21DCCN002] · Bài 1 · dòng 39"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-data",
+    "port": 8080,
+    "service": "DataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "getData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<Integer>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitDataStringArray",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<String>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đếm tần suất các giá trị, xuất các cặp số,tần suất theo giá trị tăng dần.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN002/DemSoLanXH.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-objectservice-bai-toan-quan-ly-san-pham",
+    "title": "Bài toán quản lý sản phẩm",
+    "qcodes": [
+      "itT8hvxF"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 2 [B21DCCN002] · Bài 3 · dòng 48"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-object",
+    "port": 8080,
+    "service": "ObjectService",
+    "model": {
+      "class": "vn.medianews.ProductY",
+      "serialVersionUID": null,
+      "fields": [
+        [
+          "price",
+          "float"
+        ],
+        [
+          "taxRate",
+          "float"
+        ],
+        [
+          "discount",
+          "float"
+        ],
+        [
+          "finalPrice",
+          "float"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestProductY",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "ProductY"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitProductY",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "ProductY"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Gán finalPrice = price × (1 + taxRate/100) × (1 − discount/100).",
+    "examples": [
+      {
+        "input": "100;10;5",
+        "output": "104.5"
+      }
+    ],
+    "knowledge": [
+      "SOAP",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN002/QuanLySanPham.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-dataservice-phan-tu-lon-thu-k-va-nho-thu-k",
+    "title": "Phần tử lớn thứ k và nhỏ thứ k",
+    "qcodes": [
+      "WpaUTFMu"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 3 [B21DCCN003] · Bài 1 · dòng 66"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-data",
+    "port": 8080,
+    "service": "DataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "getData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<Integer>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitDataIntArray",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<Integer>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Dùng phần tử đầu làm K, loại nó khi tính; trả phần tử lớn thứ K rồi nhỏ thứ K.",
+    "examples": [
+      {
+        "input": "[3,5,1,4,2]",
+        "output": "[2,4]"
+      }
+    ],
+    "knowledge": [
+      "SOAP",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN003/LonNhoThuK.java",
+    "issues": [
+      "Ví dụ nhắc dùng cả K khi xét mảng, trái bước xử lý; cặp kết quả lại khớp với việc loại K."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-characterservice-sap-xep-chuoi-theo-do-dai-chuoi",
+    "title": "Sắp xếp chuỗi theo độ dài chuỗi",
+    "qcodes": [
+      "mpu9xCxR"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 3 [B21DCCN003] · Bài 2 · dòng 73"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-character",
+    "port": 8080,
+    "service": "CharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestStringArray",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<String>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacterStringArray",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<String>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Sắp danh sách chuỗi theo độ dài tăng dần.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN003/SXTheoLen.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-objectservice-bai-toan-phan-loai-hoc-luc-sinh-vien",
+    "title": "Bài toán phân loại học lực sinh viên",
+    "qcodes": [
+      "qNfIMvid"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 3 [B21DCCN003] · Bài 3 · dòng 81"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-object",
+    "port": 8080,
+    "service": "ObjectService",
+    "model": {
+      "class": "vn.medianews.Student",
+      "serialVersionUID": null,
+      "fields": [
+        [
+          "name",
+          "String"
+        ],
+        [
+          "score",
+          "float"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestListStudent",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<Student>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitListStudent",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<Student>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Phân nhóm điểm A ≥8, B ≥6,5, C ≥5, D <5; gửi sinh viên A và D.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN003/PhanLoaiHocLuc.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-dataservice-liet-ke-cac-uoc-so-cua-mot-so-tu-nhien",
+    "title": "Liệt kê các ước số của một số tự nhiên",
+    "qcodes": [
+      "nhFjYg0F"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 4 [B21DCCN004] · Bài 1 · dòng 92"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-data",
+    "port": 8080,
+    "service": "DataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "getDataDouble",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "double"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitDataIntArray",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<Integer>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Lấy phần nguyên, liệt kê ước số tăng dần, đặt số lượng ước ở đầu danh sách.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN004/LietKeUoc.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-objectservice-bai-toan-quan-ly-nhan-vien",
+    "title": "Bài toán quản lý nhân viên",
+    "qcodes": [
+      "vewbvojZ"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 4 [B21DCCN004] · Bài 3 · dòng 100"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-object",
+    "port": 8080,
+    "service": "ObjectService",
+    "model": {
+      "class": "vn.medianews.EmployeeY",
+      "serialVersionUID": null,
+      "fields": [
+        [
+          "name",
+          "String"
+        ],
+        [
+          "startDate",
+          "Date"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestListEmployeeY",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<EmployeeY>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitListEmployeeY",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<EmployeeY>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Sắp theo ngày bắt đầu làm việc tăng dần, giữ thứ tự nếu trùng ngày.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN004/QuanLyNhanVien.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-characterservice-tu-dai-nhat-va-tu-ngan-nhat",
+    "title": "Từ dài nhất và từ ngắn nhất",
+    "qcodes": [
+      "9n2rfqST"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 5 [B21DCCN005] · Bài 1 · dòng 113"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-character",
+    "port": 8080,
+    "service": "CharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestString",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacterString",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tách từ từ văn bản, chọn từ dài nhất và ngắn nhất, hòa chọn từ đầu; ghép bằng dấu chấm phẩy và khoảng trắng.",
+    "examples": [
+      {
+        "input": "this is a sample test",
+        "output": "sample; a"
+      }
+    ],
+    "knowledge": [
+      "SOAP",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN005/LenMaxMin.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-objectservice-bai-toan-quan-ly-khach-hang-khong-hoat-dong",
+    "title": "Bài toán quản lý khách hàng không hoạt động",
+    "qcodes": [
+      "aYiLQ3wo"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 5 [B21DCCN005] · Bài 3 · dòng 123"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-object",
+    "port": 8080,
+    "service": "ObjectService",
+    "model": {
+      "class": "vn.medianews.CustomerY",
+      "serialVersionUID": null,
+      "fields": [
+        [
+          "customerId",
+          "String"
+        ],
+        [
+          "lastTransactionDate",
+          "Date"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestListCustomerY",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<CustomerY>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitListCustomerY",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<CustomerY>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Lọc khách không giao dịch trong 6 tháng qua.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN005/QuanLyKhachHang.java",
+    "issues": [
+      "Cần quy ước mốc thời gian, múi giờ và biên đúng 6 tháng."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-dataservice-tim-so-lon-nhat",
+    "title": "Tìm số lớn nhất",
+    "qcodes": [
+      "RiRH8wfk"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 6 [B21DCCN007] · Bài 1 · dòng 135"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-data",
+    "port": 8080,
+    "service": "DataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "getData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "int[]"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitDataString",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Ghép các số đã nhận theo thứ tự tạo số lớn nhất có thể.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN007/TimSoLonNhat.java",
+    "issues": [
+      "Chữ “kết quả tổng” ở bước gửi không khớp yêu cầu tạo số lớn nhất."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-characterservice-chuan-hoa-chuoi",
+    "title": "Chuẩn hoá chuỗi",
+    "qcodes": [
+      "sBQjqANT"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 6 [B21DCCN007] · Bài 2 · dòng 145"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-character",
+    "port": 8080,
+    "service": "CharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestString",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacterStringArray",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<String>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tách từ qua dấu cách hoặc gạch dưới, trả PascalCase, camelCase và snake_case theo thứ tự.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN007/ChuanHoaChuoi.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-characterservice-loc-ky-tu",
+    "title": "Lọc ký tự",
+    "qcodes": [
+      "rT6Ql5GH"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 7 [B21DCCN008] · Bài 1 · dòng 161"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-character",
+    "port": 8080,
+    "service": "CharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestString",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacterString",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Chỉ giữ chữ cái rồi đảo ngược chuỗi.",
+    "examples": [
+      {
+        "input": "hello@ world! 2024",
+        "output": "dlrowolleh"
+      }
+    ],
+    "knowledge": [
+      "SOAP",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN008/DaoNguoc.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-objectservice-bai-toan-quan-ly-don-hang",
+    "title": "Bài toán quản lý đơn hàng",
+    "qcodes": [
+      "46WF6Fg5"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 7 [B21DCCN008] · Bài 2 · dòng 171"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-object",
+    "port": 8080,
+    "service": "ObjectService",
+    "model": {
+      "class": "vn.medianews.OrderY",
+      "serialVersionUID": null,
+      "fields": [
+        [
+          "orderId",
+          "String"
+        ],
+        [
+          "orderDate",
+          "Date"
+        ],
+        [
+          "status",
+          "String"
+        ],
+        [
+          "customerId",
+          "String"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestListOrderY",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<OrderY>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitListOrderY",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<OrderY>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Lọc đơn pending hoặc processing trong 30 ngày vừa qua.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": null,
+    "issues": [
+      "Chưa chỉ rõ múi giờ và biên 30 ngày."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-objectservice-bai-toan-quan-ly-du-an",
+    "title": "Bài toán quản lý dự án",
+    "qcodes": [
+      "R6UOuyyE"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 8 [B21DCCN010] · Bài 1 · dòng 184"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-object",
+    "port": 8080,
+    "service": "ObjectService",
+    "model": {
+      "class": "vn.medianews.Project",
+      "serialVersionUID": null,
+      "fields": [
+        [
+          "projectId",
+          "String"
+        ],
+        [
+          "projectName",
+          "String"
+        ],
+        [
+          "completionPercentage",
+          "float"
+        ],
+        [
+          "dueDate",
+          "Date"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestListProject",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<Project>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitListProject",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<Project>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Giữ dự án hoàn thành từ 80% và đến hạn trong 15 ngày tới.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN010/QuanLyDuAn.java",
+    "issues": [
+      "Chưa chỉ rõ múi giờ và biên 15 ngày."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-characterservice-tu-dai-nhat-va-tu-ngan-nhat-2",
+    "title": "Từ dài nhất và từ ngắn nhất – 2",
+    "qcodes": [
+      "sGJc3iD5"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 8 [B21DCCN010] · Bài 2 · dòng 195"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-character",
+    "port": 8080,
+    "service": "CharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestStringArray",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<String>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacterString",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tìm từ dài/ngắn nhất trong mảng, hòa lấy lần đầu; ghép bằng dấu chấm phẩy.",
+    "examples": [
+      {
+        "input": "[apple,banana,fig,pineapple]",
+        "output": "pineapple;fig"
+      }
+    ],
+    "knowledge": [
+      "SOAP",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN010/LenMaxMin2.java",
+    "issues": [
+      "Mẫu định dạng có khoảng trắng sau dấu chấm phẩy nhưng ví dụ không có."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-dataservice-chuyen-doi-so-thap-phan-sang-phan-so",
+    "title": "Chuyển đổi số thập phân sang phân số",
+    "qcodes": [
+      "ny8Fb8BU"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 9 [B21DCCN011] · Bài 1 · dòng 206"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-data",
+    "port": 8080,
+    "service": "DataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "getDataDouble",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "double"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitDataIntArray",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<Integer>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đổi số thập phân thành phân số tối giản, trả tử rồi mẫu.",
+    "examples": [
+      {
+        "input": "0.75",
+        "output": "[3,4]"
+      }
+    ],
+    "knowledge": [
+      "SOAP",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN011/FractoDec.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-characterservice-nhom-cac-tu-theo-cung-so-nguyen-am",
+    "title": "Nhóm các từ theo cùng số nguyên âm",
+    "qcodes": [
+      "32He7sZg"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 10 [B21DCCN012] · Bài 1 · dòng 216"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-character",
+    "port": 8080,
+    "service": "CharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestStringArray",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "String[]"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacterStringArray",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String[]"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Nhóm theo số nguyên âm tăng dần; trong mỗi nhóm sắp từ điển và ghép bằng dấu phẩy.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN012/NhomTuTheoNguyenAm.java",
+    "issues": [
+      "Ví dụ đếm sai nguyên âm và không khớp thứ tự nhóm; ưu tiên quy tắc chữ."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-objectservice-bai-toan-quan-ly-khach-hang-theo-dia-diem",
+    "title": "Bài toán quản lý khách hàng theo địa điểm",
+    "qcodes": [
+      "lgKj7lIF"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 11 [B21DCCN014] · Bài 1 · dòng 230"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-object",
+    "port": 8080,
+    "service": "ObjectService",
+    "model": {
+      "class": "vn.medianews.Customer",
+      "serialVersionUID": null,
+      "fields": [
+        [
+          "customerId",
+          "String"
+        ],
+        [
+          "location",
+          "String"
+        ],
+        [
+          "purchaseCount",
+          "int"
+        ],
+        [
+          "totalSpent",
+          "float"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestListCustomer",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<Customer>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitListCustomer",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<Customer>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Lọc khách theo địa điểm có totalSpent >5000 và purchaseCount ≥5.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN014/QuanLyKhachHang.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-characterservice-xoay-vong-ky-tu",
+    "title": "Xoay vòng ký tự",
+    "qcodes": [
+      "YDcPHFgN"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 12 [B21DCCN016] · Bài 1 · dòng 243"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-character",
+    "port": 8080,
+    "service": "CharacterService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestCharacter",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<Character>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitCharacterCharArray",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<Character>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Xoay phải đúng số lần bằng độ dài mảng.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Character"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN016/XoayVongKyTu.java",
+    "issues": [
+      "Xoay đủ một vòng trả thứ tự ban đầu. Stub vn.medianews dùng List<Integer> thay List<Character>; xác minh WSDL."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-dataservice-chuyen-doi-thap-phan-sang-nhi-phan",
+    "title": "Chuyển đổi thập phân sang nhị phân",
+    "qcodes": [
+      "2jS1DTpU"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 13 [B21DCCN021] · Bài 1 · dòng 253"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-data",
+    "port": 8080,
+    "service": "DataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "getData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<Integer>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitDataStringArray",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<String>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đổi từng số thập phân thành chuỗi nhị phân.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN021/DecToBin.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-objectservice-bai-toan-quan-ly-don-hang-2",
+    "title": "Bài toán quản lý đơn hàng - 2",
+    "qcodes": [
+      "CuW1L0ev"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 13 [B21DCCN021] · Bài 2 · dòng 261"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-object",
+    "port": 8080,
+    "service": "ObjectService",
+    "model": {
+      "class": "vn.medianews.Order",
+      "serialVersionUID": null,
+      "fields": [
+        [
+          "customerId",
+          "String"
+        ],
+        [
+          "amount",
+          "float"
+        ],
+        [
+          "status",
+          "String"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestListOrder",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<Order>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitListOrder",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<Order>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Tìm khách có tổng giá trị đơn hàng lớn nhất rồi gửi các đơn của khách đó.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN021/DonHang2.java",
+    "issues": [
+      "Cần xác nhận cách xử lý hòa và trạng thái đơn khi tính tổng."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-dataservice-he-co-so-8-va-16",
+    "title": "Hệ cơ số 8 và 16",
+    "qcodes": [
+      "QBDJ1GGL"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 14 [B21DCCN025] · Bài 1 · dòng 272"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-data",
+    "port": 8080,
+    "service": "DataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "getData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<Integer>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitDataStringArray",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<String>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Với mỗi số, ghép chuỗi bát phân và hex viết hoa bằng dấu gạch đứng.",
+    "examples": [
+      {
+        "input": "64",
+        "output": "100|40"
+      }
+    ],
+    "knowledge": [
+      "SOAP",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN025/HeCoSo8.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-dataservice-loai-bo-so-trung-nhau",
+    "title": "Loại bỏ số trùng nhau",
+    "qcodes": [
+      "E2Axwwf3"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 15 [B21DCCN033] · Bài 1 · dòng 284"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-data",
+    "port": 8080,
+    "service": "DataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "getData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<Integer>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitDataIntArray",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<Integer>"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Khử phần tử trùng, giữ lần xuất hiện đầu.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN033/LoaiBoTrungNhau.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-dataservice-tong-cac-so-trong-mang",
+    "title": "Tổng các số trong mảng",
+    "qcodes": [
+      "hnVAHv3I"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 16 [B21DCCN082] · Bài 1 · dòng 292"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-data",
+    "port": 8080,
+    "service": "DataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "getData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<Integer>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitDataInt",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "int"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Cộng tất cả phần tử.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN082/TongCacSo.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-objectservice-bai-toan-quan-ly-nhan-vien-2",
+    "title": "Bài toán quản lý nhân viên – 2",
+    "qcodes": [
+      "L8CainEX"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 17 [B21DCCN084] · Bài 1 · dòng 300"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-object",
+    "port": 8080,
+    "service": "ObjectService",
+    "model": {
+      "class": "vn.medianews.Employee",
+      "serialVersionUID": null,
+      "fields": [
+        [
+          "startDate",
+          "Date"
+        ],
+        [
+          "endDate",
+          "Date"
+        ],
+        [
+          "workingDays",
+          "int"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestEmployee",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "Employee"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitEmployee",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "Employee"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Đếm ngày làm việc giữa startDate và endDate, bỏ thứ Bảy và Chủ Nhật.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "Object"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN084/QuanLyNhanVien2.java",
+    "issues": [
+      "Cần xác nhận hai đầu mút có được tính không."
+    ],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-dataservice-sap-xep-chan-le",
+    "title": "Sắp xếp chẵn lẻ",
+    "qcodes": [
+      "0BEtJAT9"
+    ],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 18 [B21DCCN088] · Bài 1 · dòng 312"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-data",
+    "port": 8080,
+    "service": "DataService",
+    "model": null,
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "getData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "int[]"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitDataIntArray",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "int[]"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Xen kẽ chẵn trước, lẻ sau, nối phần dư ở cuối; giữ thứ tự nội bộ như ví dụ.",
+    "examples": [
+      {
+        "input": "[1,2,3,4,5,6]",
+        "output": "[2,1,4,3,6,5]"
+      }
+    ],
+    "knowledge": [
+      "SOAP",
+      "Data"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": "WebService/B21DCCN088/SXChanLe.java",
+    "issues": [],
+    "scope": "later",
+    "status": "draft"
+  },
+  {
+    "id": "ws-productservice-san-pham-khuyen-mai",
+    "title": "Sản phẩm khuyến mãi",
+    "qcodes": [],
+    "sources": [
+      {
+        "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+        "ref": "ĐỀ SỐ 19 (Dạng mới, WS + UDP) · dòng 334"
+      }
+    ],
+    "protocol": "WS",
+    "variant": "ws-object",
+    "port": 8080,
+    "service": "ProductService",
+    "model": {
+      "class": "Product",
+      "serialVersionUID": null,
+      "fields": [
+        [
+          "id",
+          "không nêu"
+        ],
+        [
+          "code",
+          "không nêu"
+        ]
+      ]
+    },
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "product",
+        "method": "getProduct",
+        "args": [
+          "studentCode"
+        ],
+        "javaType": "Product"
+      },
+      {
+        "dir": "C->S",
+        "type": "datagram-text",
+        "name": "productIdentity",
+        "protocol": "UDP",
+        "port": 2208,
+        "format": "id;code"
+      },
+      {
+        "dir": "S->C",
+        "type": "datagram-text",
+        "name": "discountCode",
+        "protocol": "UDP",
+        "port": 2208
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "order",
+        "method": "order",
+        "args": [
+          "product"
+        ],
+        "javaType": "Product"
+      },
+      {
+        "dir": "close"
+      }
+    ],
+    "task": "Nhận Product có id và code; qua UDP lấy mã giảm giá và tính tổng chữ số, cập nhật Product rồi đặt hàng qua WS.",
+    "examples": [],
+    "knowledge": [
+      "SOAP",
+      "UDP",
+      "số học"
+    ],
+    "difficulty": "medium",
+    "has_reference_solution": null,
+    "issues": [
+      "Đề không có qCode, kiểu trường Product và tên operation Order/order cần đối chiếu WSDL; không suy ra lớp từ TCP/UDP."
+    ],
+    "scope": "later",
+    "status": "draft"
+  }
+]
