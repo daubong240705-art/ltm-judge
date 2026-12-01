@@ -31,7 +31,9 @@ def validate(items):
         prefix = item['protocol'].lower() if isinstance(item['protocol'], str) else ''
         service = item['service']
         stem = f"{prefix}-{str(service or item['port']).lower()}-"
-        if not isinstance(problem_id, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)+', problem_id) or not problem_id.startswith(stem):
+        external = isinstance(problem_id, str) and isinstance(item['variant'], str) and re.fullmatch(
+            rf"{re.escape(item['variant'])}-jnp-\d+", problem_id)
+        if not isinstance(problem_id, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)+', problem_id) or not (problem_id.startswith(stem) or external):
             errors.append(f'Mục {index}: ID sai định dạng: {problem_id!r}')
         else:
             if problem_id in ids:
@@ -40,17 +42,19 @@ def validate(items):
         if item['variant'] not in VARIANTS.get(prefix.upper(), ()):
             errors.append(f'{problem_id}: variant không khớp giao thức.')
         scope = 'v1' if prefix in {'tcp', 'udp'} else 'later'
-        if item['scope'] != scope or item['status'] != 'draft':
+        if item['scope'] != scope or item['status'] not in {'draft', 'verified', 'published'}:
             errors.append(f'{problem_id}: scope hoặc status không hợp lệ.')
         if type(item['port']) is not int or not 1 <= item['port'] <= 65535:
             errors.append(f'{problem_id}: cổng không hợp lệ.')
-        if (scope == 'v1' and service is not None) or (scope == 'later' and not service):
+        pending_import = external and item['status'] == 'draft' and bool(item.get('draftReason'))
+        if (scope == 'v1' and service is not None) or (scope == 'later' and not service and not pending_import):
             errors.append(f'{problem_id}: service không khớp phạm vi.')
         for field in ('title', 'task'):
             if not isinstance(item[field], str) or not item[field].strip():
                 errors.append(f'{problem_id}: {field} phải là chuỗi không rỗng.')
         for field in ('sources', 'flow', 'qcodes', 'examples', 'knowledge', 'issues'):
-            if not isinstance(item[field], list) or (field in {'sources', 'flow', 'knowledge'} and not item[field]):
+            required_items = field == 'sources' or field in {'flow', 'knowledge'} and not pending_import
+            if not isinstance(item[field], list) or (required_items and not item[field]):
                 errors.append(f'{problem_id}: {field} không phải danh sách hợp lệ.')
         if isinstance(item['sources'], list):
             for source in item['sources']:
@@ -93,7 +97,7 @@ def markdown(items):
     source_ids = {source: index for index, source in enumerate(sorted(by_source), 1)}
     lines = ['# Danh mục đề INT1433', '',
              f'**{by_source.total()} lượt đề trong {len(by_source)} tài liệu; {len(items)} đề sau gộp** '
-             f'({by_scope["v1"]} v1, {by_scope["later"]} để sau). Tất cả ở trạng thái `draft`.', '',
+             f'({by_scope["v1"]} v1, {by_scope["later"]} để sau).', '',
              'Không tính mục lục, mẫu đăng nhập và các bước cài đặt thành đề. Cột “Đề chung” đếm '
              'các lượt có bản tương đương ở một nguồn khác; mỗi nhóm trùng chỉ tính một lần ở tổng sau gộp.', '',
              '| Nguồn | Tài liệu | Lượt thô | Đề riêng | Đề chung |', '|---:|---|---:|---:|---:|']

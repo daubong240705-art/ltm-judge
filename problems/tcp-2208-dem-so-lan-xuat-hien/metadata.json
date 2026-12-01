@@ -4,12 +4,7 @@
   "qcodes": [
     "CVkVQheX"
   ],
-  "sources": [
-    {
-      "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
-      "ref": "ĐỀ SỐ 2[B21DCCN222] · Bài 2 · dòng 126"
-    }
-  ],
+  "sources": [{"file":"TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf","ref":"ĐỀ SỐ 2[B21DCCN222] · Bài 2 · dòng 126"},{"file":"sources/external/dbpshit-client/master_jnp_questions_bank.json","ref":"JNP-721"},{"file":"sources/external/dbpshit-client/all_jnp_public_questions.json","ref":"JNP-721"},{"file":"sources/external/nvbangg-DBPTIT/README.md","ref":"TCP_CHARACTER2"}],
   "protocol": "TCP",
   "variant": "tcp-char",
   "port": 2208,

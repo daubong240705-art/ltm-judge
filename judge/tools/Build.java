@@ -13,16 +13,30 @@ class Build {
             Path classes = Files.createDirectory(staging.resolve("classes"));
             Path flows = Files.createDirectory(classes.resolve("flows"));
             var sources = new ArrayList<Path>();
+            var rmiContracts = new HashMap<String, Path>();
             collect(root.resolve("judge/src"), sources);
             try (var paths = Files.list(root.resolve("problems"))) {
                 for (Path problem : paths.filter(path -> Files.isRegularFile(path.resolve("flow.json"))).sorted().toList()) {
                     collect(problem.resolve("spec"), sources);
-                    collect(problem.resolve("model"), sources);
+                    var models = new ArrayList<Path>();
+                    collect(problem.resolve("model"), models);
+                    for (Path model : models) {
+                        String name = model.getFileName().toString();
+                        if ("RMI".equals(model.getParent().getFileName().toString())
+                                && Set.of("ByteService.java", "CharacterService.java", "DataService.java", "ObjectService.java").contains(name)) {
+                            Path previous = rmiContracts.putIfAbsent(name, model);
+                            if (previous != null) {
+                                if (Files.mismatch(previous, model) != -1) throw new IOException("Hợp đồng RMI không khớp: " + model);
+                                continue;
+                            }
+                        }
+                        sources.add(model);
+                    }
                     Files.copy(problem.resolve("flow.json"), flows.resolve(problem.getFileName() + ".json"));
                 }
             }
             var compile = new ArrayList<>(List.of("--release", "21", "-encoding", "UTF-8", "-proc:none", "-d", classes.toString()));
-            Path libs = root.resolve("third_party/jaxws-ri/lib");
+            Path libs = root.resolve(System.getenv().getOrDefault("JAXWS_LIB_DIR", "third_party/jaxws-ri/lib"));
             Path ws = Files.createDirectories(build.resolve("ws/lib"));
             List<Path> dependencies;
             try (var paths = Files.list(libs)) {

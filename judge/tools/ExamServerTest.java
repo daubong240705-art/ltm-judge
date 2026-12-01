@@ -62,7 +62,8 @@ class ExamServerTest {
                 }
                 var wrongs = Map.ofEntries(Map.entry("tcp-2206-day-so-collatz", "OmitOne"), Map.entry("tcp-2206-phuong-sai", "SampleVariance"),
                         Map.entry("tcp-1606-loai-bo-nguyen-am", "OnlyVowels"), Map.entry("tcp-2209-sinh-vien", "AlwaysFail"),
-                        Map.entry("udp-2207-liet-ke-so-nguyen-to", "SkipTwo"), Map.entry("udp-2209-san-pham", "WrongQuantity"));
+                        Map.entry("udp-2207-liet-ke-so-nguyen-to", "SkipTwo"), Map.entry("udp-2209-san-pham", "WrongQuantity"),
+                        Map.entry("tcp-char-jnp-600", "wrong-value"), Map.entry("tcp-data-jnp-800", "wrong-value"));
                 int wrongCount = 0;
                 for (var problem : problems) {
                     String wrong = wrongs.get(problem.slug());

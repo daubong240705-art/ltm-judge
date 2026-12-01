@@ -5,9 +5,17 @@ final class RpcProblems {
 
     static Registry find(String id) {
         return switch (id) {
+            case "rmi-rmibyteservice-phan-tu-xuat-hien-it-lan-nhat" -> new Registry(id, "rmi-byte", 1099, new LeastFrequentByte(), null);
+            case "rmi-rmibyteservice-phan-tu-xuat-hien-nhieu-lan-nhat" -> new Registry(id, "rmi-byte", 1099, new MostFrequentByte(), null);
+            case "rmi-rmibyteservice-giai-ma" -> new Registry(id, "rmi-byte", 1099, new DecodeRmiBase64(), null);
+            case "rmi-rmibyteservice-ma-hoa-hexa" -> new Registry(id, "rmi-byte", 1099, new EncodeRmiHex(), null);
+            case "rmi-rmibyteservice-sap-xep-chan-le" -> new Registry(id, "rmi-byte", 1099, new PartitionRmiByte(), null);
+            case "rmi-rmibyteservice-nen-rle" -> new Registry(id, "rmi-byte", 1099, new CompressRmiRle(), null);
             case "rmi-rmibyteservice-chuyen-doi-he-bat-phan" -> new Registry(id, "rmi-byte", 1099, new OctalSpec(), null);
             case "rmi-rmicharacterservice-dem-so-lan-xuat-hien-1" -> new Registry(id, "rmi-character", 1099, new FrequencySpec(), null);
             case "rmi-rmidataservice-phan-tu-lon-thu-k" -> new Registry(id, "rmi-data", 1099, new RankSpec(), null);
+            case "rmi-data-jnp-1922" -> new Registry(id, "rmi-data", 1099, new ExternalRmiStatistics(), null);
+            case "rmi-object-jnp-1941" -> new Registry(id, "rmi-object", 1099, new ExternalRmiTicket(), RMI.TicketSla.class);
             case "rmi-rmiobjectservice-san-pham-1" -> new Registry(id, "rmi-object", 1099, new RmiProductSpec(), RMI.Product.class);
             case "ws-dataservice-phan-tu-lon-thu-k-va-nho-thu-k" -> new Registry(id, "ws-data", 8080, new SoapRankSpec(), null);
             case "ws-characterservice-sap-xep-chuoi-theo-so-nguyen-am" -> new Registry(id, "ws-character", 8080, new SoapVowelsSpec(), null);

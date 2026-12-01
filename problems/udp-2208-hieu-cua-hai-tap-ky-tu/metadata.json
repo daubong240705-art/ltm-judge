@@ -4,12 +4,7 @@
   "qcodes": [
     "JQCO3izC"
   ],
-  "sources": [
-    {
-      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf",
-      "ref": "Bài 9 · dòng 195"
-    }
-  ],
+  "sources": [{"file":"MẪU ĐỀ ÔN THI CUỐI KỲ UDP (Bổ sung).pdf","ref":"Bài 9 · dòng 195"},{"file":"sources/external/manhvu-CODE/README.md","ref":"6. UDP - String"}],
   "protocol": "UDP",
   "variant": "udp-text",
   "port": 2208,

@@ -4,12 +4,7 @@
   "qcodes": [
     "TdOpiEAP"
   ],
-  "sources": [
-    {
-      "file": "TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf",
-      "ref": "ĐỀ SỐ 4 [B21DCCN546, B21DCCN718] · Bài 1 · dòng 222"
-    }
-  ],
+  "sources": [{"file":"TỔNG HỢP CÁC CÂU HỎI BÀI KIỂM TRA GIỮA KỲ - PHẦN TCP.pdf","ref":"ĐỀ SỐ 4 [B21DCCN546, B21DCCN718] · Bài 1 · dòng 222"},{"file":"sources/external/dbpshit-client/master_jnp_questions_bank.json","ref":"JNP-989"}],
   "protocol": "TCP",
   "variant": "tcp-char",
   "port": 2208,

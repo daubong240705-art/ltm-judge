@@ -1,65 +1,165 @@
-# Kiểm chứng ngân hàng đề
+# Ki?m ch?ng ng?n h?ng ??
 
-| Đề | Variant | Trạng thái | Lý do / kết quả |
+T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u tr? m? 1; c?c l??t theo l? ?? ch?y l?i nh?ng ?? b?o l?i, kh?ng thay th? m?t l??t to?n b? tr?n b?n cu?i.
+
+| ?? | Variant | Tr?ng th?i | L? do / k?t qu? |
 |---|---|---|---|
 | tcp-1605-ucln-bcnn | tcp-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-1604-luy-thua | tcp-byte | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-1604-luy-thua | tcp-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-1606-loai-bo-nguyen-am | tcp-char | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-1606-ten-mien-dung | tcp-char | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-1604-tong-cac-so | tcp-byte | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-1604-tong-cac-so | tcp-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-1605-tong-hieu-tich | tcp-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-1606-dao-nguoc-chuoi | tcp-char | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. Cần xử lý: Đề không công bố qCode; mã tham khảo dùng BdxyEqh với cổng 1605 và UTF, không đủ căn cứ để coi là bí danh của đề cổng 1606. |
-| tcp-2207-ma-hoa-caesar | tcp-data | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2207-ma-hoa-caesar | tcp-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-2208-hieu-cua-hai-tap-ky-tu | tcp-char | published | Chuẩn 10/10 (4 public, 6 hidden); 3 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2209-san-pham-khoi-phuc-ten-va-so-luong | tcp-object | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2209-khach-hang | tcp-object | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2206-day-con-lien-tiep-tang-dai-nhat | tcp-byte | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2209-san-pham-khoi-phuc-ten-va-so-luong | tcp-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2209-khach-hang | tcp-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2206-day-con-lien-tiep-tang-dai-nhat | tcp-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-2208-loc-ky-tu | tcp-char | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2206-day-con-lien-tiep-khong-lap-dai-nhat | tcp-byte | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2206-lon-thu-hai | tcp-byte | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2207-tung-xuc-xac | tcp-data | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2206-day-con-lien-tiep-khong-lap-dai-nhat | tcp-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2206-lon-thu-hai | tcp-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2207-tung-xuc-xac | tcp-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-2209-san-pham-tinh-giam-gia-theo-gia | tcp-object | published | Chuẩn 10/10 (4 public, 6 hidden); 3 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2208-sap-xep-chuoi | tcp-char | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2206-sap-xep-chan-le | tcp-byte | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2208-dem-so-lan-xuat-hien | tcp-char | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2208-sap-xep-chuoi | tcp-char | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2206-sap-xep-chan-le | tcp-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2208-dem-so-lan-xuat-hien | tcp-char | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-2207-phep-toan-co-ban | tcp-data | published | Chuẩn 10/10 (4 public, 6 hidden); 3 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2209-sinh-vien | tcp-object | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2206-khoang-cach-nho-nhat | tcp-byte | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2206-phuong-sai | tcp-data | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2208-tim-tu-dai-nhat | tcp-char | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2209-sinh-vien | tcp-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2206-khoang-cach-nho-nhat | tcp-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2206-phuong-sai | tcp-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2208-tim-tu-dai-nhat | tcp-char | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-2208-loc-ky-tu-thanh-hai-chuoi | tcp-char | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-807-doi-chieu-va-bien-thien | tcp-data | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-807-doi-chieu-va-bien-thien | tcp-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-2207-dao-nguoc-doan-dai-k | tcp-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2206-tong-gap-doi-trung-binh | tcp-byte | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2206-tong-cac-so-nguyen-to | tcp-byte | verified | Chuẩn 10/10 (4 public, 6 hidden); 3 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2206-vi-tri-can-bang-tong | tcp-byte | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2206-tong-gap-doi-trung-binh | tcp-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2206-tong-cac-so-nguyen-to | tcp-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 3 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2206-vi-tri-can-bang-tong | tcp-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-2208-sap-xep-theo-do-dai | tcp-char | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-2208-nen-rle | tcp-char | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-809-dia-chi-khach-hang | tcp-object | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2207-he-co-so-8-va-16 | tcp-data | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| tcp-2206-day-so-collatz | tcp-byte | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-809-dia-chi-khach-hang | tcp-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2207-he-co-so-8-va-16 | tcp-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-2206-day-so-collatz | tcp-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-2207-he-co-so-2-va-16 | tcp-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-2207-he-co-so-2 | tcp-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | udp-2207-gia-tri-nho-nhat-gia-tri-lon-nhat | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | udp-2209-san-pham | udp-object | published | Chuẩn 10/10 (4 public, 6 hidden); 3 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | udp-2208-chuan-hoa-xau-ky-tu | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| udp-2207-nho-thu-hai-va-lon-thu-2 | udp-text | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| udp-2207-tim-so-con-thieu | udp-text | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| udp-2207-nho-thu-hai-va-lon-thu-2 | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| udp-2207-tim-so-con-thieu | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | udp-2208-dem-so-lan-xuat-hien | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | udp-2208-loc-ky-tu | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| udp-2207-ma-hoa-caesar | udp-text | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| udp-2208-ky-tu-xuat-hien-nhieu-lan-nhat | udp-text | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| udp-2207-ma-hoa-caesar | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| udp-2208-ky-tu-xuat-hien-nhieu-lan-nhat | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | udp-2209-khach-hang | udp-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| udp-2209-bai-toan-quan-ly-sinh-vien | udp-object | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| udp-2208-hieu-cua-hai-tap-ky-tu | udp-text | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| udp-2209-bai-toan-quan-ly-sinh-vien | udp-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| udp-2208-hieu-cua-hai-tap-ky-tu | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | udp-2207-tong-cac-chu-so | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 3 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| udp-2207-liet-ke-so-nguyen-to | udp-text | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| udp-2207-tong-hai-so-nguyen-lon | udp-text | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| udp-2208-sap-xep-theo-tu-dien-nguoc | udp-text | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| udp-2207-liet-ke-so-nguyen-to | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| udp-2207-tong-hai-so-nguyen-lon | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| udp-2208-sap-xep-theo-tu-dien-nguoc | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | udp-2209-chuan-hoa-thong-tin-sach | udp-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| udp-2209-quan-ly-thong-tin-nhan-vien | udp-object | verified | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| udp-2209-quan-ly-thong-tin-nhan-vien | udp-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | udp-2207-phan-tu-lon-nhat-cua-day-con | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | udp-2207-sap-xep-theo-vi-tri-ban-dau | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | udp-2208-tong-hai-so-nhi-phan | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| rmi-rmidataservice-bo-ba-so-pytago | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Ví dụ N=20 bỏ sót các bộ không nguyên thủy. |
+| rmi-rmicharacterservice-xu-ly-xau-ky-tu | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmibyteservice-phan-tu-xuat-hien-nhieu-lan-nhat | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| rmi-rmiobjectservice-san-pham-1 | rmi-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| rmi-rmidataservice-hoan-vi-ke-tiep | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmicharacterservice-dem-so-lan-xuat-hien-1 | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| rmi-rmibyteservice-phan-tu-xuat-hien-it-lan-nhat | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| rmi-rmiobjectservice-san-pham-2 | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Phần gửi gọi nhầm Product; lớp được định nghĩa là ProductX. |
+| rmi-rmidataservice-phan-tu-lon-thu-k | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| rmi-rmicharacterservice-phep-xor-1 | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Ví dụ A;HELLO → IFMMN không tương ứng với XOR ký tự ASCII A. |
+| rmi-rmibyteservice-chuyen-doi-he-bat-phan | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-1 | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Đề viết “số chữ số của pageCount” nhưng ví dụ dùng giá trị 345; quy tắc đếm chữ của tiêu đề cần đối chiếu log. |
+| rmi-rmidataservice-doi-tien | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmicharacterservice-dem-so-lan-xuat-hien-2 | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmibyteservice-phep-xor-2 | rmi-byte | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-2 | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmidataservice-liet-ke-so-nguyen-to | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmicharacterservice-chuyen-doi-la-ma-thap-phan | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmibyteservice-giai-ma | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| rmi-rmidataservice-phuong-sai-do-lech-chuan | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmidataservice-liet-ke-so-doi-xung | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Kiểu mang hai cận là String theo mã tham khảo. |
+| rmi-rmicharacterservice-ma-hoa-vigenere | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmiobjectservice-bai-toan-quan-ly-he-thong-thuong-mai-dien-tu | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmidataservice-phan-tich-ra-thua-so-nguyen-to | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmicharacterservice-ma-hoa-caesar-1 | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Tên nói mã hóa, bước xử lý yêu cầu giải mã. |
+| rmi-rmiobjectservice-bai-toan-quan-ly-sinh-vien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmidataservice-liet-ke-so-chinh-phuong | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmibyteservice-ma-hoa-caesar-2 | rmi-byte | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmibyteservice-sap-xep-chan-le | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| rmi-rmicharacterservice-ma-hoa-base64 | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmiobjectservice-to-chuc-su-kien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Constructor đề ghi id int, nhưng danh sách thuộc tính và Java ghi String; ví dụ LCR1205 cũng không khớp quy tắc đầu/cuối của Charity Run. |
+| rmi-rmicharacterservice-chuyen-doi-thap-phan-la-ma | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmibyteservice-ma-hoa-hexa | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| rmi-rmibyteservice-nen-rle | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| rmi-rmiobjectservice-bai-toan-quan-ly-nhan-vien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmiobjectservice-quan-ly-ve-su-kien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmidataservice-sinh-to-hop | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Chú thích sửa yêu cầu gửi chuỗi thành List<List<Integer>>. |
+| rmi-rmicharacterservice-ma-hoa-url | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmibyteservice-phan-tu-lon-thu-k | rmi-byte | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. “Vị trí của K” diễn giải là vị trí phần tử được chọn, không phải byte chứa tham số K. |
+| ws-dataservice-phan-tich-ra-thua-so-nguyen-to | ws-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-characterservice-sap-xep-chuoi-theo-so-nguyen-am | ws-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| ws-objectservice-bai-toan-quan-ly-sinh-vien | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Không nêu cách xử lý đồng điểm. |
+| ws-dataservice-dem-so-lan-xuat-hien | ws-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-objectservice-bai-toan-quan-ly-san-pham | ws-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| ws-dataservice-phan-tu-lon-thu-k-va-nho-thu-k | ws-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| ws-characterservice-sap-xep-chuoi-theo-do-dai-chuoi | ws-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-objectservice-bai-toan-phan-loai-hoc-luc-sinh-vien | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-dataservice-liet-ke-cac-uoc-so-cua-mot-so-tu-nhien | ws-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-objectservice-bai-toan-quan-ly-nhan-vien | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-characterservice-tu-dai-nhat-va-tu-ngan-nhat | ws-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-objectservice-bai-toan-quan-ly-khach-hang-khong-hoat-dong | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Cần quy ước mốc thời gian, múi giờ và biên đúng 6 tháng. |
+| ws-dataservice-tim-so-lon-nhat | ws-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Chữ “kết quả tổng” ở bước gửi không khớp yêu cầu tạo số lớn nhất. |
+| ws-characterservice-chuan-hoa-chuoi | ws-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-characterservice-loc-ky-tu | ws-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-objectservice-bai-toan-quan-ly-don-hang | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Chưa chỉ rõ múi giờ và biên 30 ngày. |
+| ws-objectservice-bai-toan-quan-ly-du-an | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Chưa chỉ rõ múi giờ và biên 15 ngày. |
+| ws-characterservice-tu-dai-nhat-va-tu-ngan-nhat-2 | ws-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Mẫu định dạng có khoảng trắng sau dấu chấm phẩy nhưng ví dụ không có. |
+| ws-dataservice-chuyen-doi-so-thap-phan-sang-phan-so | ws-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-characterservice-nhom-cac-tu-theo-cung-so-nguyen-am | ws-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Ví dụ đếm sai nguyên âm và không khớp thứ tự nhóm; ưu tiên quy tắc chữ. |
+| ws-objectservice-bai-toan-quan-ly-khach-hang-theo-dia-diem | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-characterservice-xoay-vong-ky-tu | ws-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Xoay đủ một vòng trả thứ tự ban đầu. Stub vn.medianews dùng List<Integer> thay List<Character>; xác minh WSDL. |
+| ws-dataservice-chuyen-doi-thap-phan-sang-nhi-phan | ws-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-objectservice-bai-toan-quan-ly-don-hang-2 | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Cần xác nhận cách xử lý hòa và trạng thái đơn khi tính tổng. |
+| ws-dataservice-he-co-so-8-va-16 | ws-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-dataservice-loai-bo-so-trung-nhau | ws-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-dataservice-tong-cac-so-trong-mang | ws-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-objectservice-bai-toan-quan-ly-nhan-vien-2 | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Cần xác nhận hai đầu mút có được tính không. |
+| ws-dataservice-sap-xep-chan-le | ws-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-productservice-san-pham-khuyen-mai | ws-object | draft | N?m ngo?i ph?m vi: ph?i h?p WS v?i UDP. Đề không có qCode, kiểu trường Product và tên operation Order/order cần đối chiếu WSDL; không suy ra lớp từ TCP/UDP. |
+| ws-data-jnp-1411 | ws-data | draft | Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-dataservice-tong-cac-so-trong-mang` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
+| ws-character-jnp-1422 | ws-character | draft | Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-characterservice-xoay-vong-ky-tu` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
+| ws-character-jnp-1428 | ws-character | draft | Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-characterservice-nhom-cac-tu-theo-cung-so-nguyen-am` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
+| ws-object-jnp-1433 | ws-object | draft | Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-objectservice-bai-toan-quan-ly-nhan-vien` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
+| ws-object-jnp-1439 | ws-object | draft | Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-objectservice-bai-toan-quan-ly-khach-hang-theo-dia-diem` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
+| tcp-byte-jnp-1511 | tcp-byte | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-data-jnp-1521 | tcp-data | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-data-jnp-1522 | tcp-data | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-char-jnp-1531 | tcp-char | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-object-jnp-1541 | tcp-object | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-object-jnp-1542 | tcp-object | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-byte-jnp-1811 | tcp-byte | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-data-jnp-1821 | tcp-data | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-data-jnp-1822 | tcp-data | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-char-jnp-1831 | tcp-char | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-char-jnp-1832 | tcp-char | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-object-jnp-1841 | tcp-object | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-object-jnp-1842 | tcp-object | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| rmi-data-jnp-1921 | rmi-data | draft | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
+| rmi-data-jnp-1922 | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| rmi-object-jnp-1941 | rmi-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-char-jnp-600 | tcp-char | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-byte-jnp-700 | tcp-byte | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-byte-jnp-704 | tcp-byte | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-data-jnp-800 | tcp-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| tcp-object-jnp-917 | tcp-object | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| tcp-object-jnp-918 | tcp-object | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
+| ws-data-jnp-961 | ws-data | draft | Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-dataservice-tim-so-lon-nhat` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
+| tcp-data-jnp-988 | tcp-data | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 
-**Tổng:** {draft=1, published=25, verified=33}.
+**T?ng:** 75 published, 0 verified, 82 draft.

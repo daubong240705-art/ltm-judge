@@ -1,7 +1,7 @@
 # Địa chỉ khách hàng
 
-- Trạng thái: `verified`
-- Cổng: 809
+- Trạng thái: `published`
+- Cổng: 2209
 
 Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed.
 
@@ -11,6 +11,5 @@ Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt
 | KeepSpecials | WA | WA | 0/10 | VALUE |
 | StripHyphen | WA | WA | 0/10 | VALUE |
 
-- Giữ 809 theo đề dù mã dùng 2209.
 
 Không đối chiếu với máy chủ thi thật.

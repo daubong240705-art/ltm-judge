@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"domains":"2mhx2gjrsv7i6.edu, 2h3a2hr2ewlju.com, 26s7mad8jllon.edu, 2utt535p2vbb0.edu.vn, 3nv1z33so3hdc.io"},"expected":{"result":"2mhx2gjrsv7i6.edu, 26s7mad8jllon.edu"}},
+  {"ordinal":2,"input":{"domains":"3mhel1te44xwv.edu, 16jckarapo1ts.com, 20632zijxoy9r.edu, 2hrah654wzcyh.edu.vn, 20b0q7np4ve30.io"},"expected":{"result":"3mhel1te44xwv.edu, 20632zijxoy9r.edu"}},
+  {"ordinal":3,"input":{"domains":"2mgg5fvc4o69d.com, 3dllfnmlkfd90.edu, 314sl3zkseaxn.io, r4e3tyj82zib.edu, hz6g1yct4zgj.edu.vn"},"expected":{"result":"3dllfnmlkfd90.edu, r4e3tyj82zib.edu"}},
+  {"ordinal":4,"input":{"domains":"2t549y6w7u0rc.io, 1liqcrdvex885.edu.vn, 25z41irm5u9vr.edu, 311g2s6s12jso.edu, 3328xajtazsq9.com"},"expected":{"result":"25z41irm5u9vr.edu, 311g2s6s12jso.edu"}}
+]
