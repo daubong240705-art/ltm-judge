@@ -42,6 +42,11 @@ for (const folder of (await readdir(root, { withFileTypes: true })).sort((left, 
   const override = Array.isArray(overrides) ? overrides.find(entry => entry.id === meta.id && (!entry.version || String(entry.version) === String(meta.version))) : overrides[meta.id];
   const { status = 'draft', difficulty = null } = { ...meta, ...override };
   const version = Number(meta.version);
+  const hasFlow = (await optional(new URL('flow.json', directory))) !== undefined;
+  if (status === 'draft' && (!hasFlow || !Array.isArray(meta.qcodes) || !meta.qcodes.length)) {
+    console.warn(`Bỏ qua đề draft chưa đủ dữ liệu: ${folder.name}${meta.draftReason ? ` — ${meta.draftReason}` : ''}`);
+    continue;
+  }
   if (meta.id !== folder.name || !Number.isSafeInteger(version) || version < 1 || !['draft','verified','published'].includes(status) ||
       (difficulty !== null && !['easy','medium','hard'].includes(difficulty)) || !meta.title || !meta.variant ||
       !Number.isInteger(meta.port) || meta.port < 1 || meta.port > 65535 || !Array.isArray(meta.qcodes) ||
@@ -54,9 +59,12 @@ for (const folder of (await readdir(root, { withFileTypes: true })).sort((left, 
   const modelSource = meta.model && javaPath.test(modelPath) ? await read(new URL(`model/${modelPath}`, directory)) : undefined;
   const starterSource = await optional(new URL('starter/Main.java', directory));
   const content = {
-    task: meta.statement_normalized ?? meta.task, original: await original(meta),
+    task: meta.statement_normalized ?? meta.statement ?? meta.task,
+    original: meta.statement_original ?? meta.originalStatement ?? await original(meta),
     sources: (meta.sources ?? []).map(({ file, ref }) => ({ file, ref })), qcodes: meta.qcodes,
-    examples: (meta.examples ?? []).map(({ input, output }) => ({ input, output })), issues: meta.issues ?? [],
+    examples: (meta.examples ?? []).map(({ input, output }) => ({ input, output })),
+    issues: [...new Set([...(meta.assumptions ?? []), ...(meta.issues ?? [])])],
+    hints: meta.hints ?? [],
     steps: steps(flow.steps), ips: meta.ips,
     model: modelSource === undefined ? undefined : { path: modelPath, source: modelSource },
     starter: starterSource === undefined ? undefined : { files: [{ path: 'Main.java', source: starterSource }], mainClass: '' },
