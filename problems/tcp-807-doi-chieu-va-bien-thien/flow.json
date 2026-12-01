@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "problemId": "tcp-807-doi-chieu-va-bien-thien",
   "variant": "tcp-data",
-  "port": 807,
+  "port": 2207,
   "timeoutMs": 5000,
   "charset": "UTF-8",
   "steps": [

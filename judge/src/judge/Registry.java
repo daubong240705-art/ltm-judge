@@ -27,7 +27,7 @@ record Registry(String id, String variant, int port, ProblemSpec spec, Class<?> 
             case "tcp-2207-ma-hoa-caesar" -> new Registry(id, "tcp-data", 2207, new Tcp2207MaHoaCaesar(), null);
             case "tcp-2207-tung-xuc-xac" -> new Registry(id, "tcp-data", 2207, new Tcp2207TungXucXac(), null);
             case "tcp-2206-phuong-sai" -> new Registry(id, "tcp-data", 2206, new Tcp2206PhuongSai(), null);
-            case "tcp-807-doi-chieu-va-bien-thien" -> new Registry(id, "tcp-data", 807, new Tcp807DoiChieuVaBienThien(), null);
+            case "tcp-807-doi-chieu-va-bien-thien" -> new Registry(id, "tcp-data", 2207, new Tcp807DoiChieuVaBienThien(), null);
             case "tcp-2207-dao-nguoc-doan-dai-k" -> new Registry(id, "tcp-data", 2207, new Tcp2207DaoNguocDoanDaiK(), null);
             case "tcp-2207-he-co-so-8-va-16" -> new Registry(id, "tcp-data", 2207, new Tcp2207HeCoSo8Va16(), null);
             case "tcp-2207-he-co-so-2-va-16" -> new Registry(id, "tcp-data", 2207, new Tcp2207HeCoSo2Va16(), null);
@@ -44,7 +44,7 @@ record Registry(String id, String variant, int port, ProblemSpec spec, Class<?> 
             case "tcp-2209-san-pham-khoi-phuc-ten-va-so-luong" -> new Registry(id, "tcp-object", 2209, new Tcp2209SanPhamKhoiPhucTenVaSoLuong(), TCP.Product917.class);
             case "tcp-2209-khach-hang" -> new Registry(id, "tcp-object", 2209, new Tcp2209KhachHang(), TCP.Customer918.class);
             case "tcp-2209-sinh-vien" -> new Registry(id, "tcp-object", 2209, new Tcp2209SinhVien(), TCP.Student.class);
-            case "tcp-809-dia-chi-khach-hang" -> new Registry(id, "tcp-object", 809, new Tcp809DiaChiKhachHang(), TCP.Address.class);
+            case "tcp-809-dia-chi-khach-hang" -> new Registry(id, "tcp-object", 2209, new Tcp809DiaChiKhachHang(), TCP.Address.class);
             case "udp-2207-gia-tri-nho-nhat-gia-tri-lon-nhat" -> new Registry(id, "udp-text", 2207, new Udp2207GiaTriNhoNhatGiaTriLonNhat(), null);
             case "udp-2208-chuan-hoa-xau-ky-tu" -> new Registry(id, "udp-text", 2208, new Udp2208ChuanHoaXauKyTu(), null);
             case "udp-2207-nho-thu-hai-va-lon-thu-2" -> new Registry(id, "udp-text", 2207, new Udp2207NhoThuHaiVaLonThu2(), null);

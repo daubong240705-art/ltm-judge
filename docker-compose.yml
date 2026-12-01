@@ -54,7 +54,7 @@ services:
       web:
         condition: service_started
     ports:
-      - '127.0.0.1:${WEB_PORT:-3000}:8080'
+      - '${WEB_BIND:-127.0.0.1}:${WEB_PORT:-3000}:8080'
     volumes:
       - ./web/gateway.conf:/etc/nginx/conf.d/default.conf:ro
 
@@ -69,8 +69,6 @@ services:
     user: '10001:10001'
     read_only: true
     cap_drop: [ALL]
-    sysctls:
-      net.ipv4.ip_unprivileged_port_start: '0'
     security_opt: [no-new-privileges:true]
     pids_limit: 256
     mem_limit: 512m
@@ -81,8 +79,6 @@ services:
       EXAM_SERVER_TOKEN: ${EXAM_SERVER_TOKEN:?Cần đặt EXAM_SERVER_TOKEN}
       WEB_INTERNAL_URL: http://web:3000
     ports:
-      - '807:807/tcp'
-      - '809:809/tcp'
       - '1099:1099/tcp'
       - '1100:1100/tcp'
       - '1604-1606:1604-1606/tcp'

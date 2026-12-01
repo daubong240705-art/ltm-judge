@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "problemId": "tcp-809-dia-chi-khach-hang",
   "variant": "tcp-object",
-  "port": 809,
+  "port": 2209,
   "timeoutMs": 5000,
   "charset": "UTF-8",
   "steps": [
