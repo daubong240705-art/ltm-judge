@@ -1,15 +1,15 @@
 # Mã hoá Base64
 
-- Trạng thái: `published`
+- Trạng thái: `draft`
 - Cổng: 1099
 
-Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed.
+Verify không đạt: wrong-value: cần WA, nhận Judge Error / RUNNER
 
 | Lời giải | Mong đợi | Thực tế | Đạt | Chẩn đoán |
 |---|---|---|---|---|
 | reference | AC | AC | 10/10 | OK |
 | missing-submit | Protocol Error | Protocol Error | 0/10 | RPC_MISSING |
-| wrong-value | WA | WA | 0/10 | VALUE |
+| wrong-value | WA | Judge Error | 0/10 | RUNNER |
 
 - GIẢ ĐỊNH: Chuyển chuỗi đầu vào thành byte bằng UTF-8 trước khi mã hóa.
 
