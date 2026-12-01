@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":["IDEA","eqcc","grape","pear","rhythm","banana","kiwi","plhlka","ghwk","cpr","apple","pwokts"]},"expected":{"result":["cpr, ghwk, rhythm","eqcc, plhlka, pwokts","apple, grape, kiwi, pear","IDEA, banana"]}},
+  {"ordinal":2,"input":{"input":["noszd","hetai","xfi","grape","rhythm","gcerfj","kiwi","mgsp","banana","IDEA","pear","rmzifhcx","apple"]},"expected":{"result":["mgsp, rhythm","gcerfj, noszd, rmzifhcx, xfi","apple, grape, kiwi, pear","IDEA, banana, hetai"]}},
+  {"ordinal":3,"input":{"input":["vhhkrnfw","rxecbe","IDEA","kiwi","rhythm","pear","ukieck","banana","apple","dun","grape"]},"expected":{"result":["rhythm, vhhkrnfw","dun","apple, grape, kiwi, pear, rxecbe","IDEA, banana, ukieck"]}},
+  {"ordinal":4,"input":{"input":["dtdqklr","rhythm","banana","grape","apple","qouorgj","pear","fvyqust","IDEA","kiwi"]},"expected":{"result":["dtdqklr, rhythm","fvyqust","apple, grape, kiwi, pear","IDEA, banana, qouorgj"]}}
+]

@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"  TLP__lhlk  _adeqc "},"expected":{"result":["TlpLhlkAdeqc","tlpLhlkAdeqc","tlp_lhlk_adeqc"]}},
+  {"ordinal":2,"input":{"input":"  CEC__przp  _wokts "},"expected":{"result":["CecPrzpWokts","cecPrzpWokts","cec_przp_wokts"]}},
+  {"ordinal":3,"input":{"input":"  PGH__wkin  _xkwgp "},"expected":{"result":["PghWkinXkwgp","pghWkinXkwgp","pgh_wkin_xkwgp"]}},
+  {"ordinal":4,"input":{"input":"  JRC__btcn  _oszdw "},"expected":{"result":["JrcBtcnOszdw","jrcBtcnOszdw","jrc_btcn_oszdw"]}}
+]

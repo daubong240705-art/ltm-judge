@@ -282,7 +282,7 @@ final class ExamRpc {
         try {
             http.setExecutor(workers);
             for (var entry : methods.entrySet()) {
-                String service = entry.getKey(), path = "/JNPWS/" + service;
+                String service = entry.getKey(), path = SoapServer.path(port, service);
                 var endpoint = SoapServer.endpoint((name, method, student, code, value) -> {
                     boolean request = entry.getValue().getOrDefault(method, false);
                     Object result = dispatch(port, soapIp.get(), name, method, student, code, value, request);

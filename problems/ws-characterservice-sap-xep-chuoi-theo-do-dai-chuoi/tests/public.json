@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":["pjrcb","pw","de","inxkw","tlplhlka","qccecprz","tspghw"]},"expected":{"result":["pw","de","pjrcb","inxkw","tspghw","tlplhlka","qccecprz"]}},
+  {"ordinal":2,"input":{"input":["gs","oxfiap","zifhcxjm","gcerf","rm","dwhetain"]},"expected":{"result":["gs","rm","gcerf","oxfiap","zifhcxjm","dwhetain"]}},
+  {"ordinal":3,"input":{"input":["kwwchvjr","mdgnl","dukiec","cbelvhhk","xe","rn","mdundv"]},"expected":{"result":["xe","rn","mdgnl","dukiec","mdundv","kwwchvjr","cbelvhhk"]}},
+  {"ordinal":4,"input":{"input":["uo","us","rgjmfvyq","sgdr","tahedxr","dqklraqo","jhaun","bmwgak","qrbeekg"]},"expected":{"result":["uo","us","sgdr","jhaun","bmwgak","tahedxr","qrbeekg","rgjmfvyq","dqklraqo"]}}
+]

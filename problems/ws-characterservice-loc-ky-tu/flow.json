@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "problemId": "ws-characterservice-loc-ky-tu",
+  "variant": "ws-character",
+  "port": 8080,
+  "timeoutMs": 9000,
+  "steps": [
+    {
+      "op": "call",
+      "name": "input",
+      "service": "CharacterService",
+      "method": "requestString",
+      "direction": "request",
+      "timeoutMs": 8000,
+      "value": {
+        "ref": "input"
+      }
+    },
+    {
+      "op": "call",
+      "name": "result",
+      "service": "CharacterService",
+      "method": "submitCharacterString",
+      "direction": "submit",
+      "timeoutMs": 8000,
+      "value": {
+        "ref": "result"
+      },
+      "compare": "exact"
+    }
+  ]
+}

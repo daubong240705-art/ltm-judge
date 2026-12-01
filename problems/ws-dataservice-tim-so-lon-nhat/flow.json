@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "problemId": "ws-dataservice-tim-so-lon-nhat",
+  "variant": "ws-data",
+  "port": 8080,
+  "timeoutMs": 9000,
+  "steps": [
+    {
+      "op": "call",
+      "name": "input",
+      "service": "DataService",
+      "method": "getData",
+      "direction": "request",
+      "timeoutMs": 8000,
+      "value": {
+        "ref": "input"
+      }
+    },
+    {
+      "op": "call",
+      "name": "result",
+      "service": "DataService",
+      "method": "submitDataString",
+      "direction": "submit",
+      "timeoutMs": 8000,
+      "value": {
+        "ref": "result"
+      },
+      "compare": "exact"
+    }
+  ]
+}

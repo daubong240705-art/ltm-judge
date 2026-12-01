@@ -21,3 +21,6 @@ Một agent khác đang chạy song song ở worktree khác và dùng các cổn
 - Chỉ chạy `VerifyProblems --only <id hoặc dạng của lượt này>`, `python scripts/check_statements.py`, `python scripts/check_flows.py`.
 - Khi đăng ký đề mới vào registry (vd `judge/src/judge/Registry.java`, `RpcProblems.java`), chỉ **thêm dòng** cho đề mới, giữ nguyên thứ tự
   các dòng sẵn có, không định dạng lại file — để việc ghép hai luồng không xung đột.
+
+## LƯỢT TCP/UDP ĐÃ CHUYỂN SANG LUỒNG KHÁC (cập nhật của người kiểm tra)
+Nếu dạng của lượt này bắt đầu bằng `tcp-` hoặc `udp-`: **KHÔNG làm gì cả**, không sửa file nào, trả lời ngay "Bỏ qua: TCP/UDP do luồng A làm" và kết thúc.
