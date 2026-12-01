@@ -108,22 +108,22 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | ws-dataservice-dem-so-lan-xuat-hien | ws-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | ws-objectservice-bai-toan-quan-ly-san-pham | ws-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | ws-dataservice-phan-tu-lon-thu-k-va-nho-thu-k | ws-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| ws-characterservice-sap-xep-chuoi-theo-do-dai-chuoi | ws-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-characterservice-sap-xep-chuoi-theo-do-dai-chuoi | ws-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | ws-objectservice-bai-toan-phan-loai-hoc-luc-sinh-vien | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | ws-dataservice-liet-ke-cac-uoc-so-cua-mot-so-tu-nhien | ws-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | ws-objectservice-bai-toan-quan-ly-nhan-vien | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
-| ws-characterservice-tu-dai-nhat-va-tu-ngan-nhat | ws-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-characterservice-tu-dai-nhat-va-tu-ngan-nhat | ws-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | ws-objectservice-bai-toan-quan-ly-khach-hang-khong-hoat-dong | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Cần quy ước mốc thời gian, múi giờ và biên đúng 6 tháng. |
 | ws-dataservice-tim-so-lon-nhat | ws-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| ws-characterservice-chuan-hoa-chuoi | ws-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
-| ws-characterservice-loc-ky-tu | ws-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| ws-characterservice-chuan-hoa-chuoi | ws-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| ws-characterservice-loc-ky-tu | ws-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | ws-objectservice-bai-toan-quan-ly-don-hang | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Chưa chỉ rõ múi giờ và biên 30 ngày. |
 | ws-objectservice-bai-toan-quan-ly-du-an | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Chưa chỉ rõ múi giờ và biên 15 ngày. |
-| ws-characterservice-tu-dai-nhat-va-tu-ngan-nhat-2 | ws-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Mẫu định dạng có khoảng trắng sau dấu chấm phẩy nhưng ví dụ không có. |
+| ws-characterservice-tu-dai-nhat-va-tu-ngan-nhat-2 | ws-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | ws-dataservice-chuyen-doi-so-thap-phan-sang-phan-so | ws-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| ws-characterservice-nhom-cac-tu-theo-cung-so-nguyen-am | ws-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Ví dụ đếm sai nguyên âm và không khớp thứ tự nhóm; ưu tiên quy tắc chữ. |
+| ws-characterservice-nhom-cac-tu-theo-cung-so-nguyen-am | ws-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | ws-objectservice-bai-toan-quan-ly-khach-hang-theo-dia-diem | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
-| ws-characterservice-xoay-vong-ky-tu | ws-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Xoay đủ một vòng trả thứ tự ban đầu. Stub vn.medianews dùng List<Integer> thay List<Character>; xác minh WSDL. |
+| ws-characterservice-xoay-vong-ky-tu | ws-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | ws-dataservice-chuyen-doi-thap-phan-sang-nhi-phan | ws-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | ws-objectservice-bai-toan-quan-ly-don-hang-2 | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Cần xác nhận cách xử lý hòa và trạng thái đơn khi tính tổng. |
 | ws-dataservice-he-co-so-8-va-16 | ws-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
@@ -133,8 +133,8 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | ws-dataservice-sap-xep-chan-le | ws-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | ws-productservice-san-pham-khuyen-mai | ws-object | draft | N?m ngo?i ph?m vi: ph?i h?p WS v?i UDP. Đề không có qCode, kiểu trường Product và tên operation Order/order cần đối chiếu WSDL; không suy ra lớp từ TCP/UDP. |
 | ws-data-jnp-1411 | ws-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| ws-character-jnp-1422 | ws-character | draft | Ngoài phạm vi 12b (`rmi-data`); chưa có bộ chấm WS ở cổng 2221. Gần `ws-characterservice-xoay-vong-ky-tu` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
-| ws-character-jnp-1428 | ws-character | draft | Ngoài phạm vi 12b (`rmi-data`); chưa có bộ chấm WS ở cổng 2221. Gần `ws-characterservice-nhom-cac-tu-theo-cung-so-nguyen-am` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
+| ws-character-jnp-1422 | ws-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| ws-character-jnp-1428 | ws-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | ws-object-jnp-1433 | ws-object | draft | Ngoài phạm vi 12b (`rmi-data`); chưa có bộ chấm WS ở cổng 2221. Gần `ws-objectservice-bai-toan-quan-ly-nhan-vien` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
 | ws-object-jnp-1439 | ws-object | draft | Ngoài phạm vi 12b (`rmi-data`); chưa có bộ chấm WS ở cổng 2221. Gần `ws-objectservice-bai-toan-quan-ly-khach-hang-theo-dia-diem` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
 | tcp-byte-jnp-1511 | tcp-byte | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
@@ -162,7 +162,7 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | ws-data-jnp-961 | ws-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-data-jnp-988 | tcp-data | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 
-**Tổng:** 106 published, 0 verified, 51 draft.
+**Tổng:** 115 published, 0 verified, 42 draft.
 
 ## Giai đoạn 12b — RMI Data
 
@@ -191,3 +191,13 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 - `java judge/tools/VerifyProblems.java --only <id>`: cả 12 đề mới đạt chuẩn 10/10 và hai lời giải sai đúng `WA`, lặp lại hai lần. `java judge/tools/VerifyProblems.java --only ws-data`: `{published=13}`. Lệnh Java lấy thư viện JAX-WS có sẵn qua `JAXWS_LIB_DIR`.
 - `python scripts/check_statements.py`: 106/106 đề xuất bản đạt, 0 lỗi. `python scripts/check_flows.py`: 106/106 flow khớp schema (chạy với đầu ra UTF-8).
 - CHƯA CHẠY: `SelfTest` và `ExamServerTest` theo quy tắc chạy song song. Việc sau khi ghép: chạy hai bộ kiểm tra này và cập nhật Compose cho cổng 2221.
+
+## Giai đoạn 12b — WS Character
+
+- Xuất bản 9 đề mới: 7 đề cổng 8080 và `ws-character-jnp-1422`, `ws-character-jnp-1428` cổng 2221. Không còn đề nháp trong phạm vi lượt này; tính cả đề mẫu, có 10 đề `ws-character` đã xuất bản.
+- Exam Server lấy cổng SOAP từ catalog: `/JNPWS/CharacterService?wsdl` ở 8080 và `/CharacterService?wsdl` ở 2221. Dùng lại hợp đồng `vn.medianews`, không thêm model hay sửa allowlist. Không sửa Compose.
+- GIẢ ĐỊNH: Bài sắp theo độ dài giữ thứ tự khi bằng nhau; bài tìm cực trị từ danh sách dùng dấu `;` không có dấu cách theo ví dụ và lời giải nguồn. Bài chuẩn hóa bỏ đoạn rỗng và viết thường phần còn lại của từ. Hai bài nhóm đếm `a, e, i, o, u` không phân biệt hoa thường và dùng quy tắc đề thay ví dụ đếm sai; chỉ bài cổng 8080 bắt buộc thứ tự giữa các nhóm. Bài xoay ở 8080 xoay đúng độ dài theo yêu cầu bằng chữ, không theo ví dụ hoặc lời giải nguồn; bài ở 2221 xoay theo mã ASCII ký tự đầu.
+- `java judge/tools/VerifyProblems.java --only <id>`: mỗi đề mới đạt 10/10 và hai lời giải sai nhận `WA` và `Protocol Error` qua hai lượt cùng seed. `java judge/tools/VerifyProblems.java --only ws-character` trên JDK 21: `Đã xét 10 đề: {published=10}`. Dùng JAX-WS RI sẵn có qua `JAXWS_LIB_DIR`.
+- `python scripts/check_statements.py`: `115 đề published | 115 đạt | 0 lỗi | 1 bỏ qua`; `python scripts/check_flows.py`: `115/115 flow khớp schema.`
+- CHƯA CHẠY: `SelfTest` và `ExamServerTest` theo quy tắc chạy song song; chưa kiểm tra qua router. Sau khi ghép, chạy hai bộ kiểm tra này và cập nhật Compose cho cổng 2221.
+- Tệp thay đổi: 9 thư mục đề và 2 danh mục trong `problems/`, 9 báo cáo trong `docs/verify/`, `docs/EXTERNAL_IMPORT.md`, báo cáo này, `judge/src/judge/SoapCharacterSpec.java` và `judge/src/judge/RpcProblems.java`.

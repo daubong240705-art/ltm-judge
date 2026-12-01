@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"TLP&< 20-lhlka!?"},"expected":{"result":"aklhlPLT"}},
+  {"ordinal":2,"input":{"input":"DEQ&< 20-ccecp!?"},"expected":{"result":"pceccQED"}},
+  {"ordinal":3,"input":{"input":"RZP&< 20-wokts!?"},"expected":{"result":"stkowPZR"}},
+  {"ordinal":4,"input":{"input":"PGH&< 20-wkinx!?"},"expected":{"result":"xnikwHGP"}}
+]

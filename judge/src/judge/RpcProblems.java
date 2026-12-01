@@ -50,6 +50,15 @@ final class RpcProblems {
             case "ws-data-jnp-1411" -> new Registry(id, "ws-data", 2221, SoapDataSpec.SUM, null);
             case "ws-data-jnp-961" -> new Registry(id, "ws-data", 2221, SoapDataSpec.LARGEST, null);
             case "ws-characterservice-sap-xep-chuoi-theo-so-nguyen-am" -> new Registry(id, "ws-character", 8080, new SoapVowelsSpec(), null);
+            case "ws-characterservice-sap-xep-chuoi-theo-do-dai-chuoi" -> new Registry(id, "ws-character", 8080, SoapCharacterSpec.LENGTH, null);
+            case "ws-characterservice-tu-dai-nhat-va-tu-ngan-nhat" -> new Registry(id, "ws-character", 8080, SoapCharacterSpec.TEXT_EXTREMES, null);
+            case "ws-characterservice-chuan-hoa-chuoi" -> new Registry(id, "ws-character", 8080, SoapCharacterSpec.CASES, null);
+            case "ws-characterservice-loc-ky-tu" -> new Registry(id, "ws-character", 8080, SoapCharacterSpec.LETTERS, null);
+            case "ws-characterservice-tu-dai-nhat-va-tu-ngan-nhat-2" -> new Registry(id, "ws-character", 8080, SoapCharacterSpec.ARRAY_EXTREMES, null);
+            case "ws-characterservice-nhom-cac-tu-theo-cung-so-nguyen-am" -> new Registry(id, "ws-character", 8080, SoapCharacterSpec.GROUP_VOWELS, null);
+            case "ws-characterservice-xoay-vong-ky-tu" -> new Registry(id, "ws-character", 8080, SoapCharacterSpec.ROTATE_SIZE, null);
+            case "ws-character-jnp-1422" -> new Registry(id, "ws-character", 2221, SoapCharacterSpec.ROTATE_ASCII, null);
+            case "ws-character-jnp-1428" -> new Registry(id, "ws-character", 2221, SoapCharacterSpec.GROUP_VOWELS, null);
             case "ws-objectservice-bai-toan-quan-ly-san-pham" -> new Registry(id, "ws-object", 8080, new SoapProductSpec(), null);
             default -> throw new IllegalArgumentException();
         };
