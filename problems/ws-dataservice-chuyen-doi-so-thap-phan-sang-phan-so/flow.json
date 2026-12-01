@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "problemId": "ws-dataservice-chuyen-doi-so-thap-phan-sang-phan-so",
+  "variant": "ws-data",
+  "port": 8080,
+  "timeoutMs": 9000,
+  "steps": [
+    {
+      "op": "call",
+      "name": "input",
+      "service": "DataService",
+      "method": "getDataDouble",
+      "direction": "request",
+      "timeoutMs": 8000,
+      "value": {
+        "ref": "input"
+      }
+    },
+    {
+      "op": "call",
+      "name": "result",
+      "service": "DataService",
+      "method": "submitDataIntArray",
+      "direction": "submit",
+      "timeoutMs": 8000,
+      "value": {
+        "ref": "result"
+      },
+      "compare": "exact"
+    }
+  ]
+}

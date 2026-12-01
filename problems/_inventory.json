@@ -6574,8 +6574,7 @@
     "has_reference_solution": "WebService/B21DCCN001/PTichTSNT.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "ws-characterservice-sap-xep-chuoi-theo-so-nguyen-am",
@@ -6782,8 +6781,7 @@
     "has_reference_solution": "WebService/B21DCCN002/DemSoLanXH.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "ws-objectservice-bai-toan-quan-ly-san-pham",
@@ -7116,8 +7114,7 @@
     "has_reference_solution": "WebService/B21DCCN004/LietKeUoc.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "ws-objectservice-bai-toan-quan-ly-nhan-vien",
@@ -7357,7 +7354,7 @@
           "studentCode",
           "qCode"
         ],
-        "javaType": "int[]"
+        "javaType": "List<Integer>"
       },
       {
         "dir": "C->S",
@@ -7387,8 +7384,7 @@
       "Chữ “kết quả tổng” ở bước gửi không khớp yêu cầu tạo số lớn nhất."
     ],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Chữ “kết quả tổng” ở bước gửi không khớp yêu cầu tạo số lớn nhất."
+    "status": "published"
   },
   {
     "id": "ws-characterservice-chuan-hoa-chuoi",
@@ -7802,8 +7798,7 @@
     "has_reference_solution": "WebService/B21DCCN011/FractoDec.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "ws-characterservice-nhom-cac-tu-theo-cung-so-nguyen-am",
@@ -8063,8 +8058,7 @@
     "has_reference_solution": "WebService/B21DCCN021/DecToBin.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "ws-objectservice-bai-toan-quan-ly-don-hang-2",
@@ -8203,8 +8197,7 @@
     "has_reference_solution": "WebService/B21DCCN025/HeCoSo8.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "ws-dataservice-loai-bo-so-trung-nhau",
@@ -8261,8 +8254,7 @@
     "has_reference_solution": "WebService/B21DCCN033/LoaiBoTrungNhau.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "ws-dataservice-tong-cac-so-trong-mang",
@@ -8319,8 +8311,7 @@
     "has_reference_solution": "WebService/B21DCCN082/TongCacSo.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "ws-objectservice-bai-toan-quan-ly-nhan-vien-2",
@@ -8426,7 +8417,7 @@
           "studentCode",
           "qCode"
         ],
-        "javaType": "int[]"
+        "javaType": "List<Integer>"
       },
       {
         "dir": "C->S",
@@ -8438,7 +8429,7 @@
           "qCode",
           "result"
         ],
-        "javaType": "int[]"
+        "javaType": "List<Integer>"
       },
       {
         "dir": "close"
@@ -8459,8 +8450,7 @@
     "has_reference_solution": "WebService/B21DCCN088/SXChanLe.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "ws-productservice-san-pham-khuyen-mai",
@@ -8549,7 +8539,9 @@
   {
     "id": "ws-data-jnp-1411",
     "title": "Tổng các số nguyên trong danh sách",
-    "qcodes": [],
+    "qcodes": [
+      "Wve7GCTx"
+    ],
     "sources": [
       {
         "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
@@ -8567,18 +8559,47 @@
     "protocol": "WS",
     "variant": "ws-data",
     "port": 2221,
-    "service": null,
+    "service": "DataService",
     "model": null,
-    "flow": [],
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "getData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<Integer>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitDataInt",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "int"
+      },
+      {
+        "dir": "close"
+      }
+    ],
     "task": "Tổng các số nguyên trong danh sách",
     "examples": [],
-    "knowledge": [],
+    "knowledge": [
+      "SOAP",
+      "Data"
+    ],
     "difficulty": "medium",
     "has_reference_solution": null,
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-dataservice-tong-cac-so-trong-mang` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý."
+    "status": "published"
   },
   {
     "id": "ws-character-jnp-1422",
@@ -9527,7 +9548,9 @@
   {
     "id": "ws-data-jnp-961",
     "title": "Ghép dãy số thành số lớn nhất",
-    "qcodes": [],
+    "qcodes": [
+      "VU9y8T9o"
+    ],
     "sources": [
       {
         "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
@@ -9545,18 +9568,47 @@
     "protocol": "WS",
     "variant": "ws-data",
     "port": 2221,
-    "service": null,
+    "service": "DataService",
     "model": null,
-    "flow": [],
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "getData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "List<Integer>"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitDataString",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "String"
+      },
+      {
+        "dir": "close"
+      }
+    ],
     "task": "Ghép dãy số thành số lớn nhất",
     "examples": [],
-    "knowledge": [],
+    "knowledge": [
+      "SOAP",
+      "Data"
+    ],
     "difficulty": "medium",
     "has_reference_solution": null,
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-dataservice-tim-so-lon-nhat` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý."
+    "status": "published"
   },
   {
     "id": "tcp-data-jnp-988",

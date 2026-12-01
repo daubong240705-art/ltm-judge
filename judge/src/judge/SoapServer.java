@@ -37,6 +37,10 @@ final class SoapServer implements RpcSession.Server {
         };
     }
 
+    static String path(int port, String service) {
+        return (port == 2221 ? "/" : "/JNPWS/") + service;
+    }
+
     static SoapServer open(InetAddress bind, int port, RpcSession session, String service) throws IOException {
         var endpoint = endpoint(session::invoke, service);
         var http = HttpServer.create(new InetSocketAddress(bind, port), 16);
@@ -44,16 +48,17 @@ final class SoapServer implements RpcSession.Server {
         var server = new SoapServer(http, endpoint, workers);
         try {
             http.setExecutor(workers);
-            http.createContext("/JNPWS/", exchange -> {
+            String prefix = path(port, "");
+            http.createContext(prefix, exchange -> {
                 String path = exchange.getRequestURI().getPath();
-                String wrong = path.substring("/JNPWS/".length());
+                String wrong = path.substring(prefix.length());
                 if (contract(wrong) != null) {
                     try { session.invoke(wrong, "endpoint", null, null, null); }
                     catch (IllegalArgumentException ignored) { }
                 }
                 try (exchange) { exchange.sendResponseHeaders(404, -1); }
             });
-            endpoint.publish(http.createContext("/JNPWS/" + service));
+            endpoint.publish(http.createContext(path(port, service)));
             http.start();
             return server;
         } catch (RuntimeException error) {

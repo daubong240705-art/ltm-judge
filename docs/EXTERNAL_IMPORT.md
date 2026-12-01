@@ -4,7 +4,7 @@
 
 Đối chiếu yêu cầu xử lý, cổng, định dạng và model. Mã JNP chỉ dùng để định vị nguồn; mã trong ví dụ không phải mã định danh đề.
 Đề giống thuật toán nhưng khác cổng hoặc hợp đồng model không bị gộp. Với RMI không ghi cổng: dùng registry 1099 theo cấu hình dự án.
-Khi nhập, các đề WS nguồn ngoài ghi cổng 2221 được giữ cổng gốc và để nháp. Cập nhật giai đoạn 12b: cổng 2221 đã mở trên router; Exam Server lấy cổng từ catalog, còn các đề WS này thuộc lượt sau.
+Khi nhập, các đề WS nguồn ngoài ghi cổng 2221 được giữ cổng gốc và để nháp. Cập nhật lượt 12b `ws-data`: hai đề `ws-data-jnp-1411` và `ws-data-jnp-961` đã xuất bản, giữ WSDL `http://<Exam Server>:2221/DataService?wsdl`. Exam Server lấy cổng từ catalog. Các dòng trong bảng ghi lại quyết định tại thời điểm nhập.
 
 | Tệp nguồn | Mục | Kết luận | ID ngân hàng | Ghi chú khi nhập |
 |---|---|---|---|---|

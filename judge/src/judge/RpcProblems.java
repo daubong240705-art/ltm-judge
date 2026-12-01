@@ -37,6 +37,18 @@ final class RpcProblems {
             case "rmi-object-jnp-1941" -> new Registry(id, "rmi-object", 1099, new ExternalRmiTicket(), RMI.TicketSla.class);
             case "rmi-rmiobjectservice-san-pham-1" -> new Registry(id, "rmi-object", 1099, new RmiProductSpec(), RMI.Product.class);
             case "ws-dataservice-phan-tu-lon-thu-k-va-nho-thu-k" -> new Registry(id, "ws-data", 8080, new SoapRankSpec(), null);
+            case "ws-dataservice-phan-tich-ra-thua-so-nguyen-to" -> new Registry(id, "ws-data", 8080, SoapDataSpec.FACTORS, null);
+            case "ws-dataservice-dem-so-lan-xuat-hien" -> new Registry(id, "ws-data", 8080, SoapDataSpec.FREQUENCIES, null);
+            case "ws-dataservice-liet-ke-cac-uoc-so-cua-mot-so-tu-nhien" -> new Registry(id, "ws-data", 8080, SoapDataSpec.DIVISORS, null);
+            case "ws-dataservice-tim-so-lon-nhat" -> new Registry(id, "ws-data", 8080, SoapDataSpec.LARGEST, null);
+            case "ws-dataservice-chuyen-doi-so-thap-phan-sang-phan-so" -> new Registry(id, "ws-data", 8080, SoapDataSpec.FRACTION, null);
+            case "ws-dataservice-chuyen-doi-thap-phan-sang-nhi-phan" -> new Registry(id, "ws-data", 8080, SoapDataSpec.BINARY, null);
+            case "ws-dataservice-he-co-so-8-va-16" -> new Registry(id, "ws-data", 8080, SoapDataSpec.OCTAL_HEX, null);
+            case "ws-dataservice-loai-bo-so-trung-nhau" -> new Registry(id, "ws-data", 8080, SoapDataSpec.DISTINCT, null);
+            case "ws-dataservice-tong-cac-so-trong-mang" -> new Registry(id, "ws-data", 8080, SoapDataSpec.SUM, null);
+            case "ws-dataservice-sap-xep-chan-le" -> new Registry(id, "ws-data", 8080, SoapDataSpec.PARITY, null);
+            case "ws-data-jnp-1411" -> new Registry(id, "ws-data", 2221, SoapDataSpec.SUM, null);
+            case "ws-data-jnp-961" -> new Registry(id, "ws-data", 2221, SoapDataSpec.LARGEST, null);
             case "ws-characterservice-sap-xep-chuoi-theo-so-nguyen-am" -> new Registry(id, "ws-character", 8080, new SoapVowelsSpec(), null);
             case "ws-objectservice-bai-toan-quan-ly-san-pham" -> new Registry(id, "ws-object", 8080, new SoapProductSpec(), null);
             default -> throw new IllegalArgumentException();
