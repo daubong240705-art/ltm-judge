@@ -14,7 +14,9 @@ function timestamp(value: string) {
   return `${parts.hour}:${parts.minute}:${parts.second}.${parts.fractionalSecond} ${parts.day}/${parts.month}/${parts.year}`;
 }
 
-export function AttemptHistory({ slug, initial, path, search }: { slug: string; initial: AttemptPage; path: string; search: Search }) {
+export function AttemptHistory({ slug, endpoint, initial, path, search, live = true }: {
+  slug?: string; endpoint?: string; initial: AttemptPage; path: string; search: Search; live?: boolean;
+}) {
   const [history, setHistory] = useState(initial);
   const [newEntries, setNewEntries] = useState<string[]>([]);
   const latestId = useRef(initial.latestId);
@@ -29,8 +31,10 @@ export function AttemptHistory({ slug, initial, path, search }: { slug: string; 
     active.current = controller;
     setBusy(true);
     try {
-      const endpoint = `/api/attempts/${encodeURIComponent(slug)}`;
-      const response = await fetch(`${endpoint}?page=${page}&size=${size}`, { cache: 'no-store', signal: controller.signal });
+      const url = new URL(endpoint ?? `/api/attempts/${encodeURIComponent(slug ?? '')}`, window.location.origin);
+      url.searchParams.set('page', String(page));
+      url.searchParams.set('size', size);
+      const response = await fetch(url, { cache: 'no-store', signal: controller.signal });
       if (controller.signal.aborted) return;
       if (response.status === 401) {
         setHistory(current => ({ entries: [], window: { ...current.window, total: 0, end: 0, offset: 0, page: 1, pages: 1 } }));
@@ -52,20 +56,21 @@ export function AttemptHistory({ slug, initial, path, search }: { slug: string; 
     } finally {
       if (active.current === controller) { active.current = null; setBusy(false); }
     }
-  }, [page, size, slug]);
+  }, [page, size, slug, endpoint]);
 
   useEffect(() => () => { active.current?.abort(); active.current = null; }, []);
   useEffect(() => {
+    if (!live) return;
     const poll = () => { if (!document.hidden) void refresh(); };
     const timer = window.setInterval(poll, 5000);
     document.addEventListener('visibilitychange', poll);
     return () => { window.clearInterval(timer); document.removeEventListener('visibilitychange', poll); };
-  }, [refresh]);
+  }, [live, refresh]);
 
   return <section className="panel exam-panel" id="attempts" aria-labelledby="attempt-title">
     <header className="section-head exam-head"><div className="line"><Mascot code="TEST" state={history.latestVerdict ? outcome(history.latestVerdict)[1] : 'idle'} />
       <h2 id="attempt-title">Lịch sử giao tiếp</h2></div>
-      <button type="button" disabled={busy} onClick={() => void refresh()} aria-label="Làm mới lịch sử" title="Làm mới lịch sử">⟳</button>
+      {live && <button type="button" disabled={busy} onClick={() => void refresh()} aria-label="Làm mới lịch sử" title="Làm mới lịch sử">⟳</button>}
     </header>
     <div className="exam-body">
       {error && <p className="error" role="status">{error}</p>}
@@ -77,7 +82,7 @@ export function AttemptHistory({ slug, initial, path, search }: { slug: string; 
           <dl className="attempt-values">{([['Input', entry.input_text], ['Expected', entry.expected_text], ['Submitted', entry.submitted_text]]).map(([name, value]) =>
             <div key={name}><dt>{name}</dt><dd className="mono">{value || '—'}</dd></div>)}</dl>
         </li>;
-      })}</ol> : !error && <p className="empty muted">Chưa có lần kết nối nào — chạy chương trình của bạn với mã câu hỏi ở trên.</p>}
+      })}</ol> : !error && <p className="empty muted">{live ? 'Chưa có lần kết nối nào — chạy chương trình của bạn với mã câu hỏi ở trên.' : 'Chưa có lần kết nối nào.'}</p>}
       <Pager window={history.window} path={path} search={search} noun="Lượt" pageKey="attemptPage" sizeKey="attemptSize" anchor="attempts" />
     </div>
   </section>;

@@ -72,3 +72,10 @@
 - [x] Chuông, đánh dấu đã đọc, thông báo trả lời/nhắc tên; dùng chung Markdown an toàn, CSRF và quota.
 - [x] Unit test cho quyền, chủ đề khoá, tài khoản bị khoá, spoiler, Markdown, quota và thông báo.
 - [ ] Smoke test trên PostgreSQL/Compose: áp dụng `004`, chạy seed hai lần, dùng hai tài khoản kiểm tra luồng trả lời, chuông, URL tới mục trả lời và quyền kiểm duyệt.
+
+## Giai đoạn 14 — Kiểm tra tổng hợp
+
+- [x] Migration `005`, bốc đủ 5 câu đúng cơ cấu, đồng hồ phía máy chủ, một bài mở mỗi tài khoản và qCode riêng có hạn.
+- [x] Giao diện bài làm/kết quả, lịch sử giao tiếp riêng, bình luận sau khi kết thúc và bảng xếp hạng.
+- [x] Unit test bốc đề và hiển thị thời gian; tích hợp bộ test PostgreSQL có điều kiện qua `EXAM_TEST_DATABASE_URL`.
+- [ ] Chạy bộ test PostgreSQL với DB kiểm thử và smoke test các giao thức thật qua Compose trước khi triển khai.

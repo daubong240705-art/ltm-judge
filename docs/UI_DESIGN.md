@@ -108,6 +108,13 @@ chép sang `web/public/mascot/<CODE>/` ở giai đoạn 6. Tham chiếu
 Hiệu ứng thở/lắc/nhún nhẹ, tắt khi `prefers-reduced-motion`.
 Linh thú trang trí không thay nhãn trạng thái cho người dùng trình đọc màn hình.
 
+### Chế độ Kiểm tra 60 phút
+
+- **Kiểm tra** trên thanh điều hướng dẫn đến `/exam`: luật, xác nhận tự làm, tiếp tục bài dở, lịch sử cá nhân và bảng xếp hạng có mascot LEAD. Chỉ bài đã kết thúc được xếp hạng; hiển thị tên tài khoản, không hiển thị MSV.
+- `/exam/[id]` dùng thanh dính gồm đồng hồ `mm:ss`, điểm hiện tại, xác nhận nộp và 5 liên kết câu. Còn tối đa 10 phút chuyển màu cảnh báo; còn tối đa 1 phút chuyển màu khẩn. Trình duyệt đếm bằng thời gian đơn điệu và đồng bộ lại với máy chủ mỗi 5 giây khi trang hiển thị.
+- Câu đang chọn dùng chung khung đề phòng thi, nút sao chép và lịch sử giao tiếp tự làm mới mỗi 5 giây. Không hiển thị bình luận trên trang kiểm tra khi còn giờ; các trang luyện tập giữ hành vi hiện có.
+- Khi nộp hoặc hết giờ, bỏ mã riêng và hiển thị điểm, thời lượng, AC đầu tiên tính từ lúc bắt đầu, số lượt chạy, đường dẫn luyện tập và bình luận của câu đang chọn.
+
 | Mã | Linh thú và khu vực | File Idle mẫu tại gốc nguồn |
 |---|---|---|
 | TEST | Chim xanh cầm kính lúp — lịch sử giao tiếp | `src/assets/mascot/original/TEST/TEST_00_Idle.svg` |

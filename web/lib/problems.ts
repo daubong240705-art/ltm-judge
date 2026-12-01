@@ -1,4 +1,5 @@
-import { db } from './db';
+import { db, transaction } from './db';
+import { availableQuestionCode, lockQuestionCodes, qCodeAlphabet } from './question-codes';
 import { sign, type Viewer } from './security';
 
 type SourceFile = { path: string; source: string };
@@ -27,15 +28,19 @@ export async function getProblem(slug: string, user: Viewer | null) {
 }
 
 // 8 ký tự chữ/số giống qCode thật lúc thi (vd "nkBwM6AE"); bỏ ký tự dễ nhầm 0/O, 1/l/I.
-const qCodeAlphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
 export const questionCode = (user: Viewer, problem: Problem) => problem.q_code ??
   [...Buffer.from(sign(`qcode:${user.id}:${problem.problem_id}`), 'base64url').subarray(0, 8)]
     .map(byte => qCodeAlphabet[byte % qCodeAlphabet.length]).join('');
 export async function storeQuestionCode(user: Viewer, problem: Problem) {
   if (problem.q_code) return problem.q_code;
-  const { rows } = await db.query<{ q_code: string }>(`INSERT INTO user_problem_state (user_id,problem_id,q_code) VALUES ($1,$2,$3)
-    ON CONFLICT (user_id,problem_id) DO UPDATE SET q_code=user_problem_state.q_code RETURNING q_code`,
-  [user.id, problem.problem_id, questionCode(user, problem)]);
-  return rows[0].q_code;
+  return transaction(async client => {
+    await lockQuestionCodes(client);
+    const { rows: [existing] } = await client.query<{ q_code: string }>(
+      'SELECT q_code FROM user_problem_state WHERE user_id=$1 AND problem_id=$2', [user.id, problem.problem_id]);
+    if (existing) return existing.q_code;
+    const code = await availableQuestionCode(client, questionCode(user, problem));
+    await client.query('INSERT INTO user_problem_state (user_id,problem_id,q_code) VALUES ($1,$2,$3)', [user.id, problem.problem_id, code]);
+    return code;
+  });
 }
 export const statusLabels: Record<string,string> = { draft: 'Bản nháp', verified: 'Đã kiểm chứng', published: 'Đã công bố' };

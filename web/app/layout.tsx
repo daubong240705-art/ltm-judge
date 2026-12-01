@@ -22,7 +22,7 @@ export default async function Layout({ children }: Readonly<{ children: React.Re
     <header className="topbar"><Link href="/" className="brand"><span className="brand-mascot" aria-hidden="true">
       <img src={mascot} alt="" width="32" height="32" /><img className="brand-success" src="/mascot/TEST/TEST_04_Success.svg" alt="" width="32" height="32" />
     </span>LTM Judge</Link>
-      <nav aria-label="Điều hướng chính"><Link href="/problems">Bài tập</Link><Link href="/forum">Diễn đàn</Link></nav>
+      <nav aria-label="Điều hướng chính"><Link href="/problems">Bài tập</Link><Link href="/exam">Kiểm tra</Link><Link href="/forum">Diễn đàn</Link></nav>
       <div className="account"><Theme />{user ? <><Link className="community-bell" href="/notifications" aria-label={`Thông báo: ${unread} chưa đọc`}>
         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 20a2 2 0 0 0 4 0" /></svg>
         {unread > 0 && <span className="tag" aria-hidden="true">{unread > 99 ? '99+' : unread}</span>}</Link>

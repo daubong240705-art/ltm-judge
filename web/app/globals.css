@@ -131,6 +131,20 @@ tr:last-child td { border: none; }
 .problem-tags { margin-bottom: 8px; }
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 .exam-page { max-width: 1160px; margin-inline: auto; }
+.timed-page { display: grid; gap: 20px; }
+.timed-page > :is(.exam-panel,.community-panel) { margin-top: 0; }
+.timed-page #attempts { scroll-margin-top: 180px; }
+.timed-intro { border-inline-start: 4px solid var(--p-1); }
+.timed-intro h1 { margin: 0; }
+.timed-intro li + li { margin-top: .35em; }
+.timed-toolbar { position: sticky; top: 0; z-index: 6; padding: 12px; box-shadow: 0 4px 12px var(--shadow); }
+.timed-countdown { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.timed-countdown[data-tone='warning'] { color: var(--run); }
+.timed-countdown[data-tone='critical'] { color: var(--need); }
+.timed-questions { flex-wrap: nowrap; gap: 8px; overflow-x: auto; padding: 4px; }
+.timed-questions .button { white-space: nowrap; }
+.timed-questions [aria-current='page'] { border-color: var(--info); background: var(--raised); }
+.timed-toolbar .timed-questions { margin-top: 8px; }
 .exam-panel { padding: 0; margin-top: 20px; }
 .exam-head { padding: 10px clamp(12px, 2.5vw, 24px); border-bottom: 1px solid var(--line); border-radius: var(--radius-panel) var(--radius-panel) 0 0; background: var(--raised); }
 .exam-head h2 { margin: 0; }

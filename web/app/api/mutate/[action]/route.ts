@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { createSession, registrationOpen, turnstileSite } from '@/lib/account';
 import { db, transaction } from '@/lib/db';
 import { mutateCommunity } from '@/lib/community';
+import { finishExam, startExam } from '@/lib/exams';
 import { body, denied, HttpError, json, missing, origin, quota, respond, secureCookie, sourceIp } from '@/lib/http';
 import { csrfCookie, digest, hashPassword, lookupSession, newToken, sessionName, sessionOptions, tokenPattern, validCsrf, verifyPassword } from '@/lib/security';
 
@@ -104,6 +105,15 @@ export function POST(req: NextRequest, { params }: { params: Promise<{ action: s
     const user = await lookupSession(db, oldToken);
     if (!user) throw denied();
     if (action === 'community') return json({ ok: true, ...await mutateCommunity(user, await body(req, 128 * 1024)) });
+    if (action === 'exam-start') {
+      await quota('exam-start', user.id, 10, 60);
+      return json({ id: await startExam(user.id) });
+    }
+    if (action === 'exam-finish') {
+      const { id } = parse(z.object({ id: z.string().uuid() }), await body(req));
+      if (!await finishExam(id, user)) throw missing();
+      return json({ ok: true });
+    }
     if (action === 'profile') {
       const data = parse(z.object({ studentCode: student }), await body(req), 'Mã sinh viên là bắt buộc và chỉ được gồm chữ hoặc số.');
       await db.query('UPDATE users SET student_code=$2,updated_at=now() WHERE id=$1', [user.id, data.studentCode]);

@@ -20,6 +20,7 @@ Xem [kế hoạch phát triển](docs/PLAN.md) để biết phạm vi và tiêu 
 | 9 | RMI và dịch vụ web | Chưa làm |
 | 10a | Chế độ phòng thi với Exam Server | Đã kiểm thử loopback; chờ xác nhận triển khai |
 | 10b | Giao diện phòng thi và lịch sử theo đề | Đã triển khai |
+| 14 | Kiểm tra tổng hợp 60 phút, 5 câu | Đã triển khai mã; chờ kiểm thử tích hợp PostgreSQL |
 
 ## Chạy môi trường phát triển bằng Compose
 
@@ -29,6 +30,10 @@ Xem [kế hoạch phát triển](docs/PLAN.md) để biết phạm vi và tiêu 
 4. Chọn bài trong danh sách, rồi sao chép mã câu hỏi và địa chỉ Exam Server từ trang đề. Dùng MSV trong Hồ sơ. Với UDP, định danh bắt đầu bằng dấu `;`. Với RMI/SOAP, truyền MSV và mã câu hỏi thành hai tham số riêng. Xem kết quả trong **Lịch sử giao tiếp** của đề; lịch sử tự làm mới mỗi 5 giây khi tab hiển thị.
 
 `node scripts/load-problems.mjs --check` cho biết đề nào có `statementMarkdown`. Sau khi bổ sung nội dung, nạp lại catalog để web đọc Markdown; đề chưa có Markdown vẫn hiển thị nội dung hiện có.
+
+Chọn **Kiểm tra** (`/exam`) để làm 2 câu TCP khác dạng, 1 UDP, 1 RMI và 1 WS trong 60 phút. Mỗi câu có mã riêng và lịch sử riêng; một câu AC được 2 điểm. Rời trang không dừng đồng hồ. Kết quả, bình luận và liên kết luyện tập mở sau khi nộp hoặc hết giờ. Bảng xếp hạng dùng điểm cao nhất, ưu tiên thời gian ngắn hơn nếu bằng điểm.
+
+Khi nâng cấp, áp dụng `005_timed_exams.sql` qua `node db/migrate.mjs` (Compose tự chạy). Để chạy các ca PostgreSQL trong `npm --prefix web test`, đặt `EXAM_TEST_DATABASE_URL` trỏ tới **DB kiểm thử** với quyền tạo schema; bộ test tạo rồi xoá một schema riêng.
 
 Trang đề công bố có bình luận và ô **Có lời giải** để thu gọn nội dung. `/forum` có Thông báo (chỉ admin tạo chủ đề), Chuẩn bị thi, Hỏi đáp và Chia sẻ. Chuông dẫn đến `/notifications` để đọc lượt trả lời và nhắc tên; không gửi email.
 
