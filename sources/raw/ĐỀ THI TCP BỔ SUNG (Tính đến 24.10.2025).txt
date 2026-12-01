@@ -1,0 +1,129 @@
+ĐỀ KIỂM TRA PHẦN TCP – Bổ sung ngày 24/10/2025
+MỤC LỤC
+Acc 1. B21DCCN1691
+BÀI 1. ĐỔI CHIỀU VÀ BIẾN THIÊN1
+BÀI 2. ĐẢO NGƯỢC ĐOẠN DÀI K2
+BÀI 3. TỔNG GẤP ĐÔI TRUNG BÌNH2
+BÀI 4. TỔNG CÁC SỐ NGUYÊN TỐ3
+BÀI 5. VỊ TRÍ CÂN BẰNG TỔNG3
+BÀI 6. SẮP XẾP THEO ĐỘ DÀI3
+BÀI 7. NÉN RLE4
+BÀI 8. ĐỊA CHỈ KHÁCH HÀNG4
+Acc2. B21DCCN3775
+BÀI 1. HỆ CƠ SỐ 8 VÀ 165
+Acc 3. B22DCCN0075
+BÀI 1. DÃY SỐ COLLAZT5
+Acc 4. B22DCCN0086
+BÀI 1. HỆ CƠ SỐ 2 VÀ 166
+Acc 5. B22DCCN0176
+BÀI 1. HỆ CƠ SỐ 26
+
+Acc 1. B21DCCN169
+DataStream
+BÀI 1. ĐỔI CHIỀU VÀ BIẾN THIÊN
+[Mã câu hỏi (qCode): oNGj55wV].  Một chương trình server cho phép kết nối qua TCP tại cổng 807 (hỗ trợ thời gian liên lạc tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu xây dựng chương trình client thực hiện giao tiếp với server sử dụng luồng data (DataInputStream/DataOutputStream) để trao đổi thông tin theo thứ tự:
+a. Gửi mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode".
+Ví dụ: "B10DCCN002;B4C5D6E7"
+b. Nhận chuỗi chứa mảng số nguyên từ server, các phần tử được phân tách bởi dấu phẩy ",". Ví dụ: "1,3,2,5,4,7,6"
+c. Tính số lần đổi chiều và tổng độ biến thiên trong dãy số.
+- Đổi chiều: Khi dãy chuyển từ tăng sang giảm hoặc từ giảm sang tăng 
+- Độ biến thiên: Tổng giá trị tuyệt đối của các hiệu số liên tiếp
+Gửi lần lượt lên server: số nguyên đại diện cho số lần đổi chiều, sau đó là số nguyên đại diện cho tổng độ biến thiên. Ví dụ: Với mảng "1,3,2,5,4,7,6", số lần đổi chiều: 5 lần, Tổng độ biến thiên 11  Gửi lần lượt số nguyên 5 và 11 lên server.
+d. Đóng kết nối và kết thúc chương trình.
+BÀI 2. ĐẢO NGƯỢC ĐOẠN DÀI K
+[Mã câu hỏi (qCode): dCNDHojG].  Một chương trình server cho phép kết nối qua TCP tại cổng 2207 (hỗ trợ thời gian liên lạc tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu xây dựng chương trình client thực hiện giao tiếp với server sử dụng luồng data (DataInputStream/DataOutputStream) để trao đổi thông tin theo thứ tự:
+a. Gửi mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode".
+Ví dụ: "B10DCCN003;C6D7E8F9"
+b. Nhận lần lượt:
+•Một số nguyên k là độ dài đoạn.
+•Chuỗi chứa mảng số nguyên, các phần tử được phân tách bởi dấu phẩy ",".
+Ví dụ: Nhận k = 3 và "1,2,3,4,5,6,7,8".
+c. Thực hiện chia mảng thành các đoạn có độ dài k và đảo ngược mỗi đoạn, sau đó gửi mảng đã xử lý lên server. Ví dụ: Với k = 3 và mảng "1,2,3,4,5,6,7,8", kết quả là "3,2,1,6,5,4,8,7". Gửi chuỗi kết quả "3,2,1,6,5,4,8,7" lên server.
+d. Đóng kết nối và kết thúc chương trình
+Byte Stream
+BÀI 3. TỔNG GẤP ĐÔI TRUNG BÌNH
+[Mã câu hỏi (qCode): TL9Pol9D].  Một chương trình server hỗ trợ kết nối qua giao thức TCP tại cổng 2206 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu xây dựng chương trình client thực hiện kết nối tới server sử dụng luồng byte dữ liệu (InputStream/OutputStream) để trao đổi thông tin theo thứ tự:
+a. Gửi mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode".
+Ví dụ: "B16DCCN999;D45EFA12"
+b. Nhận dữ liệu từ server là một chuỗi các số nguyên được phân tách bởi ký tự ",".
+Ví dụ: "10,5,15,20,25,30,35"
+c. Xác định hai số trong dãy có tổng gần nhất với gấp đôi giá trị trung bình của toàn bộ dãy. Gửi thông điệp lên server theo định dạng "num1,num2".
+Ví dụ: Với dãy "10,5,15,20,25,30,35", gấp đôi giá trị trung bình là 40, hai số có tổng gần nhất là 15 và 25. Gửi lên server chuỗi "15,25".
+d. Đóng kết nối và kết thúc chương trình.
+BÀI 4. TỔNG CÁC SỐ NGUYÊN TỐ
+[Mã câu hỏi (qCode): ZRFRsEcM].  Một chương trình server hỗ trợ kết nối qua giao thức TCP tại cổng 2206 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu xây dựng chương trình client thực hiện kết nối tới server sử dụng luồng byte dữ liệu (InputStream/OutputStream) để trao đổi thông tin theo thứ tự:
+a. Gửi mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode".
+Ví dụ: "B16DCCN999;C89DAB45"
+b. Nhận dữ liệu từ server là một chuỗi các số nguyên được phân tách bởi ký tự ",".
+Ví dụ: "8,4,2,10,5,6,1,3"
+c. Tính tổng của tất cả các số nguyên tố trong chuỗi và gửi kết quả lên server.
+Ví dụ: Với dãy "8,4,2,10,5,6,1,3", các số nguyên tố là 2, 5, 3, tổng là 10. Gửi lên server chuỗi "10".
+d. Đóng kết nối và kết thúc chương trình.
+BÀI 5. VỊ TRÍ CÂN BẰNG TỔNG
+[Mã câu hỏi (qCode): zmNHK0Y7].  Một chương trình server hỗ trợ kết nối qua giao thức TCP tại cổng 2206 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu xây dựng chương trình client thực hiện kết nối tới server sử dụng luồng byte dữ liệu (InputStream/OutputStream) để trao đổi thông tin theo thứ tự:
+a. Gửi mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode".
+Ví dụ: "B16DCCN999;E56FAB67"
+b. Nhận dữ liệu từ server là một chuỗi các số nguyên được phân tách bởi ký tự ",".
+Ví dụ: " 3,7,2,5,8,1"
+c. Tìm vị trí mà độ lệch của tổng bên trái và tổng bên phải là nhỏ nhất -> Gửi lên server vị trí đó, tổng trái, tổng phải và độ lệch. Ví dụ: với dãy " 3,7,2,5,8,1", vị trí 3 có độ lệch nhỏ nhất = 3 → Kết quả gửi server: "3,12,9,3"
+d. Đóng kết nối và kết thúc chương trình.
+Character Stream
+BÀI 6. SẮP XẾP THEO ĐỘ DÀI 
+[Mã câu hỏi (qCode): we3kcWxZ].  Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 2208 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu là xây dựng một chương trình client tương tác với server sử dụng các luồng ký tự (BufferedReader/BufferedWriter) theo kịch bản sau:
+a. Gửi một chuỗi chứa mã sinh viên và mã câu hỏi với định dạng "studentCode;qCode". Ví dụ: "B15DCCN999;C1234567"
+b. Nhận từ server một chuỗi chứa nhiều từ, các từ được phân tách bởi khoảng trắng. Ví dụ: "hello world this is a test example"
+c. Sắp xếp các từ trong chuỗi theo độ dài, thứ tự xuất hiện. Gửi danh sách các từ theo từng nhóm về server theo định dạng: "a, is, this, test, hello, world, example".
+d. Đóng kết nối và kết thúc chương trình.
+BÀI 7. NÉN RLE
+[Mã câu hỏi (qCode): ji3fQD3Q].  Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 2208 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu là xây dựng một chương trình client tương tác với server sử dụng các luồng ký tự (BufferedReader/BufferedWriter) theo kịch bản sau:
+a. Gửi một chuỗi chứa mã sinh viên và mã câu hỏi với định dạng "studentCode;qCode".
+Ví dụ: "B15DCCN999;1D08FX21"
+b. Nhận từ server một chuỗi chứa nhiều từ, các từ được phân tách bởi khoảng trắng.
+Ví dụ: "hello world programming is fun"
+c. Thực hiện đảo ngược từ và mã hóa RLE để nén chuỗi ("aabb" nén thành "a2b2"). Gửi chuỗi đã được xử lý lên server. Ví dụ: "ol2eh dlrow gnim2argorp si nuf".
+d. Đóng kết nối và kết thúc chương trình
+Object Stream
+BÀI 8. ĐỊA CHỈ KHÁCH HÀNG
+[Mã câu hỏi (qCode): XtWjagNp].  Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 809 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu là xây dựng một chương trình client tương tác với server sử dụng các luồng đối tượng (ObjectOutputStream/ObjectInputStream) để gửi/nhận và chuẩn hóa thông tin địa chỉ của khách hàng.
+Biết rằng lớp TCP.Address có các thuộc tính (id int, code String, addressLine String, city String, postalCode String) và trường dữ liệu private static final long serialVersionUID = 20180801L.
+a. Gửi đối tượng là một chuỗi gồm mã sinh viên và mã câu hỏi với định dạng "studentCode;qCode". Ví dụ: "B15DCCN999;A1B2C3D4"
+b. Nhận một đối tượng là thể hiện của lớp TCP.Address từ server. Thực hiện chuẩn hóa thông tin addressLine bằng cách:
+•Chuẩn hóa addressLine: Viết hoa chữ cái đầu mỗi từ, in thường các chữ còn lại, loại bỏ ký tự đặc biệt và khoảng trắng thừa (ví dụ: "123 nguyen!!! van cu" → "123 Nguyen Van Cu") 
+•Chuẩn hóa postalCode: Chỉ giữ lại số và ký tự "-" ví dụ: "123-456"
+c. Gửi đối tượng đã được chuẩn hóa thông tin địa chỉ lên server.
+d. Đóng kết nối và kết thúc chương trình.
+Acc2. B21DCCN377
+BÀI 1. HỆ CƠ SỐ 8 VÀ 16
+[Mã câu hỏi (qCode): 0LTGyX4p].  Một chương trình server cho phép kết nối qua TCP tại cổng 2207 (hỗ trợ thời gian liên lạc tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu xây dựng chương trình client thực hiện giao tiếp với server sử dụng luồng data (DataInputStream/DataOutputStream) để trao đổi thông tin theo thứ tự:
+a. Gửi mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode".
+Ví dụ: "B10DCCN001;A1B2C3D4"
+b. Nhận một số nguyên hệ thập phân từ server. Ví dụ: 255
+c. Chuyển đổi số nguyên nhận được sang hai hệ cơ số 8 và 16. Gửi lần lượt chuỗi kết quả lên server. Ví dụ: Với số 255 hệ thập phân, kết quả gửi lên sẽ là một chuỗi dạng “377;FF”
+d. Đóng kết nối và kết thúc chương trình.
+Acc 3. B22DCCN007
+BÀI 1. DÃY SỐ COLLAZT
+[Mã câu hỏi (qCode): BDF0CKv5].  Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 2206 (thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s).
+Yêu cầu là xây dựng một chương trình client tương tác tới server ở trên sử dụng các luồng byte (InputStream/OutputStream) để trao đổi thông tin theo thứ tự: 
+a. Gửi mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode". Ví dụ: "B16DCCN999;2B3A6510"
+b. Nhận dữ liệu từ server là một số nguyên n nhỏ hơn 400. Ví dụ: 7
+c. Thực hiện các bước sau đây để sinh ra chuỗi từ số nguyên n ban đầu và gửi lên server.
+Gọi n là số hiện tại, n1 là số tiếp theo. Ta có:
+Nếu n là số chẵn  n1 = n / 2;
+Nếu n là số lẻ  n1 = 3n + 1
+Lặp lại quá trình trên cho đến khi n = 1, tại đó dừng thuật toán.
+Kết quả là một dãy số liên tiếp, bắt đầu từ n ban đầu, kết thúc tại 1 và độ dài của chuỗi theo format "chuỗi kết quả; độ dài"  Ví dụ: kết quả với n = 7 thì dãy: 7 22 11 34 17 52 26 13 40 20 10 5 16 8 4 2 1; 17
+d.Đóng kết nối và kết thúc chương trình.
+Acc 4. B22DCCN008
+BÀI 1. HỆ CƠ SỐ 2 VÀ 16
+[Mã câu hỏi (qCode): UsLuWWET].  Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 2207 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu sinh viên xây dựng chương trình client để tương tác với server, sử dụng các luồng data (DataInputStream và DataOutputStream) để trao đổi thông tin theo thứ tự sau:
+a. Gửi mã sinh viên và mã câu hỏi: Chuỗi gồm mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode". Ví dụ: "B15DCCN999;D68C93F7".
+b. Nhận một số nguyên hệ thập phân từ server. Ví dụ:: 15226.
+c. Chuyển đổi số nguyên nhận được sang hệ nhị phân và thập lục phân, ghép thành chuỗi và gửi lên server. Ví dụ: 15226 sẽ thành "11101101111010;3B7A"
+d. Đóng kết nối: Kết thúc chương trình sau khi gửi kết quả chuyển đổi.
+Acc 5. B22DCCN017
+BÀI 1. HỆ CƠ SỐ 2
+[Mã câu hỏi (qCode): hNO8EoAz].  Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 2207 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu sinh viên xây dựng chương trình client để tương tác với server, sử dụng các luồng data (DataInputStream và DataOutputStream) để trao đổi thông tin theo thứ tự sau:
+a. Gửi mã sinh viên và mã câu hỏi: Chuỗi gồm mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode". Ví dụ: "B15DCCN999;D68C93F7".
+b. Nhận một số nguyên hệ thập phân từ server. Ví dụ: 45
+c. Chuyển đổi số nguyên nhận được sang hệ nhị phân và gửi chuỗi kết quả này lại cho server. Ví dụ: 45 sẽ thành chuỗi "101101"
+d. Đóng kết nối và kết thúc chương trình.

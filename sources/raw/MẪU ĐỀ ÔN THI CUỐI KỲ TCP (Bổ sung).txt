@@ -1,0 +1,100 @@
+NGÂN HÀNG CÂU HỎI THI MÔN LẬP TRÌNH MẠNG – PHẦN TCP (Tiếp)
+Cập nhật lần cuối: Thứ 5, ngày 23/10/2025
+MỤC LỤC
+ĐỀ SỐ 1 [B21DCCN003]1
+BÀI 1. MÃ HOÁ CAESAR1
+BÀI 3. SẢN PHẨM2
+ĐỀ SỐ 2 [B21CCN004]3
+BÀI. KHÁCH HÀNG3
+ĐỀ SỐ 3 [B21DCCN012]3
+BÀI 1. DÃY CON LIÊN TIẾP TĂNG DÀI NHẤT3
+ĐỀ SỐ 4 [B21DCCN016]4
+BÀI. LỌC KÝ TỰ4
+ĐỀ SỐ 5 [B21DCCN214]4
+BÀI 1. DÃY CON LIÊN TIẾP KHÔNG LẶP DÀI NHẤT4
+
+
+ĐỀ SỐ 1 [B21DCCN003]
+BÀI 1. MÃ HOÁ CAESAR
+[Mã câu hỏi (qCode): doW5fnkq]. Mật mã caesar, còn gọi là mật mã dịch chuyển, để giải mã thì mỗi ký tự nhận được sẽ được thay thế bằng một ký tự cách nó một đoạn s. Ví dụ: với s = 3 thì ký tự “A” sẽ được thay thế bằng ký tự “D”.
+Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 2207 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng chương trình client tương tác với server trên, sử dụng các luồng byte (DataInputStream/DataOutputStream) để trao đổi thông tin theo thứ tự:
+Gửi một chuỗi gồm mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode". Ví dụ: "B15DCCN999;D68C93F7"
+Nhận lần lượt chuỗi đã bị mã hóa caesar và giá trị dịch chuyển s nguyên
+Thực hiện giải mã ra thông điệp ban đầu và gửi lên Server
+Đóng kết nối và kết thúc chương trình.
+Giải: Lời giải đúng của bài này là:
+Các ký tự không phải là chữ thì giữ nguyên không thay đổi
+Các ký tự là chữ hoa, chữ thường thì được TRỪ LÙI tương ứng theo chữ cái đó
+BÀI 2. HIỆU CỦA HAI TẬP KÝ TỰ
+[Mã câu hỏi (qCode): wWTzyRuY]. [Loại bỏ các ký tự trong chuỗi thứ nhất mà xuất hiện trong chuỗi thứ hai] Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 2208 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương trình client tương tác với server sử dụng các luồng ký tự (BufferedReader/BufferedWriter) theo kịch bản sau:
+Gửi một chuỗi gồm mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode". Ví dụ: "B15DCCN999;DE0C2BF0"
+Nhận lần lượt hai chuỗi ngẫu nhiên từ server
+Loại bỏ các ký tự trong chuỗi thứ nhất mà xuất hiện trong chuỗi thứ hai, yêu cầu giữ nguyên thứ tự xuất hiện của ký tự. Gửi chuỗi thứ nhất đã được xử lý lên server.
+Đóng kết nối và kết thúc chương trình
+
+BÀI 3. SẢN PHẨM
+[Mã câu hỏi (qCode): PoFyczA9]. Thông tin sản phẩm vì một lý do nào đó đã bị sửa đổi thành không đúng, cụ thể:
+Tên sản phẩm bị đổi ngược từ đầu tiên và từ cuối cùng, ví dụ: “lenovo thinkpad T520” bị chuyển thành “T520 thinkpad lenovo”
+Số lượng sản phẩm cũng bị đảo ngược giá trị, ví dụ từ 9981 thành 1899
+Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 2209 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương trình client tương tác với server sử dụng các luồng đối tượng (ObjectInputStream / ObjectOutputStream) để gửi/nhận và sửa các thông tin bị sai của sản phẩm. Chi tiết dưới đây:
+Đối tượng trao đổi là thể hiện của lớp Product917 được mô tả như sau
+Tên đầy đủ của lớp: TCP.Product917
+Các thuộc tính: id int, code String, name String, quantity int
+Hàm khởi tạo đầy đủ các thuộc tính được liệt kê ở trên
+Trường dữ liệu: private static final long serialVersionUID = 917;
+Tương tác với server theo kịch bản
+Gửi đối tượng là chuỗi chứa mã sinh viên và mã câu hỏi với định dạng "studentCode;qCode". Ví dụ: "B15DCCN999;5AD2B818"
+Receive một đối tượng là thể hiện của lớp Product917 từ server
+Sửa các thông tin sai của sản phẩm về tên và số lượng. Gửi đối tượng vừa được sửa sai lên server
+Đóng socket và kết thúc chương trình
+ĐỀ SỐ 2 [B21CCN004]
+BÀI. KHÁCH HÀNG
+[Mã câu hỏi (qCode): 6Tw3qHNF]. Thông tin khách hàng cần thay đổi định dạng lại cho phù hợp với khu vực, cụ thể:
+Tên khách hàng cần được chuẩn hóa theo định dạng mới. Ví dụ: nguyen van hai duong 
+DUONG, Nguyen Van Hai
+Ngày sinh của khách hàng hiện đang ở dạng mm-dd-yyyy, cần được chuyển thành định dạng dd/mm/yyyy. Ví dụ: 10-11-2012  11/10/2012
+Tài khoản khách hàng là các chữ cái in thường được sinh tự động từ họ tên khách hàng. Ví dụ: nguyen van hai duong  nvhduong
+Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 2209 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương trình client tương tác với server sử dụng các luồng đối tượng (ObjectInputStream / ObjectOutputStream) thực hiện gửi/nhận đối tượng khách hàng và chuẩn hóa. Cụ thể:
+Đối tượng trao đổi là thể hiện của lớp Customer918 được mô tả như sau
+Tên đầy đủ của lớp: TCP.Customer918
+Các thuộc tính: id int, code String, name String, dayOfBirth String, userName String
+Hàm khởi tạo đầy đủ các thuộc tính được liệt kê ở trên
+Trường dữ liệu: private static final long serialVersionUID = 918;
+Tương tác với server theo kịch bản dưới đây:
+Gửi đối tượng là một chuỗi gồm mã sinh viên và mã câu hỏi ở định dạng "studentCode;qCode". Ví dụ: "B15DCCN999;F2DA54F3"
+Nhận một đối tượng là thể hiện của lớp Customer918 từ server với các thông tin đã được thiết lập
+Thay đổi định dạng theo các yêu cầu ở trên và gán vào các thuộc tính tương ứng. Gửi đối tượng đã được sửa đổi lên server
+Đóngsocketvàkếtthúcchươngtrình.
+ĐỀ SỐ 3 [B21DCCN012]
+BÀI 1. DÃY CON LIÊN TIẾP TĂNG DÀI NHẤT
+[Mã câu hỏi (qCode): RnPqP3f7].
+Một chương trình server hỗ trợ kết nối qua giao thức TCP tại cổng 2206 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu xây dựng chương trình client thực hiện kết nối tới server sử dụng luồng byte dữ liệu (InputStream/OutputStream) để trao đổi thông tin theo thứ tự:
+Gửi mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode". Ví dụ: "B16DCCN999;76B68B3B".
+Nhận dữ liệu từ server là một chuỗi các giá trị số nguyên được phân tách bởi ký tự ",". Ví dụ: 5,10,20,25,50,40,30,35.
+Tìm chuỗi con tăng dần dài nhất và gửi độ dài của chuỗi đó lên server. Ví dụ: 5,10,20,25 có độ dài 4.
+Đóng kết nối và kết thúc chương trình.
+ĐỀ SỐ 4 [B21DCCN016]
+BÀI. LỌC KÝ TỰ
+[Mã câu hỏi (qCode): mhUhFT2v]. [Loại bỏ ký tự đặc biệt, trùng và giữ nguyên thứ tự xuất hiện] Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 2208 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương trình client tương tác tới server sử dụng các luồng ký tự (BufferedReader/BufferedWriter) theo kịch bản dưới đây:
+Gửi một chuỗi gồm mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode". Ví dụ: "B15DCCN999;7D6265E3"
+Nhận một chuỗi ngẫu nhiên từ server
+Loại bỏ ký tự đặc biệt, số, ký tự trùng và giữ nguyên thứ tự xuất hiện của ký tự. Gửi chuỗi đã được xử lý lên server.
+Đóng kết nối và kết thúc chương trình
+ĐỀ SỐ 5 [B21DCCN214] 
+BÀI 1. DÃY CON LIÊN TIẾP KHÔNG LẶP DÀI NHẤT
+[Mã câu hỏi (qCode): HyHAk4P5].
+Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 2206 (thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương trình client thực hiện kết nối tới server sử dụng các luồng byte (InputStream/OutputStream) để trao đổi thông tin theo thứ tự:
+Gửi mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode". Ví dụ: "B16DCCN999;10048F28".
+Nhận chuỗi ký tự s từ server. Ví dụ: "abcabcbb"
+Tìm và gửi lên server chuỗi con dài nhất từ chuỗi nhận được mà không có ký tự lặp lại theo format "longestsubstring;length". Ví dụ: "abc;3".
+Đóng kết nối và kết thúc chương trình.
+Chú ý:
+Ràng buộc: 10 ≤ len(s) ≤ 1000
+Nếu có nhiều xâu con liên tiếp đều có chung độ dài lớn nhất và thoả mãn không lặp lại, chỉ ghi nhận xâu con liên tiếp có vị trí xuất hiện bé nhất trong xâu ban đầu.
+
+
+
+
+
+
+

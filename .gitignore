@@ -1,0 +1,40 @@
+# Bí mật — KHÔNG BAO GIỜ commit (repo public)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+cloudflared/*.json
+cloudflared/cert.pem
+secrets/
+
+# Dữ liệu chạy
+*.dump
+*.sql.gz
+backups/
+data/
+pgdata/
+
+# Codex / công cụ
+.codex-out/
+
+# Node
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# Java
+target/
+build/
+.gradle/
+*.class
+
+# Hệ điều hành / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

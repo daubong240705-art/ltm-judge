@@ -1,0 +1,115 @@
+--- page 1 ---
+_____________________________________________________________________________________________ 
+Trang 1 
+ 
+MẪU ĐỀ ÔN TẬP BÀI KIỂM TRA SỐ 1 - TCP 
+Cập nhật lần cuối: Ngày 22/09/2024. Địa chỉ submit: http://172.188.19.218/ 
+MỤC LỤC 
+BÀI 1. UCLN/BCNN ....................................................................................................................... 1 
+BÀI 2. LUỸ THỪA .......................................................................................................................... 1 
+BÀI 3. LOẠI BỎ NGUYÊN ÂM ..................................................................................................... 2 
+BÀI 4. TÊN MIỀN ĐÚNG ............................................................................................................... 2 
+BÀI 5. TỔNG CÁC SỐ .................................................................................................................... 2 
+BÀI 6. TỔNG HIỆU TÍCH .............................................................................................................. 3 
+BÀI 7. ĐẢO NGƯỢC CHUỖI ......................................................................................................... 3 
+ 
+BÀI 1. UCLN/BCNN 
+Mã bài tập i9VhkNb 
+Một chương trình server đư ợc triển khai tại địa chỉ 172.188.19.218 (hỗ trợ thời gian giao ti ếp tối 
+đa cho mỗi yêu cầu là 5s), yêu c ầu xây dựng chương trình Client th ực hiện kết nối tới server tại 
+cổng 1605, sử dụng luồng byte dữ liệu (DataInputStream/DataOutputStream) để trao đổi thông tin 
+theo thứ tự:  
+a/ Gửi chuỗi là mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode".  
+Ví dụ: "B20DCCN999;ABCDEF" với ABCDEF là mã bài tập đã đề cập ở trên.  
+b. Nhận lần lượt hai số nguyên a và b từ server  
+c. Thực hiện tính toán UCLN, BCNN và gửi lần lượt từng giá trị theo đúng thứ tự trên lên server  
+d. Đóng kết nối và kết thúc 
+ 
+BÀI 2. LUỸ THỪA 
+Mã bài tập nxMRj8z 
+Một chương trình server tại địa chỉ 172.188.19.218 hỗ trợ kết nối qua giao thức TCP tại cổng 1604 
+(hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu xây dựng chương trình client thực 
+hiện kết nối tới server trên s ử dụng luồng byte d ữ liệu (InputStream/OutputStream) đ ể trao đổi 
+thông tin theo thứ tự:  
+a/ Gửi mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode".  
+Ví dụ: "B20DCCN999;ABCDEF" với ABCDEF là mã bài tập đã đề cập ở trên.  
+b. Nhận dữ liệu từ server là một chuỗi gồm hai giá trị nguyên a, b đư ợc phân tách với nhau bằng 
+"|" Ex: 2|5  
+c. Thực hiện tìm giá trị ab và gửi lên server. Ex: 32  
+d. Đóng kết nối và kết thúc 
+ 
+ 
+ 
+
+--- page 2 ---
+_____________________________________________________________________________________________ 
+Trang 2 
+ 
+BÀI 3. LOẠI BỎ NGUYÊN ÂM 
+Mã bài tập x8c45mq 
+Một chương trình server t ại địa chỉ 172.188.19.218 cho phép k ết nối qua giao th ức TCP tại cổng 
+1606 (hỗ trợ thời gian giao ti ếp tối đa cho m ỗi yêu cầu là 5s). Yêu c ầu là xây d ựng một chương 
+trình client tương tác với server sử dụng các luồng byte (BufferedWriter/BufferedReader) theo kịch 
+bản sau:  
+a/ Gửi chuỗi là mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode".  
+Ví dụ: "B20DCCN999;ABCDEF" với ABCDEF là mã bài tập đã đề cập ở trên.  
+b. Nhận một chuỗi từ server (Chỉ chứa kí tự thường)  
+c. Thực hiện loại bỏ các nguyên âm trong chuỗi và gửi kết quả lên server  
+d. Đóng kết nối và kết thúc. 
+BÀI 4. TÊN MIỀN ĐÚNG 
+Mã bài tập n6Ag5dA 
+Một chương trình server t ại địa chỉ 172.188.19.218 cho phép k ết nối qua giao th ức TCP tại cổng 
+1606 (hỗ trợ thời gian giao ti ếp tối đa cho m ỗi yêu cầu là 5s). Yêu c ầu là xây d ựng một chương 
+trình client tương tác với server sử dụng các luồng byte (BufferedWriter/BufferedReader) theo kịch 
+bản sau:  
+a. Gửi một chuỗi gồm mã sinh viên và mã câu hỏi với định dạng "MaSV;MaCauhoi".  
+Ví dụ: "B20DCCN999;ABCDEF" với ABCDEF là mã bài tập đã đề cập ở trên.  
+b. Nhận một chuỗi ngẫu nhiên là danh sách các một số tên miền từ server  
+Ví dụ: giHgWHwkLf0Rd0.io, I7jpjuRw13D.io, wXf6GP3KP.vn, MdpIzhxDVtTFTF.edu, 
+TUHuMfn25chmw.vn, HHjE9.com, 4hJld2m2yiweto.vn, y2L4SQwH.vn, 
+s2aUrZGdzS.com, 4hXfJe9giAA.edu  
+c. Tìm ki ếm các tên  miền .edu và g ửi lên server Ví d ụ: MdpIzhxDVtTFTF.edu, 
+4hXfJe9giAA.edu 
+d. Đóng kết nối và kết thúc chương trình. 
+ 
+BÀI 5. TỔNG CÁC SỐ 
+Mã bài tập PUh9Ki1 
+Một chương trình server tại địa chỉ 172.188.19.218 hỗ trợ kết nối qua giao thức TCP tại cổng 1604 
+(hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu xây dựng chương trình client thực 
+hiện kết nối tới server trên s ử dụng luồng byte d ữ liệu (InputStream/OutputStream) đ ể trao đổi 
+thông tin theo thứ tự:  
+a. Gửi mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode".  
+Ví dụ: "B20DCCN999;ABCDEF" với ABCDEF là mã bài tập đã đề cập ở trên.  
+b. Nhận dữ liệu từ server là một chuỗi gồm hai giá trị nguyên được phân tách v ới nhau bằng 
+"|"  
+Ex: 2|5|9|11 
+     c.   Thực hiện tìm giá trị tổng của các số nguyên trong chuỗi và gửi lên server Ex: 27  
+     d.   Đóng kết nối và kết thúc 
+ 
+
+--- page 3 ---
+_____________________________________________________________________________________________ 
+Trang 3 
+ 
+BÀI 6. TỔNG HIỆU TÍCH 
+Mã bài tập 1T6hNnZ 
+Một chương trình server đư ợc triển khai tại địa chỉ 172.188.19.218 (hỗ trợ thời gian giao ti ếp tối 
+đa cho mỗi yêu cầu là 5s). Yêu c ầu xây dựng chương trình Client th ực hiện kết nối tới server tại 
+cổng 1605, sử dụng luồng byte dữ liệu (DataInputStream/DataOutputStream) để trao đổi thông tin 
+theo thứ tự:  
+a/ Gửi chuỗi là mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode".  
+Ví dụ: "B20DCCN999;ABCDEF" với ABCDEF là mã bài tập đã đề cập ở trên.  
+b. Nhận lần lượt hai số nguyên a và b từ server  
+c. Thực hiện tính toán tổng, hiệu, tích và gửi lần lượt từng giá trị theo đúng thứ tự trên lên server  
+d. Đóng kết nối và kết thúc 
+BÀI 7. ĐẢO NGƯỢC CHUỖI 
+Một chương trình server t ại địa chỉ 172.188.19.218 cho phép k ết nối qua giao th ức TCP tại cổng 
+1606 (hỗ trợ thời gian giao ti ếp tối đa cho m ỗi yêu cầu là 5s). Yêu c ầu là xây d ựng một chương 
+trình client tương tác với server sử dụng các luồng byte (BufferedWriter/BufferedReader) theo kịch 
+bản sau:  
+a/ Gửi chuỗi là mã sinh viên và mã câu hỏi theo định dạng "studentCode;qCode".  
+Ví dụ: "B20DCCN999;ABCDEF" với ABCDEF là mã bài tập đã đề cập ở trên.  
+b. Nhận một chuỗi từ server  
+c. Thực hiện đảo ngược lại chuỗi và gửi lên server  
+d. Đóng kết nối và kết thúc 
+ 
