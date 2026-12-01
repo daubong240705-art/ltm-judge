@@ -6,7 +6,8 @@ import { Discussion, type Search } from '@/components/Discussion';
 import { Mascot } from '@/components/Mascot';
 import { Statement } from '@/components/Statement';
 import { viewer } from '@/lib/account';
-import { problemHistory } from '@/lib/attempts';
+import { problemHistoryPage } from '@/lib/attempts';
+import { pageSize, param } from '@/lib/pagination';
 import { getProblem, problemType, storeQuestionCode, statusLabels } from '@/lib/problems';
 
 function Chip({ label, value, unavailable }: { label: string; value?: string | null; unavailable?: string }) {
@@ -21,14 +22,19 @@ export default async function ProblemPage({ params, searchParams }: { params: Pr
   const problem = await getProblem(slug, user);
   if (!problem) notFound();
   const { content, port, variant } = problem;
+  const search = await searchParams;
+  const path = `/problems/${encodeURIComponent(slug)}`;
+  const attemptPage = Number(param(search, 'attemptPage'));
+  const attemptSize = pageSize(param(search, 'attemptSize'));
   const [code, initial] = await Promise.all([
     problem.status === 'published' ? storeQuestionCode(user, problem) : null,
-    problemHistory(user.id, slug),
+    problemHistoryPage(user.id, slug, attemptPage, attemptSize),
   ]);
   const host = process.env.EXAM_PUBLIC_HOST?.trim();
   const javaFiles = [content.model, ...(variant.startsWith('rmi-') ? content.starter?.files.filter(file => file.path.startsWith('RMI/')) ?? [] : [])];
   return <div className="exam-page">
-    <Link className="breadcrumb" href="/problems">← Danh sách bài tập</Link>
+    <nav className="breadcrumb line" aria-label="Đường dẫn"><Link className="button quiet" href="/problems">Bài tập</Link><span aria-hidden="true">›</span>
+      <span aria-current="page">{problem.title}</span></nav>
     <div className="line problem-tags"><span className="tag">{problemType(variant)}</span>
       {problem.status !== 'published' && <span className="tag">{statusLabels[problem.status]}</span>}</div>
     <h1>{problem.title}</h1>
@@ -45,10 +51,10 @@ export default async function ProblemPage({ params, searchParams }: { params: Pr
         {javaFiles.map(file => file && <details key={file.path}><summary>Mẫu lớp Java · {file.path}</summary><CopyCode block value={file.source} /></details>)}
       </div>
     </article>
-    <AttemptHistory key={slug} slug={slug} initial={initial} />
+    <AttemptHistory key={`${slug}:${param(search, 'attemptPage') ?? ''}:${attemptSize}`} slug={slug} path={path} search={search} initial={initial} />
     {problem.status === 'published' && <section className="panel community-panel" id="discussion">
       <header className="line"><Mascot code="BA" /><h2>Bình luận</h2></header>
-      <Discussion type="comment" scopeId={problem.problem_id} path={`/problems/${encodeURIComponent(slug)}`} search={await searchParams} user={user} />
+      <Discussion type="comment" scopeId={problem.problem_id} path={path} search={search} user={user} />
     </section>}
   </div>;
 }

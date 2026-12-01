@@ -2,11 +2,12 @@ import Link from 'next/link';
 import { CommunityAction, CommunityForm } from './CommunityForm';
 import { Markdown } from './Statement';
 import { listDiscussion, type Entry } from '@/lib/community';
-import { canDelete, canEdit, canReply, inputId, pageNumber } from '@/lib/community-policy';
+import { canDelete, canEdit, canReply, inputId } from '@/lib/community-policy';
+import { pageSize, param, queryUrl, type Search } from '@/lib/pagination';
+import { Pager } from './Pager';
 import type { Viewer } from '@/lib/security';
 
-export type Search = Record<string, string | string[] | undefined>;
-export const param = (search: Search, key: string) => typeof search[key] === 'string' ? search[key] : undefined;
+export type { Search } from '@/lib/pagination';
 
 export function communityUrl(path: string, query: Record<string, string | number | undefined>, anchor?: string) {
   const params = new URLSearchParams();
@@ -17,14 +18,6 @@ export function communityUrl(path: string, query: Record<string, string | number
 const dates = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' });
 export function CommunityTime({ date }: { date: Date }) {
   return <time dateTime={date.toISOString()}>{dates.format(date)}</time>;
-}
-
-export function Pager({ page, more, href }: { page: number; more: boolean; href: (page: number) => string }) {
-  if (page === 1 && !more) return null;
-  return <nav className="line community-pagination" aria-label="Phân trang">
-    {page > 1 && <Link href={href(page - 1)}>← Trang trước</Link>}
-    <span>Trang {page}</span>{more && <Link href={href(page + 1)}>Trang sau →</Link>}
-  </nav>;
 }
 
 export function EntryBody({ body, spoiler, deleted }: { body: string; spoiler: boolean; deleted: boolean }) {
@@ -59,9 +52,8 @@ export async function Discussion({ type, scopeId, path, search, user, locked = f
   const oldest = param(search, 'sort') === 'oldest';
   const root = inputId(param(search, 'root'));
   const target = root ? inputId(param(search, 'entry')) : undefined;
-  const page = pageNumber(param(search, 'page'));
-  const { groups, more } = await listDiscussion(type, scopeId, page, oldest, root, target);
-  const link = (query: Parameters<typeof communityUrl>[1]) => communityUrl(path, { sort: oldest ? 'oldest' : undefined, ...query }, 'discussion');
+  const { groups, window } = await listDiscussion(type, scopeId, Number(param(search, 'page')), pageSize(param(search, 'size')), oldest, root, target);
+  const link = (query: Search) => queryUrl(path, search, { page: undefined, root: undefined, entry: undefined, ...query }, 'discussion');
   const isComment = type === 'comment';
   const entryProps = { user, scopeId, type, locked };
   return <div className="community-discussion">
@@ -80,6 +72,6 @@ export async function Discussion({ type, scopeId, path, search, user, locked = f
       {group.replies.length > 0 && <div className="community-replies">{group.replies.map(reply => <DiscussionEntry {...entryProps} entry={reply} key={reply.id} />)}
         {!root && group.more && <Link href={link({ root: group.entry.id })}>Xem thêm trả lời →</Link>}</div>}
     </div>)}
-    <Pager page={page} more={more} href={next => link({ page: next, root, entry: target })} />
+    <Pager window={window} path={path} search={search} noun={root ? 'Trả lời' : 'Thảo luận'} anchor="discussion" />
   </div>;
 }

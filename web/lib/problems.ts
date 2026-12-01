@@ -31,8 +31,7 @@ const qCodeAlphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789
 export const questionCode = (user: Viewer, problem: Problem) => problem.q_code ??
   [...Buffer.from(sign(`qcode:${user.id}:${problem.problem_id}`), 'base64url').subarray(0, 8)]
     .map(byte => qCodeAlphabet[byte % qCodeAlphabet.length]).join('');
-const tcpTypes: Record<string, string> = { 'tcp-byte': 'TCP Byte', 'tcp-data': 'TCP Data', 'tcp-char': 'TCP Char', 'tcp-object': 'TCP Object' };
-export const problemType = (variant: string) => tcpTypes[variant] ?? variant.split('-')[0].toUpperCase();
+export { problemType } from './problem-list';
 
 export async function storeQuestionCode(user: Viewer, problem: Problem) {
   if (problem.q_code) return problem.q_code;

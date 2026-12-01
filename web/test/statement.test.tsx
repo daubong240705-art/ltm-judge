@@ -9,11 +9,22 @@ it('renders supported Markdown, keeps HTML and unsafe URLs inert, and redacts sc
     '```text', '203.162.10.109:2208 <script>alert(1)</script>', '```',
   ].join('\n')} />);
   expect(html).toContain('<ol type="a" start="1">');
-  expect(html).toContain('<code>studentCode;qCode</code>');
+  expect(html).toContain('<code class="inline-code">studentCode;qCode</code>.');
   expect(html).toContain('&lt;img');
   expect(html).toContain('&lt;EXAM_PUBLIC_HOST&gt;:2208');
   expect(html).not.toMatch(/<(img|script|a)\b|203\.162\.10\.109|unused/);
-  expect(html.match(/<button/g)).toHaveLength(2);
+  expect(html.match(/<button/g)).toHaveLength(1);
+});
+
+it('renders notes after paragraphs and lists without enabling unsafe content', () => {
+  const html = renderToStaticMarkup(<Statement fallback="" markdown={[
+    'Nội dung', '> Ghi chú: `InputStream` nhận `a`, `b`.', '> <img src=x onerror=alert(1)> [x](javascript:alert)',
+    'a. Đọc dữ liệu.', '> Nếu hòa, lấy mục đầu tiên.',
+  ].join('\n')} />);
+  expect(html).toContain('</p><blockquote><p>Ghi chú: <code class="inline-code">InputStream</code> nhận');
+  expect(html).toContain('</ol><blockquote><p>Nếu hòa');
+  expect(html).toContain('&lt;img');
+  expect(html).not.toMatch(/<(img|script|a|button)\b|&gt; Ghi chú/);
 });
 
 it('falls back to literal existing text and preserves data that is not a school IP', () => {

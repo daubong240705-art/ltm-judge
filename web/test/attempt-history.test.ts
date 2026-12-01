@@ -37,3 +37,19 @@ it('lets an admin request history for an explicit owner', async () => {
   expect((await read(`?userId=${other}`)).status).toBe(200);
   expect(db.query).toHaveBeenCalledWith(expect.any(String), [other, slug, null, 21]);
 });
+
+it('scopes numbered pagination, counts and the latest verdict to the requesting owner', async () => {
+  vi.mocked(viewer).mockResolvedValue({ id: owner, role: 'user', username: 'owner', student_code: 'B123' });
+  vi.mocked(db.query).mockImplementationOnce(async () => ({ rows: [{ total: 65 }] }))
+    .mockImplementationOnce(async () => ({ rows: [{ id: owner, verdict: 'AC' }] }))
+    .mockImplementationOnce(async () => ({ rows: [] }));
+  const response = await read('?page=3&size=25');
+  expect(db.query).toHaveBeenCalledTimes(3);
+  for (const [sql, params] of vi.mocked(db.query).mock.calls) {
+    expect(sql).toContain('WHERE a.user_id=$1 AND p.slug=$2');
+    expect((params as string[]).slice(0, 2)).toEqual([owner, slug]);
+  }
+  expect(db.query).toHaveBeenLastCalledWith(expect.any(String), [owner, slug, 25, 50]);
+  expect(response.headers.get('cache-control')).toBe('no-store');
+  expect(await response.json()).toMatchObject({ latestVerdict: 'AC', window: { page: 3, offset: 50, end: 65 } });
+});

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { categories, categoryKeys } from '@/lib/community-categories';
 import { messageOf, mutate } from './client';
+import { Select } from './Select';
 
 type Payload = Record<string, string | boolean>;
 
@@ -34,9 +35,8 @@ export function CommunityForm({ command, label, initialBody = '', initialTitle, 
   }
   return <form className="community-form" onSubmit={submit}>
     {thread && <>
-      {command.op === 'new-thread' && <label>Chuyên mục<select name="category" defaultValue="questions">
-        {categoryKeys.filter(key => admin || key !== 'announcements').map(key => <option key={key} value={key}>{categories[key]}</option>)}
-      </select></label>}
+      {command.op === 'new-thread' && <Select label="Chuyên mục" name="category" initial="questions"
+        options={categoryKeys.filter(key => admin || key !== 'announcements').map(key => ({ value: key, label: categories[key] }))} />}
       <label>Tiêu đề<input name="title" required minLength={5} defaultValue={initialTitle} /></label>
     </>}
     <label>Nội dung <span className="muted">· Markdown · tối đa {thread ? '20.000' : '5.000'} ký tự</span>

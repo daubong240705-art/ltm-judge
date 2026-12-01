@@ -10,6 +10,8 @@ COPY --from=deps /repo/web/node_modules ./web/node_modules
 USER node
 
 FROM deps AS build
+ARG NEXT_PUBLIC_APP_VERSION=dev
+ENV NEXT_PUBLIC_APP_VERSION=$NEXT_PUBLIC_APP_VERSION
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY . .
 RUN npm run build

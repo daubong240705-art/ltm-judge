@@ -15,7 +15,7 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
       clearTimeout(timeout.current);
       setNotice(message);
       timeout.current = setTimeout(() => setNotice(''), 2200);
-    }}>⧉</button>
+    }}>{notice === 'Đã sao chép' ? '✓' : '⧉'}</button>
     <span className="copy-notice" role="status">{notice}</span>
   </span>;
 }
@@ -23,5 +23,5 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
 export function CopyCode({ value, block = false }: { value: string; block?: boolean }) {
   const copy = <CopyButton value={value} label="đoạn mã" />;
   return block ? <div className="code-block"><pre><code>{value}</code></pre>{copy}</div>
-    : <span className="inline-code"><code>{value}</code>{copy}</span>;
+    : <code className="inline-code">{value}</code>;
 }

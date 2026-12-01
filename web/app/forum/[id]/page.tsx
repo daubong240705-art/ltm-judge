@@ -15,7 +15,7 @@ export default async function ForumThread({ params, searchParams }: { params: Pr
   const [user, thread, search] = await Promise.all([viewer(), getThread(id), searchParams]);
   if (!thread) notFound();
   return <div className="community-page">
-    <Link className="breadcrumb" href="/forum">← Diễn đàn</Link>
+    <Link className="breadcrumb button quiet" href="/forum">‹ Diễn đàn</Link>
     <article className="panel community-panel">
       <header className="line"><Mascot code="PM" /><div><span className="tag">{categories[thread.category]}</span><h1>{thread.title}</h1></div></header>
       <div className="line community-meta"><strong>{thread.username}</strong><CommunityTime date={thread.created_at} />

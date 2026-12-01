@@ -5,6 +5,7 @@ import { denied, HttpError, missing, quota } from './http';
 import type { Viewer } from './security';
 import { canDelete, canEdit, canModerate, canReply, canStartThread, checkedBody, communityQuota, mentionNames, notificationRecipients, replyShape, uuid } from './community-policy';
 import { categoryKeys, type Category } from './community-categories';
+import { pageWindow, type PageSize } from './pagination';
 
 export type Ref = 'comment' | 'thread' | 'post';
 export type Entry = { id: string; parent_id: string | null; user_id: string; username: string; body: string;
@@ -127,37 +128,41 @@ export async function mutateCommunity(sessionUser: Viewer, payload: unknown) {
   });
 }
 
-export async function listDiscussion(type: 'comment' | 'post', scopeId: string, page: number, oldest: boolean, root?: string, target?: string) {
+export async function listDiscussion(type: 'comment' | 'post', scopeId: string, page: number, size: PageSize, oldest: boolean, root?: string, target?: string) {
   const { table, scopeColumn, extra } = discussion[type];
   const direction = oldest ? 'ASC' : 'DESC';
-  const size = root ? 20 : 10;
   const fields = `entry.*, users.username${extra}`;
-  const { rows: items } = await db.query<Entry>(`SELECT ${fields} FROM ${table} entry JOIN users ON users.id=entry.user_id
+  const rootFilter = `FROM ${table} entry JOIN users ON users.id=entry.user_id
     WHERE entry.${scopeColumn}=$1 AND entry.parent_id IS NULL AND ($2::uuid IS NULL OR entry.id=$2)
-    AND (entry.deleted_at IS NULL OR EXISTS (SELECT 1 FROM ${table} child WHERE child.${scopeColumn}=$1 AND child.parent_id=entry.id AND child.deleted_at IS NULL))
+    AND (entry.deleted_at IS NULL OR EXISTS (SELECT 1 FROM ${table} child WHERE child.${scopeColumn}=$1 AND child.parent_id=entry.id AND child.deleted_at IS NULL))`;
+  const { rows: [count] } = await db.query<{ total: number }>(root ? `SELECT count(*)::int AS total FROM ${table}
+    WHERE ${scopeColumn}=$1 AND parent_id=$2 AND deleted_at IS NULL` : `SELECT count(*)::int AS total ${rootFilter}`, [scopeId, root ?? null]);
+  const window = pageWindow(count.total, page, size);
+  const { rows: roots } = await db.query<Entry>(`SELECT ${fields} ${rootFilter}
     ORDER BY entry.created_at ${direction}, entry.id ${direction} LIMIT $3 OFFSET $4`,
-  [scopeId, root ?? null, root ? 1 : size + 1, root ? 0 : (page - 1) * size]);
-  const roots = items.slice(0, size);
+  [scopeId, root ?? null, root ? 1 : window.limit, root ? 0 : window.offset]);
   const { rows: replies } = await db.query<Entry>(`SELECT child.* FROM unnest($1::uuid[]) AS roots(root_id)
     CROSS JOIN LATERAL (SELECT ${fields} FROM ${table} entry JOIN users ON users.id=entry.user_id
       WHERE entry.${scopeColumn}=$2 AND entry.parent_id=roots.root_id AND entry.deleted_at IS NULL
       ORDER BY (entry.id IS NOT DISTINCT FROM $3::uuid) DESC, entry.created_at ${direction}, entry.id ${direction} LIMIT $4 OFFSET $5) child
     ORDER BY (child.id IS NOT DISTINCT FROM $3::uuid) DESC, child.created_at ${direction}, child.id ${direction}`,
-  [roots.map(entry => entry.id), scopeId, target ?? null, root ? size + 1 : 6, root ? (page - 1) * size : 0]);
-  return { more: root ? replies.length > size : items.length > size, groups: roots.map(entry => {
+  [roots.map(entry => entry.id), scopeId, target ?? null, root ? window.limit : 6, root ? window.offset : 0]);
+  return { window, groups: roots.map(entry => {
     const children = replies.filter(reply => reply.parent_id === entry.id);
-    const limit = root ? size : 5;
-    return { entry, replies: children.slice(0, limit), more: children.length > limit };
+    return { entry, replies: root ? children : children.slice(0, 5), more: !root && children.length > 5 };
   }) };
 }
 
-export async function listThreads(category: Category | undefined, search: string, page: number) {
+export async function listThreads(category: Category | undefined, search: string, page: number, size: PageSize) {
+  const filter = `FROM forum_threads t JOIN users u ON u.id=t.user_id WHERE t.deleted_at IS NULL
+    AND ($1::text IS NULL OR t.category=$1) AND strpos(lower(t.title),lower($2))>0`;
+  const params = [category ?? null, search];
+  const { rows: [count] } = await db.query<{ total: number }>(`SELECT count(*)::int AS total ${filter}`, params);
+  const window = pageWindow(count.total, page, size);
   const { rows } = await db.query<Thread>(`SELECT t.id,t.title,t.category,t.user_id,t.pinned,t.locked,t.last_activity_at,u.username,
     (SELECT count(*)::int FROM forum_posts p WHERE p.thread_id=t.id AND p.deleted_at IS NULL) AS replies
-    FROM forum_threads t JOIN users u ON u.id=t.user_id WHERE t.deleted_at IS NULL
-      AND ($1::text IS NULL OR t.category=$1) AND strpos(lower(t.title),lower($2))>0
-    ORDER BY t.pinned DESC,t.last_activity_at DESC,t.id DESC LIMIT 21 OFFSET $3`, [category ?? null, search, (page - 1) * 20]);
-  return rows;
+    ${filter} ORDER BY t.pinned DESC,t.last_activity_at DESC,t.id DESC LIMIT $3 OFFSET $4`, [...params, window.limit, window.offset]);
+  return { rows, window };
 }
 
 export async function getThread(id: string) {
@@ -171,7 +176,9 @@ export async function unreadCount(userId: string) {
   return rows[0].count;
 }
 
-export async function listNotifications(userId: string, page: number) {
+export async function listNotifications(userId: string, page: number, size: PageSize) {
+  const { rows: [count] } = await db.query<{ total: number }>('SELECT count(*)::int AS total FROM notifications WHERE user_id=$1', [userId]);
+  const window = pageWindow(count.total, page, size);
   const { rows } = await db.query<{ id: string; username: string; read_at: Date | null; created_at: Date; kind: 'mention' | 'reply';
     ref_type: Ref; ref: string; slug: string | null; root: string | null; thread_id: string | null }>(`SELECT n.*,u.username,
     p.slug,coalesce(c.parent_id,c.id,fp.parent_id,fp.id) AS root,t.id AS thread_id
@@ -180,6 +187,12 @@ export async function listNotifications(userId: string, page: number) {
     LEFT JOIN problems p ON p.id=c.problem_id AND EXISTS (SELECT 1 FROM problem_versions WHERE problem_id=p.id AND status='published')
     LEFT JOIN forum_posts fp ON n.ref_type='post' AND n.ref=fp.id AND fp.deleted_at IS NULL
     LEFT JOIN forum_threads t ON t.id=CASE WHEN n.ref_type='thread' THEN n.ref ELSE fp.thread_id END AND t.deleted_at IS NULL
-    WHERE n.user_id=$1 ORDER BY n.created_at DESC,n.id DESC LIMIT 21 OFFSET $2`, [userId, (page - 1) * 20]);
-  return rows;
+    WHERE n.user_id=$1 ORDER BY n.created_at DESC,n.id DESC LIMIT $2 OFFSET $3`, [userId, window.limit, window.offset]);
+  return { rows, window };
+}
+
+export async function examGuide() {
+  const { rows: [thread] } = await db.query<{ id: string }>(`SELECT id FROM forum_threads
+    WHERE category='exam-prep' AND pinned AND deleted_at IS NULL AND seed_key LIKE 'exam-guide-%' ORDER BY seed_key LIMIT 1`);
+  return thread ? `/forum/${thread.id}` : '/forum?category=exam-prep';
 }

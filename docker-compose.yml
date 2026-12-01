@@ -30,7 +30,10 @@ services:
     command: [sh, -c, 'node db/migrate.mjs && node scripts/load-problems.mjs && node scripts/seed-forum.mjs']
 
   web:
-    build: ./web
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_APP_VERSION: ${NEXT_PUBLIC_APP_VERSION:-dev}
     depends_on:
       migrate:
         condition: service_completed_successfully

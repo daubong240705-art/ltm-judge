@@ -24,7 +24,7 @@ Xem [kế hoạch phát triển](docs/PLAN.md) để biết phạm vi và tiêu 
 ## Chạy môi trường phát triển bằng Compose
 
 1. Sao chép `.env.example` thành `.env`; cập nhật mật khẩu PostgreSQL và `DATABASE_URL`, tạo `SESSION_SECRET` và `EXAM_SERVER_TOKEN` ngẫu nhiên và khác nhau. Không commit `.env`.
-2. Nếu nâng cấp, **dừng worker cũ và sao lưu DB trước**: migration `003_exam_server.sql` xóa vĩnh viễn bản nháp, mã nguồn và lịch sử chấm mã cũ. Chạy `docker compose up --build --remove-orphans`; Compose migrate và nạp đề trước khi web khởi động.
+2. Nếu nâng cấp, **dừng worker cũ và sao lưu DB trước**: migration `003_exam_server.sql` xóa vĩnh viễn bản nháp, mã nguồn và lịch sử chấm mã cũ. Chạy `node scripts/compose-up.mjs` (thêm `-d` để chạy nền); Compose migrate và nạp đề trước khi web khởi động. Script truyền mã commit ngắn vào bản build nếu có Git; cũng có thể đặt `NEXT_PUBLIC_APP_VERSION` khi chạy Compose trực tiếp.
 3. Mở `http://localhost:3000` (đồng bộ `APP_ORIGIN` và `WEB_PORT` nếu đổi cổng). Đăng ký tài khoản đầu tiên với MSV trong môi trường riêng tư; tài khoản này là admin nếu không đặt `ADMIN_USERNAME`.
 4. Chọn bài trong danh sách, rồi sao chép mã câu hỏi và địa chỉ Exam Server từ trang đề. Dùng MSV trong Hồ sơ. Với UDP, định danh bắt đầu bằng dấu `;`. Với RMI/SOAP, truyền MSV và mã câu hỏi thành hai tham số riêng. Xem kết quả trong **Lịch sử giao tiếp** của đề; lịch sử tự làm mới mỗi 5 giây khi tab hiển thị.
 
