@@ -3891,11 +3891,10 @@
     "difficulty": "medium",
     "has_reference_solution": "RMI/B21DCCN319/BoBaPytago.java",
     "issues": [
-      "Ví dụ N=20 bỏ sót các bộ không nguyên thủy."
+      "Ví dụ N=20 trong nguồn chỉ minh họa các bộ nguyên thủy; yêu cầu tính tất cả các bộ."
     ],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Ví dụ N=20 bỏ sót các bộ không nguyên thủy."
+    "status": "published"
   },
   {
     "id": "rmi-rmicharacterservice-xu-ly-xau-ky-tu",
@@ -4172,8 +4171,7 @@
     "has_reference_solution": "RMI/B21DCCN564/HoanViTiepTheo.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmicharacterservice-dem-so-lan-xuat-hien-1",
@@ -4740,8 +4738,7 @@
     "has_reference_solution": "RMI/B21DCCN012/DoiTien.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmicharacterservice-dem-so-lan-xuat-hien-2",
@@ -5023,8 +5020,7 @@
     "has_reference_solution": "RMI/B21DCCN015/LietKeSoNguyenTo.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmicharacterservice-chuyen-doi-la-ma-thap-phan",
@@ -5212,8 +5208,7 @@
     "has_reference_solution": "RMI/B21DCCN016/PhuongSai.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmidataservice-liet-ke-so-doi-xung",
@@ -5262,7 +5257,7 @@
         "dir": "close"
       }
     ],
-    "task": "Liệt kê số đối xứng trong [N,K].",
+    "task": "Liệt kê số đối xứng trong [N,K).",
     "examples": [],
     "knowledge": [
       "RMI",
@@ -5274,8 +5269,7 @@
       "Kiểu mang hai cận là String theo mã tham khảo."
     ],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Kiểu mang hai cận là String theo mã tham khảo."
+    "status": "published"
   },
   {
     "id": "rmi-rmicharacterservice-ma-hoa-vigenere",
@@ -5489,8 +5483,7 @@
     "has_reference_solution": "RMI/B21DCCN022/PhanTichTSNT.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmicharacterservice-ma-hoa-caesar-1",
@@ -5697,8 +5690,7 @@
     "has_reference_solution": "RMI/B21DCCN028/LietKeSoCP.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-ma-hoa-caesar-2",
@@ -6395,8 +6387,7 @@
       "Chú thích sửa yêu cầu gửi chuỗi thành List<List<Integer>>."
     ],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Chú thích sửa yêu cầu gửi chuỗi thành List<List<Integer>>."
+    "status": "published"
   },
   {
     "id": "rmi-rmicharacterservice-ma-hoa-url",
@@ -9075,7 +9066,9 @@
   {
     "id": "rmi-data-jnp-1921",
     "title": "Vị trí các đỉnh cục bộ",
-    "qcodes": [],
+    "qcodes": [
+      "yXDW6AQR"
+    ],
     "sources": [
       {
         "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
@@ -9093,18 +9086,51 @@
     "protocol": "RMI",
     "variant": "rmi-data",
     "port": 1099,
-    "service": null,
+    "service": "RMIDataService",
     "model": null,
-    "flow": [],
+    "flow": [
+      {
+        "dir": "S->C",
+        "type": "rpc-return",
+        "name": "input",
+        "method": "requestData",
+        "args": [
+          "studentCode",
+          "qCode"
+        ],
+        "javaType": "int[]",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "C->S",
+        "type": "rpc-submit",
+        "name": "result",
+        "method": "submitData",
+        "args": [
+          "studentCode",
+          "qCode",
+          "result"
+        ],
+        "javaType": "List<Integer>",
+        "declaredType": "Object"
+      },
+      {
+        "dir": "close"
+      }
+    ],
     "task": "Vị trí các đỉnh cục bộ",
-    "examples": [],
+    "examples": [
+      {
+        "input": "[3,8,5,10,7]",
+        "output": "[2,4]"
+      }
+    ],
     "knowledge": [],
     "difficulty": "hard",
     "has_reference_solution": null,
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Chưa có bộ chấm được kiểm chứng qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-data-jnp-1922",

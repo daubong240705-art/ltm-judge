@@ -81,7 +81,7 @@ final class ExamServer implements AutoCloseable {
     void start() throws Exception {
         Map<Integer,Set<String>> tcp = new TreeMap<>();
         Set<Integer> udp = new TreeSet<>();
-        List<Problem> rmi = new ArrayList<>(), soap = new ArrayList<>();
+        Map<Integer,List<Problem>> rmi = new TreeMap<>(), soap = new TreeMap<>();
         for (Object item : list(api.catalog())) {
             var row = obj(item);
             var registry = Registry.find(str(row.get("slug")), Integer.toString(integer(row.get("version"))));
@@ -95,13 +95,13 @@ final class ExamServer implements AutoCloseable {
             if (registry.variant().startsWith("tcp-")) {
                 tcp.computeIfAbsent(registry.port(), key -> new TreeSet<>()).add(flow.steps().getFirst().type());
             } else if (registry.variant().startsWith("udp-")) udp.add(registry.port());
-            else if (registry.variant().startsWith("rmi-")) rmi.add(problem);
-            else soap.add(problem);
+            else if (registry.variant().startsWith("rmi-")) rmi.computeIfAbsent(registry.port(), key -> new ArrayList<>()).add(problem);
+            else soap.computeIfAbsent(registry.port(), key -> new ArrayList<>()).add(problem);
         }
         ExamRpc.configure(config.host(), catalog.values());
         var rpc = new ExamRpc(this);
-        if (!rmi.isEmpty()) listeners.add(rpc.openRmi(rmi));
-        if (!soap.isEmpty()) listeners.add(rpc.openSoap(soap));
+        for (var entry : rmi.entrySet()) listeners.add(rpc.openRmi(entry.getKey(), entry.getValue()));
+        for (var entry : soap.entrySet()) listeners.add(rpc.openSoap(entry.getKey(), entry.getValue()));
         for (var entry : tcp.entrySet()) {
             var listener = new ServerSocket();
             listeners.add(listener);
@@ -115,8 +115,9 @@ final class ExamServer implements AutoCloseable {
             workers.submit(() -> datagrams(listener, port));
         }
         var tcpPorts = new TreeSet<>(tcp.keySet());
-        if (!rmi.isEmpty()) tcpPorts.addAll(List.of(1099, 1100));
-        if (!soap.isEmpty()) tcpPorts.add(8080);
+        tcpPorts.addAll(rmi.keySet());
+        for (int port : rmi.keySet()) tcpPorts.add(RmiServer.exportPort(port));
+        tcpPorts.addAll(soap.keySet());
         System.out.printf("Máy chủ luyện thi sẵn sàng: %d đề; TCP %s; UDP %s%n", catalog.size(), tcpPorts, udp);
     }
 

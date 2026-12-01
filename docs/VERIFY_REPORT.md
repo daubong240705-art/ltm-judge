@@ -63,11 +63,11 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | udp-2207-phan-tu-lon-nhat-cua-day-con | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | udp-2207-sap-xep-theo-vi-tri-ban-dau | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | udp-2208-tong-hai-so-nhi-phan | udp-text | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmidataservice-bo-ba-so-pytago | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Ví dụ N=20 bỏ sót các bộ không nguyên thủy. |
+| rmi-rmidataservice-bo-ba-so-pytago | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-xu-ly-xau-ky-tu | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmibyteservice-phan-tu-xuat-hien-nhieu-lan-nhat | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmiobjectservice-san-pham-1 | rmi-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmidataservice-hoan-vi-ke-tiep | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmidataservice-hoan-vi-ke-tiep | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-dem-so-lan-xuat-hien-1 | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-phan-tu-xuat-hien-it-lan-nhat | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmiobjectservice-san-pham-2 | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Phần gửi gọi nhầm Product; lớp được định nghĩa là ProductX. |
@@ -75,21 +75,21 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | rmi-rmicharacterservice-phep-xor-1 | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Ví dụ A;HELLO → IFMMN không tương ứng với XOR ký tự ASCII A. |
 | rmi-rmibyteservice-chuyen-doi-he-bat-phan | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-1 | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Đề viết “số chữ số của pageCount” nhưng ví dụ dùng giá trị 345; quy tắc đếm chữ của tiêu đề cần đối chiếu log. |
-| rmi-rmidataservice-doi-tien | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmidataservice-doi-tien | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-dem-so-lan-xuat-hien-2 | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmibyteservice-phep-xor-2 | rmi-byte | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-2 | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
-| rmi-rmidataservice-liet-ke-so-nguyen-to | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmidataservice-liet-ke-so-nguyen-to | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-chuyen-doi-la-ma-thap-phan | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmibyteservice-giai-ma | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmidataservice-phuong-sai-do-lech-chuan | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
-| rmi-rmidataservice-liet-ke-so-doi-xung | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Kiểu mang hai cận là String theo mã tham khảo. |
+| rmi-rmidataservice-phuong-sai-do-lech-chuan | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
+| rmi-rmidataservice-liet-ke-so-doi-xung | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-ma-hoa-vigenere | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmiobjectservice-bai-toan-quan-ly-he-thong-thuong-mai-dien-tu | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
-| rmi-rmidataservice-phan-tich-ra-thua-so-nguyen-to | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmidataservice-phan-tich-ra-thua-so-nguyen-to | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-ma-hoa-caesar-1 | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Tên nói mã hóa, bước xử lý yêu cầu giải mã. |
 | rmi-rmiobjectservice-bai-toan-quan-ly-sinh-vien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
-| rmi-rmidataservice-liet-ke-so-chinh-phuong | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmidataservice-liet-ke-so-chinh-phuong | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-ma-hoa-caesar-2 | rmi-byte | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmibyteservice-sap-xep-chan-le | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-ma-hoa-base64 | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
@@ -99,7 +99,7 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | rmi-rmibyteservice-nen-rle | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmiobjectservice-bai-toan-quan-ly-nhan-vien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmiobjectservice-quan-ly-ve-su-kien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
-| rmi-rmidataservice-sinh-to-hop | rmi-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Chú thích sửa yêu cầu gửi chuỗi thành List<List<Integer>>. |
+| rmi-rmidataservice-sinh-to-hop | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-ma-hoa-url | rmi-character | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmibyteservice-phan-tu-lon-thu-k | rmi-byte | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. “Vị trí của K” diễn giải là vị trí phần tử được chọn, không phải byte chứa tham số K. |
 | ws-dataservice-phan-tich-ra-thua-so-nguyen-to | ws-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
@@ -132,11 +132,11 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | ws-objectservice-bai-toan-quan-ly-nhan-vien-2 | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Cần xác nhận hai đầu mút có được tính không. |
 | ws-dataservice-sap-xep-chan-le | ws-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | ws-productservice-san-pham-khuyen-mai | ws-object | draft | N?m ngo?i ph?m vi: ph?i h?p WS v?i UDP. Đề không có qCode, kiểu trường Product và tên operation Order/order cần đối chiếu WSDL; không suy ra lớp từ TCP/UDP. |
-| ws-data-jnp-1411 | ws-data | draft | Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-dataservice-tong-cac-so-trong-mang` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
-| ws-character-jnp-1422 | ws-character | draft | Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-characterservice-xoay-vong-ky-tu` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
-| ws-character-jnp-1428 | ws-character | draft | Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-characterservice-nhom-cac-tu-theo-cung-so-nguyen-am` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
-| ws-object-jnp-1433 | ws-object | draft | Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-objectservice-bai-toan-quan-ly-nhan-vien` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
-| ws-object-jnp-1439 | ws-object | draft | Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-objectservice-bai-toan-quan-ly-khach-hang-theo-dia-diem` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
+| ws-data-jnp-1411 | ws-data | draft | Ngoài phạm vi 12b (`rmi-data`); chưa có bộ chấm WS ở cổng 2221. Gần `ws-dataservice-tong-cac-so-trong-mang` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
+| ws-character-jnp-1422 | ws-character | draft | Ngoài phạm vi 12b (`rmi-data`); chưa có bộ chấm WS ở cổng 2221. Gần `ws-characterservice-xoay-vong-ky-tu` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
+| ws-character-jnp-1428 | ws-character | draft | Ngoài phạm vi 12b (`rmi-data`); chưa có bộ chấm WS ở cổng 2221. Gần `ws-characterservice-nhom-cac-tu-theo-cung-so-nguyen-am` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
+| ws-object-jnp-1433 | ws-object | draft | Ngoài phạm vi 12b (`rmi-data`); chưa có bộ chấm WS ở cổng 2221. Gần `ws-objectservice-bai-toan-quan-ly-nhan-vien` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
+| ws-object-jnp-1439 | ws-object | draft | Ngoài phạm vi 12b (`rmi-data`); chưa có bộ chấm WS ở cổng 2221. Gần `ws-objectservice-bai-toan-quan-ly-khach-hang-theo-dia-diem` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
 | tcp-byte-jnp-1511 | tcp-byte | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 | tcp-data-jnp-1521 | tcp-data | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 | tcp-data-jnp-1522 | tcp-data | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
@@ -150,7 +150,7 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | tcp-char-jnp-1832 | tcp-char | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 | tcp-object-jnp-1841 | tcp-object | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 | tcp-object-jnp-1842 | tcp-object | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
-| rmi-data-jnp-1921 | rmi-data | draft | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
+| rmi-data-jnp-1921 | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-data-jnp-1922 | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-object-jnp-1941 | rmi-object | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-char-jnp-600 | tcp-char | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
@@ -159,7 +159,17 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | tcp-data-jnp-800 | tcp-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | tcp-object-jnp-917 | tcp-object | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 | tcp-object-jnp-918 | tcp-object | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
-| ws-data-jnp-961 | ws-data | draft | Cổng 2221 ngoài danh sách cổng Exam Server được phép mở. Gần `ws-dataservice-tim-so-lon-nhat` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
+| ws-data-jnp-961 | ws-data | draft | Ngoài phạm vi 12b (`rmi-data`); chưa có bộ chấm WS ở cổng 2221. Gần `ws-dataservice-tim-so-lon-nhat` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
 | tcp-data-jnp-988 | tcp-data | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 
-**T?ng:** 75 published, 0 verified, 82 draft.
+**Tổng:** 85 published, 0 verified, 72 draft.
+
+## Giai đoạn 12b — RMI Data
+
+- Thêm 10 đề ở cổng 1099, không còn đề `rmi-data` chưa có thư mục xuất bản. Hai đề đã xuất bản trước lượt này không đổi phạm vi.
+- GIẢ ĐỊNH: Bộ ba Pytago bao gồm cả các bộ nhân bội, không yêu cầu thứ tự giữa các bộ; số chính phương không tính 0 theo ví dụ. Đề số đối xứng dùng chuỗi `N; K`, với cận trên loại trừ theo đề gốc. Q1921 dùng `int[]`, kiểm thử mảng từ hai phần tử trở lên.
+- Catalog quyết định cổng RPC; cổng SOAP cũng được dùng trong URL công bố trong WSDL. Trong inventory, chỉ các đề WS ngoài lượt này dùng 2221; lượt này không đổi cổng của bất kỳ đề `rmi-data` nào, không sửa Compose.
+- Kiểm tra bổ sung: `node scripts/load-problems.mjs --check` báo `Metadata không hợp lệ: rmi-data-jnp-1922`. Đây là đề đã published trước lượt này và metadata hiện có `qcodes: []`; không sửa ngoài phạm vi.
+- `java judge/tools/SelfTest.java`: PASS 45/45; lời giải đúng đạt 130/130 test mỗi lượt. `java judge/tools/ExamServerTest.java`: 85 AC, 33 WA. Kiểm tra kết nối loopback riêng trên 2221: registry và stub RMI dùng 2221; WSDL SOAP công bố `http://localhost:2221/JNPWS/DataService?wsdl`.
+- `python scripts/check_statements.py`: 85/85 đạt. `python scripts/check_flows.py` với stdout UTF-8: 85/85 flow khớp schema.
+- Tệp thay đổi: 10 thư mục đề và 10 báo cáo tương ứng trong `docs/verify/`, `problems/_inventory.json`, `problems/_bank.json`, `docs/EXTERNAL_IMPORT.md`, báo cáo này; `judge/src/judge/{ExamRpc,ExamServer,ProblemSpec,RmiServer,RpcProblems,RpcSession,SoapServer}.java` và `judge/tools/VerifyProblems.java`.

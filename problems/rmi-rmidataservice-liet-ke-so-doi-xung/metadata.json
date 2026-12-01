@@ -1,0 +1,73 @@
+{
+  "id": "rmi-rmidataservice-liet-ke-so-doi-xung",
+  "title": "Liệt kê số đối xứng",
+  "qcodes": [
+    "t3cBY2uk"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ RMI.pdf",
+      "ref": "ĐỀ SỐ 7 [B21DCCN021] · Bài 1 · dòng 755"
+    }
+  ],
+  "protocol": "RMI",
+  "variant": "rmi-data",
+  "port": 1099,
+  "service": "RMIDataService",
+  "model": null,
+  "flow": [
+    {
+      "dir": "S->C",
+      "type": "rpc-return",
+      "name": "input",
+      "method": "requestData",
+      "args": [
+        "studentCode",
+        "qCode"
+      ],
+      "javaType": "String",
+      "declaredType": "Object"
+    },
+    {
+      "dir": "C->S",
+      "type": "rpc-submit",
+      "name": "result",
+      "method": "submitData",
+      "args": [
+        "studentCode",
+        "qCode",
+        "result"
+      ],
+      "javaType": "List<Integer>",
+      "declaredType": "Object"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Liệt kê số đối xứng trong [N,K).",
+  "examples": [],
+  "knowledge": [
+    "RMI",
+    "Data"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": "RMI/B21DCCN021/LietKeSoDoiXung.java",
+  "issues": [
+    "Kiểu mang hai cận là String theo mã tham khảo."
+  ],
+  "scope": "later",
+  "status": "published",
+  "version": 1,
+  "publishOnVerify": true,
+  "originalStatement": "[Mã câu hỏi (qCode): t3cBY2uk].  Một chương trình (tạm gọi là RMI Server) cung c ấp giao diện \ncho phép triệu gọi từ xa để xử lý dữ liệu. \nGiao diện từ xa: \npublic interface DataService extends Remote { \npublic Object requestData(String studentCode, String qCode) throws RemoteException; \npublic void submitData(String studentCode, String qCode, Object data) throws RemoteException; \n\n--- page 18 ---\nLuyện tập RMI \n_____________________________________________________________________________________________ \nTrang 17 \n \n} \nTrong đó: \n• Interface DataService được viết trong package RMI. \n• Đối tượng cài đặt giao diện từ xa DataService được đăng ký với RegistryServer với tên là: \nRMIDataService. \nYêu cầu: Viết chương trình tại máy trạm (RMI client) để thực hiện các công việc sau với dữ liệu \nnhận được từ RMI Server: \na. Triệu gọi phương thức requestData để nhận hai số nguyên dương N và K từ server, đại diện cho \nkhoảng cần kiểm tra (N ≤ số < K). \nb. Xác định tất cả các số nguyên đối xứng (Palindrome Number) trong khoảng từ N đến K. Kết quả \ntrả về là danh sách các số đối xứng thỏa mãn yêu cầu. \nVí dụ: Với N = 50 và K = 150, kết quả là [55, 66, 77, 88, 99, 101, 111, 121, 131, 141]. \nc. Triệu gọi phương thức submitData để gửi đối tượng List<Integer> danh sách các số nguyên đối \nxứng đã tìm được trở lại server. \nd. Kết thúc chương trình client.",
+  "assumptions": [
+    "GIẢ ĐỊNH: Chuỗi dạng `N; K` được xác định theo cách tách dấu chấm phẩy và khoảng trắng trong lời giải nguồn. Cận trên loại trừ theo mục a."
+  ],
+  "hints": [],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "statementMarkdown": "Viết chương trình RMI client kết nối tới registry tại cổng 1099 và tra cứu dịch vụ `RMIDataService` trong package `RMI`.\n\n**Giao diện từ xa:**\n\n```java\npackage RMI;\nimport java.rmi.*;\npublic interface DataService extends Remote {\n    public java.lang.Object requestData(String studentCode, String qCode) throws RemoteException;\n    public void submitData(String studentCode, String qCode, java.lang.Object data) throws RemoteException;\n}\n```\n\na. Gọi `requestData(studentCode, qCode)`. Nhận chuỗi `String` dạng `N; K`, trong đó `N` và `K` là số nguyên dương.\n\nb. Tìm các số đối xứng trong hệ thập phân, tính từ `N` (bao gồm) đến `K` (không bao gồm).\n\n**Ví dụ:** `50; 150` → `[55,66,77,88,99,101,111,121,131,141]`.\n\nc. Gọi `submitData(studentCode, qCode, data)`. Gửi `List<Integer>` các số đối xứng theo thứ tự tăng dần.\n\nd. Kết thúc chương trình client.\n\n> Ghi chú: Hai cận được gửi dưới dạng chuỗi, với dấu chấm phẩy ngăn cách."
+}

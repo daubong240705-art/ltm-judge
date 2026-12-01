@@ -14,6 +14,16 @@ final class RpcProblems {
             case "rmi-rmibyteservice-chuyen-doi-he-bat-phan" -> new Registry(id, "rmi-byte", 1099, new OctalSpec(), null);
             case "rmi-rmicharacterservice-dem-so-lan-xuat-hien-1" -> new Registry(id, "rmi-character", 1099, new FrequencySpec(), null);
             case "rmi-rmidataservice-phan-tu-lon-thu-k" -> new Registry(id, "rmi-data", 1099, new RankSpec(), null);
+            case "rmi-rmidataservice-bo-ba-so-pytago" -> new Registry(id, "rmi-data", 1099, new PythagoreanTriples(), null);
+            case "rmi-rmidataservice-hoan-vi-ke-tiep" -> new Registry(id, "rmi-data", 1099, new NextPermutation(), null);
+            case "rmi-rmidataservice-doi-tien" -> new Registry(id, "rmi-data", 1099, new MinimumCoins(), null);
+            case "rmi-rmidataservice-liet-ke-so-nguyen-to" -> new Registry(id, "rmi-data", 1099, new ListPrimes(), null);
+            case "rmi-rmidataservice-phuong-sai-do-lech-chuan" -> new Registry(id, "rmi-data", 1099, new PopulationVariance(), null);
+            case "rmi-rmidataservice-liet-ke-so-doi-xung" -> new Registry(id, "rmi-data", 1099, new ListPalindromes(), null);
+            case "rmi-rmidataservice-phan-tich-ra-thua-so-nguyen-to" -> new Registry(id, "rmi-data", 1099, new PrimeFactors(), null);
+            case "rmi-rmidataservice-liet-ke-so-chinh-phuong" -> new Registry(id, "rmi-data", 1099, new ListPositiveSquares(), null);
+            case "rmi-rmidataservice-sinh-to-hop" -> new Registry(id, "rmi-data", 1099, new ListCombinations(), null);
+            case "rmi-data-jnp-1921" -> new Registry(id, "rmi-data", 1099, new LocalPeakPositions(), null);
             case "rmi-data-jnp-1922" -> new Registry(id, "rmi-data", 1099, new ExternalRmiStatistics(), null);
             case "rmi-object-jnp-1941" -> new Registry(id, "rmi-object", 1099, new ExternalRmiTicket(), RMI.TicketSla.class);
             case "rmi-rmiobjectservice-san-pham-1" -> new Registry(id, "rmi-object", 1099, new RmiProductSpec(), RMI.Product.class);

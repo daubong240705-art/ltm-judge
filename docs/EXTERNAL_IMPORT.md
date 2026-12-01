@@ -4,7 +4,7 @@
 
 Đối chiếu yêu cầu xử lý, cổng, định dạng và model. Mã JNP chỉ dùng để định vị nguồn; mã trong ví dụ không phải mã định danh đề.
 Đề giống thuật toán nhưng khác cổng hoặc hợp đồng model không bị gộp. Với RMI không ghi cổng: dùng registry 1099 theo cấu hình dự án.
-Đề WS nguồn ngoài ghi cổng 2221 giữ cổng gốc và ở trạng thái nháp; không thêm listener.
+Khi nhập, các đề WS nguồn ngoài ghi cổng 2221 được giữ cổng gốc và để nháp. Cập nhật giai đoạn 12b: cổng 2221 đã mở trên router; Exam Server lấy cổng từ catalog, còn các đề WS này thuộc lượt sau.
 
 | Tệp nguồn | Mục | Kết luận | ID ngân hàng | Ghi chú khi nhập |
 |---|---|---|---|---|
@@ -40,7 +40,7 @@
 | `dbpshit-client/master_jnp_questions_bank.json` | `Q1842` | Mới | `tcp-object-jnp-1842` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `Q1861` | Loại | `—` | Biến thể `TCP_NIO` ngoài phạm vi. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `Q1862` | Loại | `—` | Biến thể `TCP_NIO` ngoài phạm vi. |
-| `dbpshit-client/master_jnp_questions_bank.json` | `Q1921` | Mới | `rmi-data-jnp-1921` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
+| `dbpshit-client/master_jnp_questions_bank.json` | `Q1921` | Mới | `rmi-data-jnp-1921` | Đã xuất bản ở giai đoạn 12b; qCode lấy từ `RMI_DATA1`. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `Q1922` | Mới | `rmi-data-jnp-1922` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `Q1941` | Mới | `rmi-object-jnp-1941` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
 | `dbpshit-client/master_jnp_questions_bank.json` | `Q2011` | Loại | `—` | Biến thể `REST_DATA` ngoài phạm vi. |
@@ -124,7 +124,7 @@
 | `dbpshit-client/all_jnp_public_questions.json` | `JNP-1444` | Loại | `—` | Biến thể `TCP_GZIP` ngoài phạm vi. |
 | `dbpshit-client/all_jnp_public_questions.json` | `JNP-1451` | Loại | `—` | Biến thể `TCP_NIO` ngoài phạm vi. |
 | `dbpshit-client/all_jnp_public_questions.json` | `JNP-1455` | Loại | `—` | Biến thể `TCP_NIO` ngoài phạm vi. |
-| `dbpshit-client/all_jnp_public_questions.json` | `Q1921` | Trùng | `rmi-data-jnp-1921` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
+| `dbpshit-client/all_jnp_public_questions.json` | `Q1921` | Trùng | `rmi-data-jnp-1921` | Đã xuất bản ở giai đoạn 12b; qCode lấy từ `RMI_DATA1`. |
 | `dbpshit-client/all_jnp_public_questions.json` | `Q1922` | Trùng | `rmi-data-jnp-1922` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
 | `dbpshit-client/all_jnp_public_questions.json` | `Q1941` | Trùng | `rmi-object-jnp-1941` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
 | `dbpshit-client/all_jnp_public_questions.json` | `Q2011` | Loại | `—` | Biến thể `REST_DATA` ngoài phạm vi. |
@@ -179,7 +179,7 @@
 | `nvbangg-DBPTIT/README.md` | `TCP_GZIP2` | Loại | `—` | Biến thể `TCP_GZIP` ngoài phạm vi. |
 | `nvbangg-DBPTIT/README.md` | `TCP_NIO1` | Loại | `—` | Biến thể `TCP_NIO` ngoài phạm vi. |
 | `nvbangg-DBPTIT/README.md` | `TCP_NIO2` | Loại | `—` | Biến thể `TCP_NIO` ngoài phạm vi. |
-| `nvbangg-DBPTIT/README.md` | `RMI_DATA1` | Trùng | `rmi-data-jnp-1921` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
+| `nvbangg-DBPTIT/README.md` | `RMI_DATA1` | Trùng | `rmi-data-jnp-1921` | Đã xuất bản ở giai đoạn 12b; qCode lấy từ `RMI_DATA1`. |
 | `nvbangg-DBPTIT/README.md` | `RMI_DATA2` | Trùng | `rmi-data-jnp-1922` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
 | `nvbangg-DBPTIT/README.md` | `RMI_OBJECT1` | Trùng | `rmi-object-jnp-1941` | Chưa có bộ chấm được kiểm chứng qua Exam Server. |
 | `nvbangg-DBPTIT/README.md` | `SOAP_DATA1` | Loại | `—` | Biến thể `SOAP_DATA` ngoài phạm vi. |

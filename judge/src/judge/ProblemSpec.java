@@ -14,6 +14,7 @@ public interface ProblemSpec {
     static Map<String,Object> copy(Map<String,Object> bindings) {
         Map<String,Object> copy = new HashMap<>();
         bindings.forEach((key, value) -> copy.put(key, value instanceof byte[] bytes ? bytes.clone()
+                : value instanceof int[] integers ? integers.clone()
                 : value instanceof List<?> list ? List.copyOf(list) : value));
         return Map.copyOf(copy);
     }

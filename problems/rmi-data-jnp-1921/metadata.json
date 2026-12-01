@@ -1,0 +1,81 @@
+{
+  "id": "rmi-data-jnp-1921",
+  "title": "Vị trí các đỉnh cục bộ",
+  "qcodes": [
+    "yXDW6AQR"
+  ],
+  "sources": [
+    {
+      "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+      "ref": "Q1921"
+    },
+    {
+      "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+      "ref": "Q1921"
+    },
+    {
+      "file": "sources/external/nvbangg-DBPTIT/README.md",
+      "ref": "RMI_DATA1"
+    }
+  ],
+  "protocol": "RMI",
+  "variant": "rmi-data",
+  "port": 1099,
+  "service": "RMIDataService",
+  "model": null,
+  "flow": [
+    {
+      "dir": "S->C",
+      "type": "rpc-return",
+      "name": "input",
+      "method": "requestData",
+      "args": [
+        "studentCode",
+        "qCode"
+      ],
+      "javaType": "int[]",
+      "declaredType": "Object"
+    },
+    {
+      "dir": "C->S",
+      "type": "rpc-submit",
+      "name": "result",
+      "method": "submitData",
+      "args": [
+        "studentCode",
+        "qCode",
+        "result"
+      ],
+      "javaType": "List<Integer>",
+      "declaredType": "Object"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Vị trí các đỉnh cục bộ",
+  "examples": [
+    {
+      "input": "[3,8,5,10,7]",
+      "output": "[2,4]"
+    }
+  ],
+  "knowledge": [],
+  "difficulty": "hard",
+  "has_reference_solution": null,
+  "issues": [],
+  "scope": "later",
+  "status": "published",
+  "version": 1,
+  "publishOnVerify": true,
+  "originalStatement": "<div>                                                                        \r\n      <p>Một chương trình RMI Server cung cấp giao diện DataService trong package RMI, được đăng ký với  \r\n  RegistryServer bằng tên RMIDataService.</p>                                                            \r\n      <p><strong>Giao diện từ xa:</strong></p>                                                           \r\n      <pre class=\"ql-syntax\">public interface DataService extends Remote {                               \r\n        public Object requestData(String studentCode, String qCode) throws RemoteException;              \r\n        public void submitData(String studentCode, String qCode, Object data) throws RemoteException;    \r\n    }</pre>                                                                                              \r\n      <h4>Yêu cầu</h4>                                                                                   \r\n      <p>a. Sử dụng mã sinh viên và mã câu hỏi làm tham số khi gọi RMI. Ví dụ:                           \r\n  <code>studentCode=\"B21DCCN001\"</code>, <code>qCode=\"A1B2C3D4\"</code>.</p>                              \r\n      <p>b. Triệu gọi <code>requestData(studentCode, qCode)</code> để nhận một mảng số nguyên từ server. \r\n  Ví dụ: <code>[3,8,5,10,7]</code>.</p>                                                                  \r\n      <p>c. Một phần tử là đỉnh cục bộ nếu lớn hơn phần tử liền kề bên trái và bên phải; phần tử đầu/cuối\r\n  chỉ cần lớn hơn phần tử kề duy nhất. Trả về vị trí theo chỉ số bắt đầu từ 1.</p>                       \r\n      <p>d. Triệu gọi <code>submitData(studentCode, qCode, data)</code> để gửi <code>List&lt;Integer&gt; \r\n  </code> các vị trí đỉnh cục bộ. Ví dụ: <code>[2,4]</code>.</p>                                         \r\n      <p>e. Kết thúc chương trình client.</p>                                                            \r\n    </div>",
+  "assumptions": [
+    "GIẢ ĐỊNH: Mảng số nguyên là `int[]`; các ca kiểm thử có ít nhất hai phần tử vì nguồn không định nghĩa mảng một phần tử."
+  ],
+  "hints": [],
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "statementMarkdown": "Viết chương trình RMI client kết nối tới registry tại cổng 1099 và tra cứu dịch vụ `RMIDataService` trong package `RMI`.\n\n**Giao diện từ xa:**\n\n```java\npackage RMI;\nimport java.rmi.*;\npublic interface DataService extends Remote {\n    public java.lang.Object requestData(String studentCode, String qCode) throws RemoteException;\n    public void submitData(String studentCode, String qCode, java.lang.Object data) throws RemoteException;\n}\n```\n\na. Gọi `requestData(studentCode, qCode)`. Nhận một mảng số nguyên `int[]`.\n\nb. Tìm các phần tử lớn hơn hẳn cả hai phần tử liền kề. Phần tử đầu hoặc cuối mảng chỉ cần lớn hơn phần tử liền kề duy nhất.\n\n**Ví dụ:** `[3,8,5,10,7]` → `[2,4]`.\n\nc. Gọi `submitData(studentCode, qCode, data)`. Gửi `List<Integer>` chứa vị trí các đỉnh theo thứ tự xuất hiện, đánh số từ `1`.\n\nd. Kết thúc chương trình client.\n\n> Ghi chú: Mảng có ít nhất hai phần tử."
+}

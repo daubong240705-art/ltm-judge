@@ -94,7 +94,7 @@ final class RpcSession {
                                   Path classes, Path cwd, String main, int ordinal, boolean sandbox) throws Exception {
         boolean soap = registry.variant().startsWith("ws-");
         var session = new RpcSession(registry, plan);
-        Server server = soap ? SoapServer.open(bind, session, str(plan.calls().getFirst().step().data().get("service")))
+        Server server = soap ? SoapServer.open(bind, registry.port(), session, str(plan.calls().getFirst().step().data().get("service")))
                 : RmiServer.open(bind, registry, session);
         try (server) {
             session.start = session.stepStart = System.nanoTime();
