@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ltm_judge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Cần đặt POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  web:
+    # TODO: Bổ sung Dockerfile ở giai đoạn 6.
+    build: ./web
+
+  worker:
+    # TODO: Bổ sung Dockerfile ở giai đoạn 4.
+    build: ./worker
+    volumes:
+      # Cảnh báo: Docker socket cấp quyền điều khiển Docker trên máy chủ. Chỉ worker được gắn socket này.
+      - /var/run/docker.sock:/var/run/docker.sock
+
+volumes:
+  pgdata:
