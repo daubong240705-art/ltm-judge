@@ -71,14 +71,16 @@ final class Session {
     }
 
     static Map<String,Object> run(Registry registry, Flow flow, Plan plan, Limits limits, InetAddress bind,
-                                   java.nio.file.Path classes, java.nio.file.Path cwd, String main, int ordinal) throws Exception {
+                                   java.nio.file.Path classes, java.nio.file.Path cwd, String main, int ordinal, boolean sandbox) throws Exception {
         long start = System.nanoTime();
         long end = start + TimeUnit.MILLISECONDS.toNanos(Math.min(flow.timeout(), limits.sessionMs()));
         List<Object> events = new ArrayList<>();
         String verdict = "AC", diagnostic = "OK";
         try (Wire wire = new Wire(registry, bind);
-             var child = new Submission.Child(List.of(Submission.jdk("java"), "-Xmx" + limits.heapMb() + "m", "-Dfile.encoding=UTF-8",
-                     "-classpath", classes.toString(), main), cwd)) {
+             var child = new Submission.Child(sandbox
+                     ? List.of("/usr/bin/python3", "-I", "/opt/judge/launcher.py", "client", classes.toString(), Integer.toString(limits.heapMb()), main)
+                     : List.of(Submission.jdk("java"), "-Xmx" + limits.heapMb() + "m", "-Dfile.encoding=UTF-8",
+                               "-classpath", classes.toString(), main), cwd)) {
             long acceptEnd = start + TimeUnit.MILLISECONDS.toNanos(limits.acceptMs());
             AtomicBoolean timed = new AtomicBoolean();
             Exchange current = plan.exchanges().getFirst();
@@ -97,7 +99,7 @@ final class Session {
                         groupEnd = group == null ? end : System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(group.timeout());
                     }
                     wire.deadline = Math.min(Math.min(end, groupEnd), System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(step.timeout()));
-                    if (identity && wire.datagram != null) wire.deadline = Math.min(wire.deadline, acceptEnd);
+                    if (identity && wire.isDatagram()) wire.deadline = Math.min(wire.deadline, acceptEnd);
                     wire.input.record.reset();
                     wire.sent = null;
                     Object observed = guard(wire, timed, () -> {
@@ -134,7 +136,13 @@ final class Session {
                         : !child.process.isAlive() || (!badFrame && !partial && child.process.waitFor(100, TimeUnit.MILLISECONDS));
                 if (badFrame || !timeout && partial) { verdict = "Protocol Error"; diagnostic = "FRAME"; }
                 else if (exited && child.process.exitValue() != 0) { verdict = "RE"; diagnostic = "CLIENT_EXIT"; }
-                else if (timeout && !wire.peer) { verdict = "Connection Error"; diagnostic = "NO_PEER"; }
+                else if (timeout && !wire.peer) {
+                    if (sandbox && !child.process.waitFor(Math.max(0, end - System.nanoTime()), TimeUnit.NANOSECONDS)) {
+                        verdict = "TLE"; diagnostic = "DEADLINE";
+                    } else if (sandbox && child.process.exitValue() != 0) {
+                        verdict = "RE"; diagnostic = "CLIENT_EXIT";
+                    } else { verdict = "Connection Error"; diagnostic = "NO_PEER"; }
+                }
                 else if (timeout && wire.deadline >= end) { verdict = "TLE"; diagnostic = "DEADLINE"; }
                 else if (timeout || error instanceof EOFException) { verdict = "Protocol Error"; diagnostic = timeout ? "STEP_TIMEOUT" : "EARLY_EOF"; }
                 else if (error instanceof SocketException && wire.peer && wire.socket != null) { verdict = "Connection Error"; diagnostic = "CONNECTION"; }

@@ -9,3 +9,45 @@
 - [x] Sinh test ẩn lúc chạy; kết quả ẩn không chứa payload, event hoặc log client.
 - [x] `java judge/tools/SelfTest.java` trên Windows/JDK 21: 24/24 lời giải có verdict đúng, 60/60 ca của lời giải chuẩn mỗi lượt, hai lượt cùng seed.
 - [ ] Kiểm chứng tương thích máy thi (đặc biệt biên TCP byte), chạy trên Linux và xác thực sandbox/cgroups trước khi phát hành.
+
+## Giai đoạn 4 — Sandbox và worker
+
+- [x] Có image sandbox, launcher tách UID, worker PostgreSQL/Docker CLI, schema tối thiểu, Compose và script smoke; chưa xác nhận trên Docker Linux.
+- [ ] Trong Docker Linux, lời giải chuẩn TCP và UDP kết nối đúng IP thi trên `lo` và nhận AC với `--network none`; container không mở cổng ra host.
+- [ ] Kiểm tra giới hạn CPU/thời gian, bộ nhớ, số tiến trình và dung lượng ghi: vòng lặp vô hạn nhận TLE, không còn tiến trình client sau timeout; kết nối Internet và ghi ngoài vùng được cấp đều thất bại.
+- [ ] Xác nhận UID client khác UID harness; client không đọc seed hoặc ghi kết quả của harness; thiếu cô lập thì không thực thi bài nộp.
+- [ ] Hai worker cùng xử lý hàng đợi thử nghiệm: một claim hợp lệ mỗi job; khi một worker mất lease, kết quả đến muộn bị từ chối và chỉ một summary cuối được ghi.
+
+## Giai đoạn 5 — Ngân hàng đề TCP/UDP
+
+- [ ] Mỗi đề ứng viên có nguồn đối chiếu, metadata, DSL khớp schema, generator theo seed, lời giải chuẩn, 10–20 ca và ít nhất hai lời giải sai có verdict mong đợi.
+- [ ] `scripts/verify-problems` xuất báo cáo từng đề: lời giải chuẩn AC 100% ca; tất cả lời giải sai bị bắt đúng verdict; ba lượt cùng seed cho cùng verdict và số ca qua.
+- [ ] Kiểm tra chặn Published nếu verify thất bại; báo cáo liệt kê các đề Draft/Verified/Published và lý do đề chưa công bố. Không lưu fixture ẩn cụ thể vào repo.
+
+## Giai đoạn 6 — Website làm bài
+
+- [ ] Trên `docker compose up`, đăng ký hai tài khoản; lưu MSV; lọc đề theo giao thức, độ khó, trạng thái; sửa và tải lại bản nháp Monaco nhiều file còn nguyên nội dung.
+- [ ] Qua UI, chạy thử chỉ ca public; nộp bài cho đủ ca theo chế độ chấm và quan sát AC/WA/CE, lịch sử, timeline public và trạng thái không có test khi CE.
+- [ ] Tài khoản A không đọc được nguồn, lịch sử hoặc kết quả của B qua URL/API; kiểm tra phản hồi ca ẩn không có payload, event, hex hay stdout/stderr.
+- [ ] Chụp cả dark và light, đối chiếu token với `UI_DESIGN.md`; kiểm tra mascot đổi tư thế theo verdict và không chuyển động khi hệ điều hành yêu cầu giảm chuyển động.
+
+## Giai đoạn 7 — Ôn tập, thi thử và quản trị
+
+- [ ] Mở gợi ý/lời giải theo yêu cầu; yêu thích/cần làm lại còn sau tải lại; một bài sai xuất hiện đúng nhóm thống kê lỗi.
+- [ ] Hoàn tất một kỳ thi thử từ chọn số câu tới tổng kết; API không trả gợi ý, lời giải hoặc chi tiết public trong phiên thi, từ chối bài đến muộn nhưng chấm được bài nhận trước hạn.
+- [ ] Admin import lại một nhóm đề, sửa một đề thành phiên bản mới, chấm lại một bài theo snapshot cũ; lịch sử còn thế hệ trước, thành tích không đếm lặp.
+- [ ] Tắt/bật đăng ký và khóa/mở một user; kiểm tra server thực thi các thay đổi. Xuất dữ liệu quản trị đã lọc, không có nguồn người khác hoặc bí mật.
+- [ ] Với hai tài khoản, bảng xếp hạng chỉ trả tên đăng nhập, số bài AC và điểm; lượt chạy thử và Judge Error không làm tăng điểm.
+
+## Giai đoạn 8 — Triển khai máy chủ nhà
+
+- [ ] Có `docker-compose.prod.yml`, `.env.example` không chứa bí mật và `README.md` đủ bước thiết lập; `docker compose -f docker-compose.prod.yml config --quiet` trả mã 0 với cấu hình triển khai hợp lệ.
+- [ ] Từ máy khác truy cập domain qua Cloudflare Tunnel, đăng nhập và nhận verdict cho một bài; Postgres, Docker socket và worker không mở ra ngoài.
+- [ ] `pg_dump` chạy theo lịch hằng ngày; phục hồi một bản sao vào DB thử nghiệm và kiểm tra tài khoản, đề và lịch sử mẫu còn đủ.
+- [ ] Chạy lại các kiểm tra cô lập giai đoạn 4 trên máy chủ đích trước khi cho người ngoài dùng.
+
+## Giai đoạn 9 — RMI và Web Service (WS)
+
+- [ ] Chạy ít nhất một đề RMI và một đề SOAP từ nguồn: client tham khảo kết nối thật tới RMI registry/interface tương thích hoặc SOAP service theo WSDL tương thích `vn.medianews`, không gọi máy thi thật.
+- [ ] Với mỗi đề ứng viên, đạt cùng cổng kiểm chứng như giai đoạn 5: 10–20 ca, lời giải chuẩn AC 100%, ít nhất hai lời giải sai bị bắt, ba lượt cùng seed cho cùng verdict và số ca qua.
+- [ ] Chỉ publish đề đã verify; kiểm tra trên sandbox rằng giao tiếp chỉ diễn ra nội bộ và API không trả dữ liệu ca ẩn cho cả hai giao thức.

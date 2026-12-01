@@ -1,0 +1,12 @@
+**
+!judge/
+!judge/src/
+!judge/src/**
+!judge/tools/
+!judge/tools/Build.java
+!judge/sandbox/
+!judge/sandbox/entrypoint.sh
+!judge/sandbox/launcher.py
+!problems/
+!problems/**
+problems/**/solutions/

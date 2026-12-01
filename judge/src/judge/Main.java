@@ -19,7 +19,7 @@ public final class Main {
         try {
             for (int index = 0; index < args.length; index += 2) {
                 require(Set.of("--submission-dir", "--problem-id", "--problem-version", "--mode", "--seed-file",
-                        "--context-file", "--bind", "--output").contains(args[index]));
+                        "--context-file", "--bind", "--output", "--sandbox-launch").contains(args[index]));
                 require(options.put(args[index], args[index + 1]) == null);
             }
             Path output = Path.of(options.get("--output")).toAbsolutePath().normalize();
@@ -58,7 +58,8 @@ public final class Main {
             String bindValue = options.getOrDefault("--bind", "127.0.0.1");
             require(bindValue.matches("[0-9]{1,3}(\\.[0-9]{1,3}){3}"));
             InetAddress bind = InetAddress.getByName(bindValue);
-            require(!bind.isAnyLocalAddress() && !bind.isMulticastAddress());
+            boolean sandbox = "true".equals(options.get("--sandbox-launch"));
+            require((sandbox || !bind.isAnyLocalAddress()) && !bind.isMulticastAddress());
 
             boolean submit = mode.equals("submit");
             Random publicRandom = new Random(PUBLIC_SEED);
@@ -84,8 +85,9 @@ public final class Main {
             Path directory = Path.of(options.get("--submission-dir")).toRealPath();
             Path outputDir = Path.of(options.get("--output")).toAbsolutePath().normalize().getParent().toRealPath();
             require(!outputDir.startsWith(directory));
-            Path classes = Files.createTempDirectory(outputDir, "classes-");
+            Path classes = sandbox ? Files.createTempDirectory("classes-") : Files.createTempDirectory(outputDir, "classes-");
             try {
+                if (sandbox) Files.setPosixFilePermissions(classes, java.nio.file.attribute.PosixFilePermissions.fromString("rwxr-xr-x"));
                 diagnostic = "COMPILE";
                 var compiled = Submission.compile(directory, classes, limits.compileMs());
                 compile = compiled.result();
@@ -93,7 +95,7 @@ public final class Main {
                 if (verdict.equals("AC")) {
                     diagnostic = "OK";
                     for (Session.Plan plan : plans) {
-                        Map<String,Object> test = Session.run(registry, flow, plan, limits, bind, classes, directory, compiled.main(), tests.size() + 1);
+                        Map<String,Object> test = Session.run(registry, flow, plan, limits, bind, classes, directory, compiled.main(), tests.size() + 1, sandbox);
                         tests.add(test);
                         verdict = str(test.get("verdict"));
                         if (!verdict.equals("AC")) { diagnostic = str(test.get("diagnosticCode")); break; }
@@ -102,7 +104,7 @@ public final class Main {
                 }
             } finally { deleteTree(classes); }
         } catch (Exception error) {
-            if (verdict.equals("AC")) diagnostic = "RUNNER";
+            if (verdict.equals("AC")) diagnostic = error instanceof BindException ? "BIND" : "RUNNER";
             verdict = "Judge Error";
         }
         long duration = elapsed(start);

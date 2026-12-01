@@ -6,17 +6,48 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Cần đặt POSTGRES_PASSWORD}
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./worker/schema.sql:/docker-entrypoint-initdb.d/01-worker.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U postgres -d ltm_judge]
+      interval: 2s
+      timeout: 3s
+      retries: 15
 
   web:
     # TODO: Bổ sung Dockerfile ở giai đoạn 6.
+    profiles: [web]
     build: ./web
 
   worker:
-    # TODO: Bổ sung Dockerfile ở giai đoạn 4.
     build: ./worker
+    depends_on:
+      db:
+        condition: service_healthy
+    stop_grace_period: ${WORKER_STOP_GRACE_PERIOD:-120s}
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-}
+      HIDDEN_TEST_SEED: ${HIDDEN_TEST_SEED:-}
+      EXAM_IPS: ${EXAM_IPS:-203.162.10.109,36.50.135.242}
+      SANDBOX_IMAGE: ${SANDBOX_IMAGE:-ltm-judge-sandbox:local}
+      SANDBOX_TIMEOUT_MS: ${SANDBOX_TIMEOUT_MS:-90000}
+      SANDBOX_MEMORY_MB: ${SANDBOX_MEMORY_MB:-512}
+      SANDBOX_CPUS: ${SANDBOX_CPUS:-1}
+      SANDBOX_PIDS: ${SANDBOX_PIDS:-256}
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
+      WORKER_SPOOL_VOLUME: ${WORKER_SPOOL_VOLUME:-ltm-judge-worker-spool}
     volumes:
       # Cảnh báo: Docker socket cấp quyền điều khiển Docker trên máy chủ. Chỉ worker được gắn socket này.
       - /var/run/docker.sock:/var/run/docker.sock
+      - worker-spool:/spool
+
+  sandbox:
+    profiles: [sandbox-build]
+    image: ${SANDBOX_IMAGE:-ltm-judge-sandbox:local}
+    build:
+      context: .
+      dockerfile: judge/sandbox/Dockerfile
 
 volumes:
   pgdata:
+  worker-spool:
+    name: ${WORKER_SPOOL_VOLUME:-ltm-judge-worker-spool}

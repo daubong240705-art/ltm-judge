@@ -82,7 +82,7 @@
         {"if": {"properties": {"type": {"const": "udpText"}}}, "then": {"required": ["requestId"], "properties": {"requestId": {"required": ["delimiter"]}}}},
         {"if": {"properties": {"type": {"enum": ["bytes", "utf", "line", "udpText"]}}}, "else": {"not": {"required": ["layout"]}}},
         {"if": {"properties": {"type": {"enum": ["udpText", "udpObject"]}}}, "else": {"not": {"required": ["requestId"]}}},
-        {"if": {"properties": {"op": {"const": "send"}}}, "then": {"properties": {"requestId": {"properties": {"mode": {"const": "capture"}}}}}, "else": {"properties": {"requestId": {"properties": {"mode": {"const": "echo"}}}}}
+        {"if": {"properties": {"op": {"const": "send"}}}, "then": {"properties": {"requestId": {"properties": {"mode": {"const": "capture"}}}}}, "else": {"properties": {"requestId": {"properties": {"mode": {"const": "echo"}}}}}}
       ]
     },
     "repeat": {

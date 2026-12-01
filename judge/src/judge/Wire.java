@@ -3,6 +3,7 @@ package judge;
 import java.io.*;
 import java.net.*;
 import java.nio.*;
+import java.nio.channels.*;
 import java.nio.charset.*;
 import java.util.*;
 import static judge.Flow.*;
@@ -14,6 +15,8 @@ final class Wire implements Closeable {
     final Registry registry;
     final ServerSocket listener;
     final DatagramSocket datagram;
+    final Selector aliasSelector;
+    final List<DatagramChannel> aliases = new ArrayList<>();
     final PacketInput input = new PacketInput();
     final Map<String,byte[]> ids = new HashMap<>();
     volatile Socket socket;
@@ -21,6 +24,7 @@ final class Wire implements Closeable {
     volatile boolean peer;
     volatile long deadline;
     SocketAddress address;
+    DatagramChannel replyChannel;
     OutputStream output;
     ObjectOutputStream objectsOut;
     ObjectInputStream objectsIn;
@@ -32,14 +36,33 @@ final class Wire implements Closeable {
         InetSocketAddress endpoint = new InetSocketAddress(bind, registry.port());
         if (registry.variant().startsWith("tcp")) {
             datagram = null;
+            aliasSelector = null;
             listener = new ServerSocket();
             try { listener.setReuseAddress(true); listener.bind(endpoint); }
             catch (IOException error) { listener.close(); throw error; }
         } else {
             listener = null;
-            datagram = new DatagramSocket(endpoint);
+            if (bind.isAnyLocalAddress()) {
+                datagram = null;
+                aliasSelector = Selector.open();
+                try {
+                    for (InetAddress alias : NetworkInterface.getByName("lo").inetAddresses().toList()) {
+                        if (!(alias instanceof Inet4Address)) continue;
+                        var channel = DatagramChannel.open(StandardProtocolFamily.INET);
+                        aliases.add(channel);
+                        channel.bind(new InetSocketAddress(alias, registry.port()));
+                        channel.configureBlocking(false).register(aliasSelector, SelectionKey.OP_READ);
+                    }
+                    if (aliases.isEmpty()) throw new SocketException();
+                } catch (IOException | RuntimeException error) { close(); throw error; }
+            } else {
+                aliasSelector = null;
+                datagram = new DatagramSocket(endpoint);
+            }
         }
     }
+
+    boolean isDatagram() { return listener == null; }
 
     int remaining() throws SocketTimeoutException {
         long nanos = deadline - System.nanoTime();
@@ -128,6 +151,7 @@ final class Wire implements Closeable {
         return buffer.toByteArray();
     }
     private byte[] packet() throws IOException {
+        if (aliasSelector != null) return aliasPacket();
         byte[] buffer = new byte[DATAGRAM + 1];
         DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
         while (true) {
@@ -145,12 +169,37 @@ final class Wire implements Closeable {
             return raw;
         }
     }
+
+    private byte[] aliasPacket() throws IOException {
+        ByteBuffer buffer = ByteBuffer.allocate(DATAGRAM + 1);
+        try {
+            while (true) {
+                aliasSelector.select(remaining());
+                var ready = aliasSelector.selectedKeys().iterator();
+                while (ready.hasNext()) {
+                    var channel = (DatagramChannel) ready.next().channel();
+                    ready.remove();
+                    buffer.clear();
+                    SocketAddress sender = channel.receive(buffer);
+                    if (sender == null || address != null && (!address.equals(sender) || channel != replyChannel)) continue;
+                    peer = true;
+                    address = sender;
+                    replyChannel = channel;
+                    byte[] raw = Arrays.copyOf(buffer.array(), buffer.position());
+                    input.record.writeBytes(raw);
+                    if (raw.length > DATAGRAM) throw new Protocol();
+                    return raw;
+                }
+            }
+        } catch (ClosedSelectorException error) { throw new SocketException(); }
+    }
     void send(Step step, Object value, byte[] payload, byte[] id) throws IOException {
-        if (datagram != null) {
+        if (isDatagram()) {
             ids.put(str(obj(step.data().get("requestId")).get("key")), id);
             sent = join(id, payload);
             remaining();
-            datagram.send(new DatagramPacket(sent, sent.length, address));
+            if (replyChannel == null) datagram.send(new DatagramPacket(sent, sent.length, address));
+            else if (replyChannel.send(ByteBuffer.wrap(sent), address) != sent.length) throw new SocketException();
         } else if (objectsOut != null) {
             objectBytes.reset();
             try {
@@ -165,7 +214,7 @@ final class Wire implements Closeable {
         }
     }
     Object read(Step step, int length, boolean crlf, Object expected) throws IOException, ClassNotFoundException {
-        if (datagram != null) {
+        if (isDatagram()) {
             byte[] raw = packet();
             if (step.op().equals("expectCode")) return text(raw);
             byte[] id = ids.get(str(obj(step.data().get("requestId")).get("key")));
@@ -256,6 +305,8 @@ final class Wire implements Closeable {
     @Override public synchronized void close() {
         closed = true;
         if (datagram != null) datagram.close();
+        try { if (aliasSelector != null) aliasSelector.close(); } catch (IOException ignored) {}
+        for (DatagramChannel channel : aliases) try { channel.close(); } catch (IOException ignored) {}
         try { if (listener != null) listener.close(); } catch (IOException ignored) {}
         try { if (socket != null) socket.close(); } catch (IOException ignored) {}
     }
