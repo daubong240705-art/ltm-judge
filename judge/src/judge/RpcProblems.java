@@ -12,6 +12,9 @@ final class RpcProblems {
             case "rmi-rmibyteservice-sap-xep-chan-le" -> new Registry(id, "rmi-byte", 1099, new PartitionRmiByte(), null);
             case "rmi-rmibyteservice-nen-rle" -> new Registry(id, "rmi-byte", 1099, new CompressRmiRle(), null);
             case "rmi-rmibyteservice-chuyen-doi-he-bat-phan" -> new Registry(id, "rmi-byte", 1099, new OctalSpec(), null);
+            case "rmi-rmibyteservice-phep-xor-2" -> new Registry(id, "rmi-byte", 1099, new XorRmiByte(), null);
+            case "rmi-rmibyteservice-ma-hoa-caesar-2" -> new Registry(id, "rmi-byte", 1099, new CaesarRmiByte(), null);
+            case "rmi-rmibyteservice-phan-tu-lon-thu-k" -> new Registry(id, "rmi-byte", 1099, new KthLargestRmiByte(), null);
             case "rmi-rmicharacterservice-dem-so-lan-xuat-hien-1" -> new Registry(id, "rmi-character", 1099, new FrequencySpec(), null);
             case "rmi-rmicharacterservice-xu-ly-xau-ky-tu" -> new Registry(id, "rmi-character", 1099, new JsonParitySpec(), null);
             case "rmi-rmicharacterservice-phep-xor-1" -> new Registry(id, "rmi-character", 1099, new CharacterXorSpec(), null);

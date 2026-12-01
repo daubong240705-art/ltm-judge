@@ -4863,8 +4863,7 @@
     "has_reference_solution": "RMI/B21DCCN012/PhepXOR2.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-2",
@@ -5747,8 +5746,7 @@
     "has_reference_solution": "RMI/B21DCCN028/MaHoaCaesar2.java",
     "issues": [],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server."
+    "status": "published"
   },
   {
     "id": "rmi-rmibyteservice-sap-xep-chan-le",
@@ -6516,8 +6514,7 @@
       "“Vị trí của K” diễn giải là vị trí phần tử được chọn, không phải byte chứa tham số K."
     ],
     "scope": "later",
-    "status": "draft",
-    "draftReason": "Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. “Vị trí của K” diễn giải là vị trí phần tử được chọn, không phải byte chứa tham số K."
+    "status": "published"
   },
   {
     "id": "ws-dataservice-phan-tich-ra-thua-so-nguyen-to",

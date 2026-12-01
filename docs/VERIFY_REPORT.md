@@ -77,7 +77,7 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-1 | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Đề viết “số chữ số của pageCount” nhưng ví dụ dùng giá trị 345; quy tắc đếm chữ của tiêu đề cần đối chiếu log. |
 | rmi-rmidataservice-doi-tien | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-dem-so-lan-xuat-hien-2 | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmibyteservice-phep-xor-2 | rmi-byte | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmibyteservice-phep-xor-2 | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmiobjectservice-bai-toan-quan-ly-thu-vien-2 | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmidataservice-liet-ke-so-nguyen-to | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-chuyen-doi-la-ma-thap-phan | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
@@ -90,7 +90,7 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | rmi-rmicharacterservice-ma-hoa-caesar-1 | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmiobjectservice-bai-toan-quan-ly-sinh-vien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmidataservice-liet-ke-so-chinh-phuong | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmibyteservice-ma-hoa-caesar-2 | rmi-byte | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
+| rmi-rmibyteservice-ma-hoa-caesar-2 | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmibyteservice-sap-xep-chan-le | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-ma-hoa-base64 | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmiobjectservice-to-chuc-su-kien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Constructor đề ghi id int, nhưng danh sách thuộc tính và Java ghi String; ví dụ LCR1205 cũng không khớp quy tắc đầu/cuối của Charity Run. |
@@ -101,7 +101,7 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | rmi-rmiobjectservice-quan-ly-ve-su-kien | rmi-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | rmi-rmidataservice-sinh-to-hop | rmi-data | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | rmi-rmicharacterservice-ma-hoa-url | rmi-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
-| rmi-rmibyteservice-phan-tu-lon-thu-k | rmi-byte | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. “Vị trí của K” diễn giải là vị trí phần tử được chọn, không phải byte chứa tham số K. |
+| rmi-rmibyteservice-phan-tu-lon-thu-k | rmi-byte | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | ws-dataservice-phan-tich-ra-thua-so-nguyen-to | ws-data | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. |
 | ws-characterservice-sap-xep-chuoi-theo-so-nguyen-am | ws-character | published | Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 2 lượt cùng seed. |
 | ws-objectservice-bai-toan-quan-ly-sinh-vien | ws-object | draft | Ch?a tri?n khai v? ki?m ch?ng b? ch?m qua Exam Server. Không nêu cách xử lý đồng điểm. |
@@ -162,7 +162,7 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 | ws-data-jnp-961 | ws-data | draft | Ngoài phạm vi 12b (`rmi-data`); chưa có bộ chấm WS ở cổng 2221. Gần `ws-dataservice-tim-so-lon-nhat` nhưng khác hợp đồng giao tiếp hoặc yêu cầu xử lý. |
 | tcp-data-jnp-988 | tcp-data | draft | CHƯA CHẠY: Chưa có bộ chấm và lời giải. |
 
-**Tổng:** 94 published, 0 verified, 63 draft.
+**Tổng:** 97 published, 0 verified, 60 draft.
 
 ## Giai đoạn 12b — RMI Data
 
@@ -182,3 +182,12 @@ T?ng h?p l??t ch?y to?n b? v? c?c l??t ch?y theo l? sau ??. L??t to?n b? ban ??u
 - `python scripts/check_statements.py`: 94/94 đạt; `python scripts/check_flows.py`: 94/94 flow khớp schema (stdout UTF-8).
 - Cổng 2221 đã được hỗ trợ theo catalog, nhưng không có đề RMI Character nào dùng cổng này. Đề WS dùng 2221 để lượt tương ứng; không sửa Compose. Không chạy trên máy chủ thi thật.
 - Tệp thay đổi: 9 thư mục đề trong `problems/`, 9 báo cáo tương ứng trong `docs/verify/`, `problems/_inventory.json`, `problems/_bank.json`, `judge/src/judge/RpcProblems.java` và báo cáo này.
+
+## Giai đoạn 12b — RMI Byte
+
+- Xuất bản Phép XOR – 2, Mã hoá Caesar – 2 và Phần tử lớn thứ K. Cả 10 đề `rmi-byte` có thư mục đã xuất bản; đề bát phân đã xuất bản trước lượt này.
+- GIẢ ĐỊNH: Caesar cộng độ dài rồi giữ 8 bit thấp như lời giải nguồn; ví dụ sai trong nguồn được tính lại thành `[77, 106, 113, 113, 116]`. Đề lớn thứ K không xếp hạng byte tham số cuối, tính cả byte trùng và trả vị trí xuất hiện đầu tiên từ 1.
+- `java judge/tools/VerifyProblems.java --only <id>`: mỗi đề mới `published`, chuẩn 10/10, hai lời giải sai nhận `Protocol Error` và `WA`. `java judge/tools/VerifyProblems.java --only rmi-byte`: `Đã xét 10 đề: {published=10}`. Lần đầu thiếu JAX-WS trong worktree; các lượt đạt dùng `JAXWS_LIB_DIR` trỏ vào thư viện sẵn có trong repo chính.
+- `python scripts/check_statements.py`: 94 đạt, 0 lỗi, 4 bỏ qua. `python scripts/check_flows.py`: 97/97 flow khớp schema.
+- CHƯA CHẠY `SelfTest` và `ExamServerTest` theo quy định chạy song song; để người kiểm tra chạy khi ghép. Không đối chiếu với máy chủ thi thật. Không có đề `rmi-byte` dùng 2221; Exam Server đã lấy cổng RPC từ catalog. Việc đưa các đề WS 2221 vào catalog và cập nhật Compose để lượt sau.
+- Tệp thay đổi: 3 thư mục đề trong `problems/`, 3 báo cáo tương ứng trong `docs/verify/`, `problems/_inventory.json`, `problems/_bank.json`, `judge/src/judge/RpcProblems.java` và báo cáo này.
