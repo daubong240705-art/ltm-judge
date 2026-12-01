@@ -3,6 +3,7 @@ import { NextRequest } from 'next/server';
 import { z } from 'zod';
 import { createSession, registrationOpen, turnstileSite } from '@/lib/account';
 import { db, transaction } from '@/lib/db';
+import { mutateCommunity } from '@/lib/community';
 import { body, denied, HttpError, json, missing, origin, quota, respond, secureCookie, sourceIp } from '@/lib/http';
 import { csrfCookie, digest, hashPassword, lookupSession, newToken, sessionName, sessionOptions, tokenPattern, validCsrf, verifyPassword } from '@/lib/security';
 
@@ -102,6 +103,7 @@ export function POST(req: NextRequest, { params }: { params: Promise<{ action: s
 
     const user = await lookupSession(db, oldToken);
     if (!user) throw denied();
+    if (action === 'community') return json({ ok: true, ...await mutateCommunity(user, await body(req, 128 * 1024)) });
     if (action === 'profile') {
       const data = parse(z.object({ studentCode: student }), await body(req), 'Mã sinh viên là bắt buộc và chỉ được gồm chữ hoặc số.');
       await db.query('UPDATE users SET student_code=$2,updated_at=now() WHERE id=$1', [user.id, data.studentCode]);

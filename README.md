@@ -30,6 +30,10 @@ Xem [kế hoạch phát triển](docs/PLAN.md) để biết phạm vi và tiêu 
 
 `node scripts/load-problems.mjs --check` cho biết đề nào có `statementMarkdown`. Sau khi bổ sung nội dung, nạp lại catalog để web đọc Markdown; đề chưa có Markdown vẫn hiển thị nội dung hiện có.
 
+Trang đề công bố có bình luận và ô **Có lời giải** để thu gọn nội dung. `/forum` có Thông báo (chỉ admin tạo chủ đề), Chuẩn bị thi, Hỏi đáp và Chia sẻ. Chuông dẫn đến `/notifications` để đọc lượt trả lời và nhắc tên; không gửi email.
+
+Compose tự nạp 5 hướng dẫn ghim khi DB đã có admin. Nếu là cài đặt mới, sau khi tạo tài khoản quản trị viên đầu tiên, chạy `docker compose run --rm migrate node scripts/seed-forum.mjs`. Có thể chạy lại an toàn; script không ghi đè chủ đề đã sửa. Khi chạy web ngoài Compose, chạy `node db/migrate.mjs` và `node scripts/seed-forum.mjs` với `DATABASE_URL` đã cấu hình.
+
 Dùng `docker compose config --quiet` với `.env` đã cấu hình để kiểm tra cú pháp. Kiểm thử Java cục bộ bằng `java judge/tools/ExamServerTest.java`; xem thêm [hướng dẫn bộ chấm](judge/README.md) và [hướng dẫn web](web/README.md).
 
 ## Kết nối từ Internet

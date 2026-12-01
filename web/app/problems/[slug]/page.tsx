@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { AttemptHistory } from '@/components/AttemptHistory';
 import { CopyButton, CopyCode } from '@/components/CopyCode';
+import { Discussion, type Search } from '@/components/Discussion';
 import { Mascot } from '@/components/Mascot';
 import { Statement } from '@/components/Statement';
 import { viewer } from '@/lib/account';
@@ -13,7 +14,7 @@ function Chip({ label, value, unavailable }: { label: string; value?: string | n
     : <span>{unavailable}</span>}</div>;
 }
 
-export default async function ProblemPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ProblemPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Search> }) {
   const { slug } = await params;
   const user = await viewer();
   if (!user) redirect('/login');
@@ -45,5 +46,9 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
       </div>
     </article>
     <AttemptHistory key={slug} slug={slug} initial={initial} />
+    {problem.status === 'published' && <section className="panel community-panel" id="discussion">
+      <header className="line"><Mascot code="BA" /><h2>Bình luận</h2></header>
+      <Discussion type="comment" scopeId={problem.problem_id} path={`/problems/${encodeURIComponent(slug)}`} search={await searchParams} user={user} />
+    </section>}
   </div>;
 }

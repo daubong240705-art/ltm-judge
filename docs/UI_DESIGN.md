@@ -9,13 +9,19 @@
 
 ## Trang đề
 
-`/problems/[slug]` dùng một cột rộng: liên kết về danh sách, tên đề, khung **Nội dung**, rồi khung **Lịch sử giao tiếp**. Không có editor, chạy thử, nộp mã nguồn, quy trình nội bộ hay giả định.
+`/problems/[slug]` dùng một cột rộng: liên kết về danh sách, tên đề, khung **Nội dung**, **Lịch sử giao tiếp** rồi **Bình luận** với đề công bố. Không có editor, chạy thử hay nộp mã nguồn.
 
 - **Nội dung:** linh thú BA nhỏ cạnh tiêu đề; chip Mã câu hỏi (8 ký tự), Exam Server (`EXAM_PUBLIC_HOST`) và Cổng nếu có. Có nút sao chép và phản hồi “Đã sao chép”. Người học chạy Java trên máy mình và dùng MSV trong Hồ sơ.
-- **Văn bản đề:** ưu tiên `statementMarkdown`; hỗ trợ đoạn văn, tiêu đề, in đậm/nghiêng, danh sách số/chữ cái/gạch đầu dòng và mã nội dòng/khối. Không thực thi HTML hoặc liên kết Markdown. Mã có nút sao chép hiện khi rê chuột hoặc nhận focus; thiết bị cảm ứng luôn thấy nút. Nếu chưa có Markdown, hiển thị văn bản cũ; IP máy thi được thay bằng ký hiệu `EXAM_PUBLIC_HOST`, không đổi cổng hoặc dữ liệu của bài toán.
+- **Văn bản đề:** ưu tiên `statementMarkdown`; hỗ trợ đoạn văn, tiêu đề, in đậm/nghiêng, danh sách và mã có nút sao chép. Dùng chung renderer với diễn đàn: không HTML thô hoặc ảnh, chỉ liên kết Markdown `http`/`https`, mở tab mới với `nofollow noopener noreferrer`. Nếu chưa có Markdown, hiển thị văn bản cũ; IP máy thi được thay bằng ký hiệu `EXAM_PUBLIC_HOST`.
 - **Lịch sử giao tiếp:** lượt mới nhất trước; huy hiệu verdict và thời điểm bắt đầu đến mili-giây (giờ Việt Nam). Ba vùng Input / Expected / Submitted dùng font mono, giữ xuống dòng, xếp dọc trên màn hình hẹp. Linh thú TEST đổi tư thế theo verdict mới nhất.
 - **Cập nhật:** nút làm mới và tự tải mỗi 5 giây khi tab hiển thị; mỗi trang 20 lượt, có nút xem lượt cũ hơn. Nếu lỗi tải, giữ dữ liệu hiện có và báo thử lại; nếu rỗng, nhắc chạy chương trình với mã câu hỏi ở trên.
 - **Quyền xem:** trang đề hiển thị lịch sử riêng của người đang đăng nhập. API không lưu cache, luôn giới hạn truy vấn theo chủ tài khoản và đề; chỉ admin có thể yêu cầu lịch sử của tài khoản khác. Không còn `/submissions`.
+
+## Bình luận, diễn đàn và thông báo
+
+- **Bình luận (BA):** dưới Lịch sử giao tiếp. Sắp xếp mới nhất/cũ nhất, 10 luồng/trang; mỗi luồng xem trước tối đa 5 trả lời và có thể mở trang riêng. Trả lời một trả lời vẫn cùng cấp và tự thêm `@tên`. Bình luận “Có lời giải” luôn thu gọn khi mở trang. Bình luận gốc bị xoá chỉ còn dòng giữ chỗ khi có trả lời.
+- **Diễn đàn (PM):** `/forum` có 4 chuyên mục cố định, lọc và tìm tiêu đề không phân biệt hoa thường, 20 chủ đề/trang. Hiển thị ghim, khoá, tác giả, số trả lời và thời điểm hoạt động. Khách đọc được, đăng nhập mới đăng; chỉ admin mở chủ đề Thông báo. Chủ đề khoá ẩn form trả lời; chủ bài sửa/xoá, admin có thể ghim, khoá và xoá. Các hướng dẫn ghim nằm ở Chuẩn bị thi.
+- **Thông báo (PM):** chuông cạnh tài khoản hiển thị số chưa đọc khi tải/làm mới trang. `/notifications` liệt kê lượt trả lời và nhắc tên, có liên kết đến đúng nội dung, đánh dấu đã đọc từng mục hoặc tất cả; không gửi email.
 
 ## Theme nguồn
 

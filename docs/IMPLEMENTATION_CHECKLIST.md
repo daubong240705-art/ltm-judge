@@ -64,3 +64,11 @@
 - [x] `java judge/tools/ExamServerTest.java` kiểm thử client chuẩn cho 65 đề công bố và lời giải sai trên cả 13 variant.
 - [x] Typecheck và test web; Compose qua `config --quiet` với token kiểm tra cục bộ.
 - [ ] Build web đầy đủ, chạy migration trên PostgreSQL thật, kiểm tra gateway và truy cập từ ngoài NAT trước khi mở cổng Internet.
+
+## Giai đoạn 11 — Bình luận, diễn đàn và thông báo
+
+- [x] Bình luận dưới lịch sử giao tiếp, luồng hai cấp, đánh dấu lời giải, sửa/xoá mềm và phân trang.
+- [x] Diễn đàn 4 chuyên mục, lọc/tìm, ghim/khoá, phân quyền và 5 hướng dẫn seed chạy lặp không ghi đè.
+- [x] Chuông, đánh dấu đã đọc, thông báo trả lời/nhắc tên; dùng chung Markdown an toàn, CSRF và quota.
+- [x] Unit test cho quyền, chủ đề khoá, tài khoản bị khoá, spoiler, Markdown, quota và thông báo.
+- [ ] Smoke test trên PostgreSQL/Compose: áp dụng `004`, chạy seed hai lần, dùng hai tài khoản kiểm tra luồng trả lời, chuông, URL tới mục trả lời và quyền kiểm duyệt.

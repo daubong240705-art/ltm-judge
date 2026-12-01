@@ -26,7 +26,8 @@ services:
       - ./scripts:/repo/scripts:ro
       - ./problems:/repo/problems:ro
       - ./sources/raw:/repo/sources/raw:ro
-    command: [sh, -c, 'node db/migrate.mjs && node scripts/load-problems.mjs']
+      - ./docs/forum-seed:/repo/docs/forum-seed:ro
+    command: [sh, -c, 'node db/migrate.mjs && node scripts/load-problems.mjs && node scripts/seed-forum.mjs']
 
   web:
     build: ./web

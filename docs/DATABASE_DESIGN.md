@@ -17,7 +17,7 @@ Worker claim job bằng `FOR UPDATE SKIP LOCKED`, kiểm lease/token/generation 
 
 ## Áp dụng migration
 
-Compose chạy `node db/migrate.mjs` rồi `node scripts/load-problems.mjs` trong service `migrate`. Web và worker đợi service này hoàn tất thành công. Với Node 22, các script dùng `pg` từ `web/node_modules` và `DATABASE_URL` từ môi trường.
+Compose chạy `node db/migrate.mjs`, `node scripts/load-problems.mjs` rồi `node scripts/seed-forum.mjs` trong service `migrate`. Web đợi service này hoàn tất thành công. Với Node 22, các script dùng `pg` từ `web/node_modules` và `DATABASE_URL` từ môi trường. Với DB mới, chạy lại seed sau khi tạo quản trị viên đầu tiên.
 
 Với DB cũ đã khởi tạo qua `worker/schema.sql`: sao lưu, dừng web/worker, dùng `pg_dump --schema-only` để đối chiếu với schema tạo bởi `001_init.sql` trên DB trống, xử lý bài đang chờ/chấm trùng user nếu có, rồi ghi nhận baseline `001_init.sql` bằng tên và SHA-256 của file LF trong `schema_migrations`. Chỉ thực hiện bước ghi nhận sau khi xác nhận schema khớp; runner không tự coi bảng đã tồn tại là một migration hợp lệ. Không xóa volume cũ để xử lý xung đột.
 
@@ -26,3 +26,10 @@ Với DB cũ đã khởi tạo qua `worker/schema.sql`: sao lưu, dừng web/wor
 - Khách chỉ đọc catalog/đề đã công bố; không có lịch sử, MSV, qCode hoặc mã nguồn.
 - User chỉ xem bài nộp và chi tiết của mình. Admin được xem chi tiết và mã nguồn từ URL bài nộp đã biết; lịch sử vẫn chỉ liệt kê bài của tài khoản đang đăng nhập. Không vai trò web nào thấy dữ liệu ca ẩn, seed, hash mật khẩu hay token phiên.
 - Thay đổi nghĩa của đề chấm cần phát hành phiên bản mới đồng bộ với registry của harness; không sửa hợp đồng của phiên bản đã có snapshot. Loader chỉ nạp tài liệu và trạng thái phát hành, không thay đổi artifact chấm.
+
+## Cộng đồng — migration 004
+
+- `comments` gắn với `problems` (không theo phiên bản); `forum_posts` gắn với `forum_threads`. FK kép bảo đảm trả lời không thể trỏ sang đề/chủ đề khác. Tầng ghi làm phẳng `parent_id` về bình luận gốc. Xoá mềm đánh dấu `deleted_at` và dọn nội dung; hàng gốc chỉ hiện nếu còn trả lời chưa xoá. Index theo đối tượng cha, `parent_id`, thời gian và ID hỗ trợ phân trang.
+- `forum_threads` giới hạn 4 chuyên mục. Index partial theo ghim/hoạt động và theo chuyên mục bỏ qua chủ đề đã xoá. Trả lời cập nhật `last_activity_at`; khoá và ghi trả lời dùng cùng khoá hàng để không đua nhau. `seed_key` duy nhất giúp nạp lại hướng dẫn mà không ghi đè chỉnh sửa hoặc khôi phục bài đã xoá.
+- `notifications` lưu người nhận, tác giả, loại và tham chiếu `(ref_type, ref)` đa hình; API đọc chỉ nối nguồn còn công bố/hiển thị. Không tự gửi cho mình. Mỗi người nhận có tối đa một thông báo cho một nội dung, ưu tiên trả lời hơn nhắc tên. Ghi thông báo cùng giao dịch với nội dung; index theo người nhận hỗ trợ lịch sử và đếm chưa đọc.
+- Dùng quota hiện có với 5 lượt ghi nội dung/phút và 100/ngày cho mỗi tài khoản (cửa sổ cố định theo đồng hồ DB). API POST dùng CSRF hiện có; giao dịch kiểm tra lại tài khoản chưa bị khoá, vai trò và quyền sở hữu.

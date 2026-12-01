@@ -7,14 +7,20 @@ const listItem = /^\s*([-*+]|\d+[.)]|[a-z][.)])[ \t]+(.+)$/;
 const listKind = (marker: string) => /^[a-z]/.test(marker) ? 'alpha' : /^\d/.test(marker) ? 'number' : 'bullet';
 
 function inline(text: string, emphasis = true): React.ReactNode[] {
-  const pattern = emphasis ? /(`+)([^\n]+?)\1(?!`)|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g : /(`+)([^\n]+?)\1(?!`)/g;
+  const pattern = emphasis ? /(`+)([^\n]+?)\1(?!`)|(!?)\[([^\]\n]+)\]\(([^\s)]+)\)|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g : /(`+)([^\n]+?)\1(?!`)/g;
   const nodes: React.ReactNode[] = [];
   let offset = 0;
   for (const match of text.matchAll(pattern)) {
     const index = match.index;
     nodes.push(text.slice(offset, index));
-    nodes.push(match[2] !== undefined ? <CopyCode key={index} value={match[2]} />
-      : match[3] ? <strong key={index}>{inline(match[3], false)}</strong> : <em key={index}>{inline(match[4], false)}</em>);
+    if (match[2] !== undefined) nodes.push(<CopyCode key={index} value={match[2]} />);
+    else if (match[4] !== undefined) {
+      let url: URL | undefined;
+      if (!match[3] && /^https?:\/\//i.test(match[5])) {
+        try { url = new URL(match[5]); } catch { url = undefined; }
+      }
+      nodes.push(url ? <a key={index} href={url.href} target="_blank" rel="nofollow noopener noreferrer">{match[4]}</a> : match[0]);
+    } else nodes.push(match[6] ? <strong key={index}>{inline(match[6], false)}</strong> : <em key={index}>{inline(match[7], false)}</em>);
     offset = index + match[0].length;
   }
   nodes.push(text.slice(offset));
@@ -26,10 +32,9 @@ function redact(text: string, extra: string[]) {
   return text.replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, address => schoolIps.has(address) ? '<EXAM_PUBLIC_HOST>' : address);
 }
 
-export function Statement({ markdown, fallback, ips = [] }: { markdown?: string; fallback: string; ips?: string[] }) {
-  if (!markdown?.trim()) return <p className="statement-text">{redact(fallback, ips)}</p>;
+export function Markdown({ markdown }: { markdown: string }) {
   const blocks: React.ReactNode[] = [];
-  const lines = redact(markdown, ips).replace(/\r\n?/g, '\n').split('\n');
+  const lines = markdown.replace(/\r\n?/g, '\n').split('\n');
   for (let index = 0; index < lines.length;) {
     const key = index;
     const line = lines[index++];
@@ -66,4 +71,8 @@ export function Statement({ markdown, fallback, ips = [] }: { markdown?: string;
     }
   }
   return <Fragment>{blocks}</Fragment>;
+}
+
+export function Statement({ markdown, fallback, ips = [] }: { markdown?: string; fallback: string; ips?: string[] }) {
+  return markdown?.trim() ? <Markdown markdown={redact(markdown, ips)} /> : <p className="statement-text">{redact(fallback, ips)}</p>;
 }

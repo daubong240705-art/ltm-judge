@@ -20,3 +20,12 @@ it('falls back to literal existing text and preserves data that is not a school 
   const html = renderToStaticMarkup(<Statement fallback="**Cổng** 172.188.19.218:2208 → 1.2.3.4" ips={['172.188.19.218']} />);
   expect(html).toContain('**Cổng** &lt;EXAM_PUBLIC_HOST&gt;:2208 → 1.2.3.4');
 });
+
+it('only makes HTTP(S) Markdown links clickable and never renders images', () => {
+  const html = renderToStaticMarkup(<Statement fallback="" markdown={
+    '[Tài liệu](https://example.test/path) [HTTP](http://example.test) [x](//example.test) [y](data:text/html,hi) ' +
+    '[z](javascript:alert(1)) ![ảnh](https://example.test/image.png) <svg onload=alert(1)>'} />);
+  expect(html.match(/<a /g)).toHaveLength(2);
+  expect(html).toContain('href="https://example.test/path" target="_blank" rel="nofollow noopener noreferrer"');
+  expect(html).not.toMatch(/<(img|svg)\b|href="(?:javascript|data|\/\/)/i);
+});
