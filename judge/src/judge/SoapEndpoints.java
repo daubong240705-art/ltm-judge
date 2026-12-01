@@ -10,8 +10,8 @@ public final class SoapEndpoints {
     @WebService(endpointInterface = "vn.medianews.DataService", serviceName = "DataService",
             portName = "DataServicePort", targetNamespace = "http://medianews.vn/")
     public static final class Data implements DataService {
-        private final RpcSession session;
-        Data(RpcSession session) { this.session = session; }
+        private final RpcSession.Dispatch session;
+        Data(RpcSession.Dispatch session) { this.session = session; }
         @SuppressWarnings("unchecked")
         @Override public List<Integer> getData(String studentCode, String qCode) {
             return (List<Integer>) session.invoke("DataService", "getData", studentCode, qCode, null);
@@ -36,8 +36,8 @@ public final class SoapEndpoints {
     @WebService(endpointInterface = "vn.medianews.CharacterService", serviceName = "CharacterService",
             portName = "CharacterServicePort", targetNamespace = "http://medianews.vn/")
     public static final class Character implements CharacterService {
-        private final RpcSession session;
-        Character(RpcSession session) { this.session = session; }
+        private final RpcSession.Dispatch session;
+        Character(RpcSession.Dispatch session) { this.session = session; }
         @SuppressWarnings("unchecked")
         @Override public List<Integer> requestCharacter(String studentCode, String qCode) {
             return (List<Integer>) session.invoke("CharacterService", "requestCharacter", studentCode, qCode, null);
@@ -63,8 +63,8 @@ public final class SoapEndpoints {
     @WebService(endpointInterface = "vn.medianews.ObjectService", serviceName = "ObjectService",
             portName = "ObjectServicePort", targetNamespace = "http://medianews.vn/")
     public static final class Objects implements ObjectService {
-        private final RpcSession session;
-        Objects(RpcSession session) { this.session = session; }
+        private final RpcSession.Dispatch session;
+        Objects(RpcSession.Dispatch session) { this.session = session; }
         @Override public void submitEmployee(String studentCode, String qCode, Employee object) {
             session.submit("ObjectService", "submitEmployee", studentCode, qCode, object);
         }

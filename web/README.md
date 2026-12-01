@@ -1,6 +1,6 @@
 # Website
 
-Giao diện và API Next.js 15, dùng `pg` trên PostgreSQL chung với worker. Xem [README gốc](../README.md) để dựng môi trường bằng Compose. Compose dùng image production standalone, chạy bằng user `node`; web không nhận Docker socket hay seed test ẩn.
+Giao diện và API Next.js 15, dùng `pg` trên PostgreSQL. Xem [README gốc](../README.md) để dựng môi trường bằng Compose. Web chạy production standalone bằng user `node`; Exam Server không truy cập DB và web không nhận Docker socket hay seed test ẩn.
 
 ## Cấu hình tài khoản
 
@@ -13,7 +13,7 @@ Giao diện và API Next.js 15, dùng `pg` trên PostgreSQL chung với worker. 
 ## Phát triển và dữ liệu
 
 - Chạy `npm --prefix web run dev` với `DATABASE_URL` trỏ đến PostgreSQL mà máy host truy cập được (Compose mặc định không mở cổng DB), và đặt `SESSION_SECRET`, `APP_ORIGIN` trong môi trường chạy. Cần Node 22. Khi DB đã sẵn sàng, chạy `node db/migrate.mjs` rồi `node scripts/load-problems.mjs` từ gốc repo. Với Compose đang chạy: `docker compose run --rm migrate` cập nhật migration và catalog.
-- `node scripts/load-problems.mjs --check` đọc metadata và kiểm tra nguồn mà không truy cập DB. `_bank.json` tùy chọn hỗ trợ `{ "problems": { "slug": { "status": "published", "difficulty": "easy" } } }`; dùng trạng thái từ metadata nếu không có override. Chỉ người vận hành được đặt `published` sau khi kiểm chứng bản tương ứng trong sandbox; loader không tự chứng thực trạng thái.
-- Monaco lấy bản AMD từ `node_modules/monaco-editor` vào `web/public/monaco` trong `predev`/`prebuild`, có worker và giấy phép cùng origin. Font Inter / JetBrains Mono và mascot đi kèm giấy phép. Không cần CDN để dùng editor/font.
-- MSV không bắt buộc khi đăng ký; người dùng thêm MSV trong Hồ sơ trước khi chạy thử/nộp. Bản nháp gắn với user và phiên bản đề. Lịch sử đếm lần nộp đã chấm hợp lệ; chạy thử không tính điểm.
+- `node scripts/load-problems.mjs --check` đọc metadata và kiểm tra nguồn mà không truy cập DB. Chỉ đặt `published` sau khi kiểm chứng client đã kết nối được với Exam Server. Khởi động lại daemon sau khi đổi catalog.
+- MSV bắt buộc khi đăng ký và lưu Hồ sơ; tài khoản cũ còn thiếu MSV cần bổ sung trước khi kết nối. qCode lưu khi mở đề đã công bố lần đầu. Mỗi đề hiển thị lượt kết nối của người đang đăng nhập. API `GET /api/attempts/:slug` chỉ cho chủ lịch sử đọc dữ liệu của họ; admin có thể chỉ định `userId`.
+- `GET /api/internal/problems`, `POST /api/internal/resolve` và `POST /api/internal/attempts` chỉ dùng trên mạng Docker nội bộ. Không cho Cloudflare Tunnel đi thẳng vào `web`.
 - Kiểm tra: `npm --prefix web run typecheck`, `npm --prefix web test`, `npm --prefix web run build`.

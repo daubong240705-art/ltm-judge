@@ -10,7 +10,7 @@
 - [x] `java judge/tools/SelfTest.java` trên Windows/JDK 21: 24/24 lời giải có verdict đúng, 60/60 ca của lời giải chuẩn mỗi lượt, hai lượt cùng seed.
 - [ ] Kiểm chứng tương thích máy thi (đặc biệt biên TCP byte), chạy trên Linux và xác thực sandbox/cgroups trước khi phát hành.
 
-## Giai đoạn 4 — Sandbox và worker
+## Giai đoạn 4 — Sandbox và worker (lịch sử, gỡ ở 10a)
 
 - [x] Có image sandbox, launcher tách UID, worker PostgreSQL/Docker CLI, schema tối thiểu, Compose và script smoke; chưa xác nhận trên Docker Linux.
 - [ ] Trong Docker Linux, lời giải chuẩn TCP và UDP kết nối đúng IP thi trên `lo` và nhận AC với `--network none`; container không mở cổng ra host.
@@ -55,3 +55,12 @@
 - [x] 7 đề mẫu `verified`: mỗi đề 4 ca công khai + 6 ca ẩn, lời giải chuẩn AC 10/10 và hai lời giải sai bị bắt qua ba lượt cùng seed. Xem báo cáo từng đề trong `docs/verify/`.
 - [ ] Chỉ publish đề đã verify; kiểm tra trên sandbox rằng giao tiếp chỉ diễn ra nội bộ và API không trả dữ liệu ca ẩn cho cả hai giao thức.
   Docker smoke chưa chạy trong môi trường thiếu quyền Docker; chưa công bố 7 đề này.
+
+## Giai đoạn 10a — Máy chủ phòng thi chạy liên tục
+
+- [x] Daemon nhận catalog `published`, giữ cổng/framing và ghi kết quả mạng mà không chạy mã người dùng.
+- [x] API nội bộ có token và gateway chặn đường công khai; trang đề hiển thị địa chỉ thật, MSV bắt buộc khi đăng ký, lịch sử chỉ chủ tài khoản xem được.
+- [x] Migration tạo `attempts`, cập nhật thống kê và loại bỏ bảng chấm mã cũ; Compose chỉ triển khai Exam Server.
+- [x] `java judge/tools/ExamServerTest.java` kiểm thử client chuẩn cho 65 đề công bố và lời giải sai trên cả 13 variant.
+- [x] Typecheck và test web; Compose qua `config --quiet` với token kiểm tra cục bộ.
+- [ ] Build web đầy đủ, chạy migration trên PostgreSQL thật, kiểm tra gateway và truy cập từ ngoài NAT trước khi mở cổng Internet.

@@ -15,6 +15,10 @@ public final class Main {
     static final int PUBLIC_COUNT = 4, HIDDEN_COUNT = 6;
 
     public static void main(String[] args) {
+        if (args.length > 0 && args[0].equals("exam-server")) {
+            ExamServer.main(args);
+            return;
+        }
         Map<String,String> options = new HashMap<>();
         try {
             for (int index = 0; index < args.length; index += 2) {

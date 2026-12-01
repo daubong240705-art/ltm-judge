@@ -1,6 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { basename } from 'node:path';
+import { statementFields } from './problem-statement.mjs';
 
 const root = new URL('../problems/', import.meta.url);
 const raw = new URL('../sources/raw/', import.meta.url);
@@ -40,11 +41,13 @@ for (const folder of (await readdir(root, { withFileTypes: true })).sort((left, 
   const manifest = await optional(new URL('metadata.json', directory));
   if (!manifest) continue;
   const meta = parse(manifest);
+  const statement = statementFields(meta);
   const override = Array.isArray(overrides) ? overrides.find(entry => entry.id === meta.id && (!entry.version || String(entry.version) === String(meta.version))) : overrides[meta.id];
   const { status = 'draft', difficulty = null } = { ...meta, ...override };
   const version = Number(meta.version);
   const hasFlow = (await optional(new URL('flow.json', directory))) !== undefined;
   if (status === 'draft' && (!hasFlow || !Array.isArray(meta.qcodes) || !meta.qcodes.length)) {
+    if (process.argv.includes('--check')) console.log(`${folder.name}: ${status}; statementMarkdown: ${statement.statementMarkdown ? 'có' : 'chưa có'}`);
     console.warn(`Bỏ qua đề draft chưa đủ dữ liệu: ${folder.name}${meta.draftReason ? ` — ${meta.draftReason}` : ''}`);
     continue;
   }
@@ -67,7 +70,7 @@ for (const folder of (await readdir(root, { withFileTypes: true })).sort((left, 
     starterFiles.push({ path: interfacePath, source: await read(new URL(`model/${interfacePath}`, directory)) });
   }
   const content = {
-    task: meta.statement_normalized ?? meta.statement ?? meta.task,
+    ...statement,
     original: meta.statement_original ?? meta.originalStatement ?? await original(meta),
     sources: (meta.sources ?? []).map(({ file, ref }) => ({ file, ref })), qcodes: meta.qcodes,
     examples: (meta.examples ?? []).map(({ input, output }) => ({ input, output })),
@@ -82,7 +85,7 @@ for (const folder of (await readdir(root, { withFileTypes: true })).sort((left, 
 
 if (!problems.length) throw Error('Không tìm thấy đề để nạp.');
 if (process.argv.includes('--check')) {
-  for (const { meta, status, content } of problems) console.log(`${meta.id}: ${status}; đề gốc: ${content.original ? 'có' : 'không'}`);
+  for (const { meta, status, content } of problems) console.log(`${meta.id}: ${status}; đề gốc: ${content.original ? 'có' : 'không'}; statementMarkdown: ${content.statementMarkdown ? 'có' : 'chưa có'}`);
 } else {
   if (!process.env.DATABASE_URL) throw Error('Cần đặt DATABASE_URL.');
   const { Client } = createRequire(new URL('../web/package.json', import.meta.url))('pg');

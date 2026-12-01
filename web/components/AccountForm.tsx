@@ -58,7 +58,7 @@ export function AccountForm({ action, studentCode = '', site = '', adminSetup = 
     {changing && <label>Mật khẩu hiện tại<input name="current" required type="password" maxLength={128} autoComplete="current-password" /></label>}
     {(auth || changing) && <label>{changing ? 'Mật khẩu mới' : 'Mật khẩu'}<input name="password" required type="password" minLength={registering || changing ? 8 : undefined} maxLength={128} autoComplete={action === 'login' ? 'current-password' : 'new-password'} /></label>}
     {(registering || changing) && <label>Xác nhận mật khẩu<input name="confirm" required type="password" minLength={8} maxLength={128} autoComplete="new-password" /></label>}
-    {(registering || action === 'profile') && <label>Mã sinh viên (không bắt buộc)<input name="studentCode" defaultValue={studentCode} maxLength={64} pattern="[A-Za-z0-9]+" /></label>}
+    {(registering || action === 'profile') && <label>Mã sinh viên<input required name="studentCode" defaultValue={studentCode} maxLength={64} pattern="[A-Za-z0-9]+" /></label>}
     {registering && adminSetup && <details><summary>Thiết lập tài khoản quản trị</summary><label>Mã khởi tạo quản trị<input name="adminToken" type="password" maxLength={256} autoComplete="off" /></label></details>}
     {action === 'registration-setting' && <label className="line"><input name="enabled" type="checkbox" defaultChecked={enabled} /> Cho phép tạo tài khoản</label>}
     {site && <><Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" onReady={() => setReady(true)} onError={() => setNotice({ error: true, text: 'Không tải được Turnstile.' })} /><div ref={node} /></>}

@@ -18,7 +18,7 @@ final class RmiServer implements RpcSession.Server {
     private RmiServer(Remote registry) { this.registry = registry; }
     static Class<?> contract(String service) { return CONTRACTS.get(service); }
     static Class<?> forVariant(String variant) { return CONTRACTS.get(binding(variant)); }
-    private static String binding(String variant) {
+    static String binding(String variant) {
         return switch (variant) {
             case "rmi-byte" -> "RMIByteService";
             case "rmi-character" -> "RMICharacterService";

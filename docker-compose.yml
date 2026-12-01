@@ -33,8 +33,6 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
-    ports:
-      - '127.0.0.1:${WEB_PORT:-3000}:3000'
     environment:
       DATABASE_URL: ${DATABASE_URL:?Cần đặt DATABASE_URL}
       SESSION_SECRET: ${SESSION_SECRET:-}
@@ -45,38 +43,58 @@ services:
       ADMIN_BOOTSTRAP_TOKEN: ${ADMIN_BOOTSTRAP_TOKEN:-}
       TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
-      EXAM_IPS: ${EXAM_IPS:-203.162.10.109,36.50.135.242,172.188.19.218}
+      EXAM_PUBLIC_HOST: ${EXAM_PUBLIC_HOST:?Cần đặt EXAM_PUBLIC_HOST}
+      EXAM_SERVER_TOKEN: ${EXAM_SERVER_TOKEN:?Cần đặt EXAM_SERVER_TOKEN}
+      WEB_INTERNAL_URL: http://web:3000
+    networks: [default, exam]
 
-  worker:
-    build: ./worker
+  web-gateway:
+    image: nginx:alpine
     depends_on:
-      migrate:
-        condition: service_completed_successfully
-    stop_grace_period: ${WORKER_STOP_GRACE_PERIOD:-120s}
-    environment:
-      DATABASE_URL: ${DATABASE_URL:-}
-      HIDDEN_TEST_SEED: ${HIDDEN_TEST_SEED:-}
-      EXAM_IPS: ${EXAM_IPS:-203.162.10.109,36.50.135.242,172.188.19.218}
-      SANDBOX_IMAGE: ${SANDBOX_IMAGE:-ltm-judge-sandbox:local}
-      SANDBOX_TIMEOUT_MS: ${SANDBOX_TIMEOUT_MS:-90000}
-      SANDBOX_MEMORY_MB: ${SANDBOX_MEMORY_MB:-512}
-      SANDBOX_CPUS: ${SANDBOX_CPUS:-1}
-      SANDBOX_PIDS: ${SANDBOX_PIDS:-256}
-      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
-      WORKER_SPOOL_VOLUME: ${WORKER_SPOOL_VOLUME:-ltm-judge-worker-spool}
+      web:
+        condition: service_started
+    ports:
+      - '127.0.0.1:${WEB_PORT:-3000}:8080'
     volumes:
-      # Cảnh báo: Docker socket cấp quyền điều khiển Docker trên máy chủ. Chỉ worker được gắn socket này.
-      - /var/run/docker.sock:/var/run/docker.sock
-      - worker-spool:/spool
+      - ./web/gateway.conf:/etc/nginx/conf.d/default.conf:ro
 
-  sandbox:
-    profiles: [sandbox-build]
-    image: ${SANDBOX_IMAGE:-ltm-judge-sandbox:local}
+  exam-server:
     build:
       context: .
-      dockerfile: judge/sandbox/Dockerfile
+      dockerfile: judge/Dockerfile
+    depends_on:
+      web:
+        condition: service_started
+    restart: unless-stopped
+    user: '10001:10001'
+    read_only: true
+    cap_drop: [ALL]
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: '0'
+    security_opt: [no-new-privileges:true]
+    pids_limit: 256
+    mem_limit: 512m
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    environment:
+      EXAM_PUBLIC_HOST: ${EXAM_PUBLIC_HOST:?Cần đặt EXAM_PUBLIC_HOST}
+      EXAM_SERVER_TOKEN: ${EXAM_SERVER_TOKEN:?Cần đặt EXAM_SERVER_TOKEN}
+      WEB_INTERNAL_URL: http://web:3000
+    ports:
+      - '807:807/tcp'
+      - '809:809/tcp'
+      - '1099:1099/tcp'
+      - '1100:1100/tcp'
+      - '1604-1606:1604-1606/tcp'
+      - '2206-2209:2206-2209/tcp'
+      - '2207-2209:2207-2209/udp'
+      - '8080:8080/tcp'
+    networks: [exam, exam-ingress]
+
+networks:
+  exam:
+    internal: true
+  exam-ingress:
 
 volumes:
   pgdata:
-  worker-spool:
-    name: ${WORKER_SPOOL_VOLUME:-ltm-judge-worker-spool}

@@ -3,19 +3,14 @@ import { NextRequest } from 'next/server';
 import { z } from 'zod';
 import { createSession, registrationOpen, turnstileSite } from '@/lib/account';
 import { db, transaction } from '@/lib/db';
-import { uuid, workspace } from '@/lib/files';
 import { body, denied, HttpError, json, missing, origin, quota, respond, secureCookie, sourceIp } from '@/lib/http';
-import { getProblem, questionCode } from '@/lib/problems';
 import { csrfCookie, digest, hashPassword, lookupSession, newToken, sessionName, sessionOptions, tokenPattern, validCsrf, verifyPassword } from '@/lib/security';
 
-const student = z.string().trim().regex(/^(?:[A-Za-z0-9]{1,64})?$/);
+const student = z.string().trim().regex(/^[A-Za-z0-9]{1,64}$/);
 const password = z.string().min(8).max(128);
 const credentials = z.object({ username: z.string().trim().regex(/^[a-zA-Z0-9_-]{3,32}$/), password: z.string().min(1).max(128),
   captcha: z.string().max(2048).optional() });
 const registration = credentials.extend({ password, studentCode: student, adminToken: z.string().max(256).optional() });
-const slug = z.string().max(160).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-const selection = z.object({ slug, versionId: uuid, workspace });
-const submission = selection.extend({ mode: z.enum(['run', 'submit']) });
 const invalidLogin = () => new HttpError(401, 'Tên đăng nhập hoặc mật khẩu không đúng.');
 let dummyHash: Promise<string> | undefined;
 
@@ -75,7 +70,7 @@ export function POST(req: NextRequest, { params }: { params: Promise<{ action: s
         const { rows } = await client.query<{ id: string }>(`INSERT INTO users (username,username_key,password_hash,student_code,role)
           SELECT $1,$2,$3,$4,CASE WHEN $5::boolean OR ($6::boolean AND NOT EXISTS (SELECT 1 FROM users WHERE username_key IS NOT NULL))
           THEN 'admin' ELSE 'user' END ON CONFLICT (username_key) DO NOTHING RETURNING id`,
-        [data.username, name, hash, data.studentCode || null, name === adminName, !adminName]);
+        [data.username, name, hash, data.studentCode, name === adminName, !adminName]);
         if (!rows.length) throw new HttpError(409, 'Tên đăng nhập đã được sử dụng.');
         return createSession(client, rows[0].id, oldToken);
       }));
@@ -108,8 +103,8 @@ export function POST(req: NextRequest, { params }: { params: Promise<{ action: s
     const user = await lookupSession(db, oldToken);
     if (!user) throw denied();
     if (action === 'profile') {
-      const data = parse(z.object({ studentCode: student }), await body(req), 'MSV chỉ gồm chữ hoặc số.');
-      await db.query('UPDATE users SET student_code=$2,updated_at=now() WHERE id=$1', [user.id, data.studentCode || null]);
+      const data = parse(z.object({ studentCode: student }), await body(req), 'Mã sinh viên là bắt buộc và chỉ được gồm chữ hoặc số.');
+      await db.query('UPDATE users SET student_code=$2,updated_at=now() WHERE id=$1', [user.id, data.studentCode]);
       return json({ ok: true });
     }
     if (action === 'password') {
@@ -135,44 +130,6 @@ export function POST(req: NextRequest, { params }: { params: Promise<{ action: s
           ON CONFLICT (key) DO UPDATE SET value=excluded.value,updated_by=excluded.updated_by,updated_at=now()`, [data.enabled, user.id]);
       });
       return json({ ok: true });
-    }
-    if (action === 'draft' || action === 'submit') {
-      const raw = await body(req, 7 * 1024 * 1024);
-      const message = 'Cần 1–128 file .java có đường dẫn hợp lệ, không trùng tên và tổng kích thước tối đa 1 MiB.';
-      const data = action === 'draft' ? { ...parse(selection, raw, message), mode: null } : parse(submission, raw, message);
-      const problem = await getProblem(data.slug, user);
-      if (!problem) throw missing();
-      if (problem.id !== data.versionId) throw new HttpError(409, 'Phiên bản đề đã đổi. Hãy sao lưu mã trước khi tải lại.');
-      const { files, mainClass } = data.workspace;
-      if (!data.mode) {
-        await db.query(`INSERT INTO drafts (user_id,problem_version_id,files,main_class) VALUES ($1,$2,$3,$4)
-          ON CONFLICT (user_id,problem_version_id) DO UPDATE SET files=excluded.files,main_class=excluded.main_class,updated_at=now()`,
-        [user.id, problem.id, JSON.stringify(files), mainClass || null]);
-        return json({ ok: true });
-      }
-      const studentCode = user.student_code;
-      if (!studentCode) throw new HttpError(400, 'Hãy thêm mã sinh viên trong hồ sơ trước khi chạy thử hoặc nộp bài.');
-      await quota('submit', user.id, 10, 300);
-      const id = await transaction(async client => {
-        const { rowCount } = await client.query(`SELECT 1 FROM problem_versions WHERE id=$1 AND (status='published' OR $2::boolean) FOR SHARE`,
-          [problem.id, user.role === 'admin']);
-        if (!rowCount) throw missing();
-        await client.query('INSERT INTO user_problem_state (user_id,problem_id,q_code) VALUES ($1,$2,$3) ON CONFLICT (user_id,problem_id) DO NOTHING',
-          [user.id, problem.problem_id, questionCode(user, problem)]);
-        const { rows } = await client.query<{ id: string }>(`INSERT INTO submissions
-          (user_id,problem_version_id,mode,main_class,student_code_snapshot,q_code_snapshot)
-          SELECT $1,$2,$3,$4,$5,q_code FROM user_problem_state WHERE user_id=$1 AND problem_id=$6
-          ON CONFLICT (user_id) WHERE status IN ('pending','running') DO NOTHING RETURNING id`,
-        [user.id, problem.id, data.mode, mainClass || null, studentCode, problem.problem_id]);
-        if (!rows.length) throw new HttpError(409, 'Bạn đang có một lượt chờ hoặc đang chấm.');
-        const id = rows[0].id;
-        await client.query(`INSERT INTO submission_files (submission_id,relative_path,path_key,source,byte_size)
-          SELECT $1,f.path,f.path_key,f.source,octet_length(f.source) FROM jsonb_to_recordset($2::jsonb) AS f(path text,path_key text,source text)`,
-        [id, JSON.stringify(files.map(file => ({ ...file, path_key: file.path.toLowerCase() })))]);
-        await client.query('INSERT INTO jobs (submission_id,generation) VALUES ($1,1)', [id]);
-        return id;
-      });
-      return json({ id }, 201);
     }
     throw missing();
   });

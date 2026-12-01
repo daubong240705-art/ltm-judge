@@ -2,7 +2,7 @@
 
 **Trạng thái: đang xây dựng.**
 
-`ltm-judge` là website luyện thi môn Lập trình mạng (INT1433) của PTIT. Người học sẽ có thể đọc đề, viết Java trên web và nộp bài để chấm. Bộ chấm sẽ dựng máy chủ giả lập TCP/UDP để chương trình kết nối và kiểm tra dữ liệu trao đổi.
+`ltm-judge` là website luyện thi môn Lập trình mạng (INT1433) của PTIT. Đọc đề trên web, chạy chương trình Java trên máy của bạn (NetBeans hoặc IDE khác), rồi kết nối tới máy chủ luyện thi bằng thông tin trên đề. Web hiển thị kết quả và dữ liệu trao đổi; không nhận mã nguồn.
 
 Xem [kế hoạch phát triển](docs/PLAN.md) để biết phạm vi và tiêu chí kiểm tra từng giai đoạn.
 
@@ -12,18 +12,29 @@ Xem [kế hoạch phát triển](docs/PLAN.md) để biết phạm vi và tiêu 
 | 1 | Phân tích đề | Chưa làm |
 | 2 | Thiết kế | Chưa làm |
 | 3 | Bộ chấm (Java) | Chưa làm |
-| 4 | Sandbox và worker | Chưa làm |
+| 4 | Sandbox và worker | Đã thay bằng Exam Server |
 | 5 | Ngân hàng đề TCP và UDP | Chưa làm |
 | 6 | Website | Đã triển khai mã; chờ kiểm thử tích hợp |
 | 7 | ~~Ôn tập, thi thử và quản trị~~ | Đã bỏ |
 | 8 | Triển khai máy chủ nhà | Chưa làm |
 | 9 | RMI và dịch vụ web | Chưa làm |
+| 10a | Chế độ phòng thi với Exam Server | Đã kiểm thử loopback; chờ xác nhận triển khai |
+| 10b | Giao diện phòng thi và lịch sử theo đề | Đã triển khai |
 
 ## Chạy môi trường phát triển bằng Compose
 
-1. Sao chép `.env.example` thành `.env`; đặt mật khẩu PostgreSQL và cập nhật `DATABASE_URL` tương ứng, tạo `SESSION_SECRET` và `HIDDEN_TEST_SEED` ngẫu nhiên, khác nhau. Không commit `.env`.
-2. Dùng Docker Linux hỗ trợ `volume-subpath`. Chạy `docker compose --profile sandbox-build build sandbox`, rồi `docker compose up --build`.
-3. Mở `http://localhost:3000` (hoặc đồng bộ `APP_ORIGIN` và `WEB_PORT` khi đổi cổng). Compose chạy migration và nạp đề trước khi khởi động web/worker; PostgreSQL không publish cổng và chỉ worker có Docker socket.
-4. Đăng ký tài khoản đầu tiên khi môi trường còn riêng tư; tài khoản này là admin nếu không đặt `ADMIN_USERNAME`. Sáu đề hiện đều là bản nháp nên chỉ admin thấy và thử được. Không tự công bố đề chưa kiểm chứng.
+1. Sao chép `.env.example` thành `.env`; cập nhật mật khẩu PostgreSQL và `DATABASE_URL`, tạo `SESSION_SECRET` và `EXAM_SERVER_TOKEN` ngẫu nhiên và khác nhau. Không commit `.env`.
+2. Nếu nâng cấp, **dừng worker cũ và sao lưu DB trước**: migration `003_exam_server.sql` xóa vĩnh viễn bản nháp, mã nguồn và lịch sử chấm mã cũ. Chạy `docker compose up --build --remove-orphans`; Compose migrate và nạp đề trước khi web khởi động.
+3. Mở `http://localhost:3000` (đồng bộ `APP_ORIGIN` và `WEB_PORT` nếu đổi cổng). Đăng ký tài khoản đầu tiên với MSV trong môi trường riêng tư; tài khoản này là admin nếu không đặt `ADMIN_USERNAME`.
+4. Chọn bài trong danh sách, rồi sao chép mã câu hỏi và địa chỉ Exam Server từ trang đề. Dùng MSV trong Hồ sơ. Với UDP, định danh bắt đầu bằng dấu `;`. Với RMI/SOAP, truyền MSV và mã câu hỏi thành hai tham số riêng. Xem kết quả trong **Lịch sử giao tiếp** của đề; lịch sử tự làm mới mỗi 5 giây khi tab hiển thị.
 
-Dùng `docker compose --env-file .env.example config --quiet` để kiểm tra cú pháp mà không chạy dịch vụ. Xem [hướng dẫn web](web/README.md) để biết cách chỉnh đăng ký, Turnstile và chạy kiểm thử.
+`node scripts/load-problems.mjs --check` cho biết đề nào có `statementMarkdown`. Sau khi bổ sung nội dung, nạp lại catalog để web đọc Markdown; đề chưa có Markdown vẫn hiển thị nội dung hiện có.
+
+Dùng `docker compose config --quiet` với `.env` đã cấu hình để kiểm tra cú pháp. Kiểm thử Java cục bộ bằng `java judge/tools/ExamServerTest.java`; xem thêm [hướng dẫn bộ chấm](judge/README.md) và [hướng dẫn web](web/README.md).
+
+## Kết nối từ Internet
+
+- Đặt `EXAM_PUBLIC_HOST` thành IPv4 công khai hoặc tên DNS trỏ trực tiếp tới router, không bật Cloudflare Proxy; không thêm giao thức hay số cổng. RMI stub và WSDL dùng đúng địa chỉ này.
+- Chuyển tiếp cùng số cổng ngoài/vào máy chủ: **TCP `807`, `809`, `1099`, `1100`, `1604–1606`, `2206–2209`, `8080`**; **UDP `2207–2209`**. Mở tương ứng trong firewall. Đối chiếu danh sách daemon in khi khởi động; nếu danh mục thêm cổng, cập nhật Compose, firewall và router.
+- Web có thể đi qua Cloudflare Tunnel trỏ vào `http://127.0.0.1:3000` của gateway. **Không** publish container `web` hoặc URL `/api/internal/*`, hoặc chuyển tiếp router vào web, Docker hay PostgreSQL. API nội bộ chỉ gọi trên mạng Docker `exam` tại `http://web:3000`, dùng `X-Exam-Server-Token`.
+- Kiểm tra từ mạng ngoài trước khi cho người dùng truy cập. Giao thức thi gốc không mã hóa, không dùng MSV/qCode của kỳ thi thật và không gửi dữ liệu nhạy cảm. Nếu dùng CGNAT, chuyển tiếp trên router thôi có thể không đủ.

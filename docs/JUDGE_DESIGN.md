@@ -1,6 +1,16 @@
 # Thiết kế bộ chấm Java 21
 
-## Hợp đồng chạy
+## Daemon phòng thi (giai đoạn 10a)
+
+`java -jar judge/build/judge.jar exam-server --config <file|env>` đọc cấu hình, gọi `GET /api/internal/problems`, rồi đối chiếu cổng/variant với `Registry` và flow đóng gói. Không chạy client hoặc compiler. `EXAM_BIND` mặc định `0.0.0.0`; `EXAM_PUBLIC_HOST` dùng cho RMI stub và địa chỉ WSDL. Java 21 dùng thư viện chuẩn cho TCP/UDP/RMI/HTTP; SOAP dùng JAX-WS RI 2.3.7 giữ contract gốc.
+
+- TCP nhận raw `MSV;qCode`, `writeUTF`, dòng hoặc String tuần tự hóa tùy cổng. `Wire` dùng lại framing và kiểm tra model gốc sau định danh. Cổng TCP 2206 tách raw với `writeUTF` theo byte đầu (độ dài định danh tối đa 73 byte). UDP nhận `;MSV;qCode`, dùng cùng cổng nguồn trả lời và đối chiếu request ID gốc.
+- RMI lắng nghe registry 1099 và export cố định 1100; SOAP 8080 phục vụ `/JNPWS/<Service>?wsdl`. Luồng RPC ghép lời gọi theo service, MSV, qCode và IP do server quan sát, phân biệt bước request và submit theo DSL. Một lời gọi submit đến sau khi phiên hết hạn không khởi tạo phiên mới.
+- Mỗi lượt hợp lệ sinh dữ liệu riêng bằng `ProblemSpec`. Kết quả có AC, WA, Protocol Error, Format Error, TLE, Connection Error, Judge Error. Phiên tối đa 5 giây, bước có thể ngắn hơn theo flow; lịch sử ghi dữ liệu gửi, mong đợi và nhận được với phần xem trước hữu hạn. Dữ liệu ngẫu nhiên này là dữ liệu luyện thi trực tiếp của lượt, không phải bộ test ẩn của CLI cũ.
+- TCP/UDP Object từ chối proxy, descriptor sai và class không khớp model của đề. RMI lọc tham số theo service, chặn tải class từ xa, giới hạn byte và kết nối; registry từ chối object ngoài giao thức nội bộ của JDK. SOAP không dùng Java Serialization: chỉ nhận SOAP XML cho operation công bố, giới hạn byte, số element và chiều sâu, không cho DTD/entity ngoài hay `xsi:type`. Có giới hạn phiên đang mở theo IP/tổng và tối đa 30 lượt mỗi user/phút.
+- Hàng đợi nền gửi lịch sử với UUID chống ghi trùng; ghi DB không nằm trong luồng socket. Tra định danh phải đồng bộ nhưng có giới hạn thời gian. Không ghi MSV, qCode hoặc stacktrace client vào log chẩn đoán máy chủ.
+
+## Hợp đồng chạy CLI cục bộ (chỉ kiểm thử tin cậy)
 
 CLI dự kiến: `java -jar judge.jar --submission-dir <dir> --problem-id <id> --problem-version <version> --mode <run|submit> --seed-file <file> --context-file <file> --bind <ip> --output <dir>/result.json`. Thư mục bài có manifest và danh sách file nguồn; context tin cậy chứa MSV, qCode chụp lúc nộp và cấu hình giới hạn. Đường dẫn seed thuộc vùng riêng của harness: `run` dùng fixture đã lưu từ seed công khai, `submit` chạy cả public và hidden với seed riêng được dẫn xuất từ `HIDDEN_TEST_SEED`. Không đưa seed ẩn vào tham số dòng lệnh, biến môi trường của tiến trình bài nộp, hay kết quả. `--bind 127.0.0.1` dành cho kiểm thử Windows với bài tin cậy; prod bind IP loopback đã cấu hình cho đề. CLI kiểm tra cấu hình trước khi khởi chạy bài.
 

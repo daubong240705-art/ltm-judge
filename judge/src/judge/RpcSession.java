@@ -13,6 +13,12 @@ final class RpcSession {
     record Call(Flow.Step step, Object value, Object comparison) {}
     record Plan(boolean hidden, String student, String code, List<Call> calls) {}
     interface Server extends AutoCloseable { @Override void close(); }
+    interface Dispatch {
+        Object invoke(String service, String method, String student, String code, Object value);
+        default void submit(String service, String method, String student, String code, Object value) {
+            invoke(service, method, student, code, value);
+        }
+    }
 
     static boolean applies(Registry registry) {
         return registry.variant().startsWith("rmi-") || registry.variant().startsWith("ws-");

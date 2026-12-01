@@ -38,12 +38,7 @@ final class SoapServer implements RpcSession.Server {
     }
 
     static SoapServer open(InetAddress bind, RpcSession session, String service) throws IOException {
-        var endpoint = Endpoint.create(switch (service) {
-            case "DataService" -> new SoapEndpoints.Data(session);
-            case "CharacterService" -> new SoapEndpoints.Character(session);
-            case "ObjectService" -> new SoapEndpoints.Objects(session);
-            default -> throw new IllegalArgumentException();
-        });
+        var endpoint = endpoint(session::invoke, service);
         var http = HttpServer.create(new InetSocketAddress(bind, 8080), 16);
         var workers = Executors.newFixedThreadPool(4, Thread.ofVirtual().factory());
         var server = new SoapServer(http, endpoint, workers);
@@ -65,6 +60,15 @@ final class SoapServer implements RpcSession.Server {
             server.close();
             throw error;
         }
+    }
+
+    static Endpoint endpoint(RpcSession.Dispatch dispatch, String service) {
+        return Endpoint.create(switch (service) {
+            case "DataService" -> new SoapEndpoints.Data(dispatch);
+            case "CharacterService" -> new SoapEndpoints.Character(dispatch);
+            case "ObjectService" -> new SoapEndpoints.Objects(dispatch);
+            default -> throw new IllegalArgumentException();
+        });
     }
 
     @Override public void close() {

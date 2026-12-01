@@ -1,5 +1,4 @@
 node_modules
 .next
-public/monaco
 *.tsbuildinfo
 .env*

@@ -6,13 +6,14 @@ import java.nio.*;
 import java.nio.channels.*;
 import java.nio.charset.*;
 import java.util.*;
+import java.util.concurrent.*;
 import static judge.Flow.*;
 import static judge.Json.*;
 
 final class Wire implements Closeable {
     static final int DATAGRAM = 65507;
     static final class Protocol extends IOException {}
-    final Registry registry;
+    Registry registry;
     final ServerSocket listener;
     final DatagramSocket datagram;
     final Selector aliasSelector;
@@ -30,6 +31,26 @@ final class Wire implements Closeable {
     ObjectInputStream objectsIn;
     final ByteArrayOutputStream objectBytes = new ByteArrayOutputStream();
     byte[] sent;
+    BlockingQueue<byte[]> incoming;
+
+    Wire(Registry registry, Socket socket, InputStream source) throws IOException {
+        this.registry = registry;
+        this.listener = null;
+        this.datagram = null;
+        this.aliasSelector = null;
+        this.socket = socket;
+        this.output = socket.getOutputStream();
+        this.input.source = source;
+    }
+
+    Wire(Registry registry, DatagramSocket socket, SocketAddress address, BlockingQueue<byte[]> incoming) {
+        this.registry = registry;
+        this.listener = null;
+        this.datagram = socket;
+        this.aliasSelector = null;
+        this.address = address;
+        this.incoming = incoming;
+    }
 
     Wire(Registry registry, InetAddress bind) throws IOException {
         this.registry = registry;
@@ -62,7 +83,7 @@ final class Wire implements Closeable {
         }
     }
 
-    boolean isDatagram() { return listener == null; }
+    boolean isDatagram() { return listener == null && socket == null; }
 
     int remaining() throws SocketTimeoutException {
         long nanos = deadline - System.nanoTime();
@@ -85,6 +106,11 @@ final class Wire implements Closeable {
 
     void handshake() throws IOException {
         if (!registry.variant().equals("tcp-object")) return;
+        startObjects();
+        objectsIn = filtered(input, registry.model());
+    }
+
+    void startObjects() throws IOException {
         objectsOut = new ObjectOutputStream(new OutputStream() {
             @Override public void write(int value) throws IOException {
                 output.write(value);
@@ -97,14 +123,18 @@ final class Wire implements Closeable {
             @Override public void flush() throws IOException { output.flush(); }
         });
         objectsOut.flush();
-        objectsIn = filtered(input, registry.model());
     }
 
-    private static ObjectInputStream filtered(InputStream source, Class<?> model) throws IOException {
+    static ObjectInputStream filtered(InputStream source, Class<?> model) throws IOException {
+        return filtered(source, () -> model);
+    }
+
+    static ObjectInputStream filtered(InputStream source, java.util.function.Supplier<Class<?>> allowed) throws IOException {
         ObjectInputStream stream = new ObjectInputStream(source) {
             @Override protected Class<?> resolveProxyClass(String[] names) throws IOException { throw new Protocol(); }
             @Override protected Class<?> resolveClass(ObjectStreamClass descriptor) throws IOException {
-                if (!descriptor.getName().equals(model.getName())) throw new Protocol();
+                Class<?> model = allowed.get();
+                if (model == null || !descriptor.getName().equals(model.getName())) throw new Protocol();
                 var local = ObjectStreamClass.lookup(model);
                 if (local.getSerialVersionUID() != descriptor.getSerialVersionUID() || !Arrays.equals(
                         Arrays.stream(local.getFields()).map(ObjectStreamField::toString).toArray(),
@@ -113,7 +143,7 @@ final class Wire implements Closeable {
             }
         };
         stream.setObjectInputFilter(info -> info.depth() > 4 || info.references() > 128 || info.streamBytes() > 4L * FRAME
-                || info.arrayLength() >= 0 || (info.serialClass() != null && info.serialClass() != model && info.serialClass() != String.class)
+                || info.arrayLength() >= 0 || (info.serialClass() != null && info.serialClass() != allowed.get() && info.serialClass() != String.class)
                 ? ObjectInputFilter.Status.REJECTED : ObjectInputFilter.Status.ALLOWED);
         return stream;
     }
@@ -151,6 +181,17 @@ final class Wire implements Closeable {
         return buffer.toByteArray();
     }
     private byte[] packet() throws IOException {
+        if (incoming != null) {
+            try {
+                byte[] raw = incoming.poll(remaining(), TimeUnit.MILLISECONDS);
+                if (raw == null) throw new SocketTimeoutException();
+                input.record.writeBytes(raw);
+                return raw;
+            } catch (InterruptedException error) {
+                Thread.currentThread().interrupt();
+                throw new SocketException();
+            }
+        }
         if (aliasSelector != null) return aliasPacket();
         byte[] buffer = new byte[DATAGRAM + 1];
         DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
@@ -287,6 +328,7 @@ final class Wire implements Closeable {
 
     final class PacketInput extends InputStream {
         InputStream source;
+        int limit = FRAME;
         final ByteArrayOutputStream record = new ByteArrayOutputStream();
         @Override public int read() throws IOException {
             byte[] single = new byte[1];
@@ -295,7 +337,7 @@ final class Wire implements Closeable {
         @Override public int read(byte[] buffer, int offset, int length) throws IOException {
             if (length == 0) return 0;
             socket.setSoTimeout(remaining());
-            int budget = FRAME - record.size();
+            int budget = limit - record.size();
             int count = source.read(buffer, offset, Math.min(length, Math.max(1, budget)));
             if (count > budget) throw new Protocol();
             if (count > 0) record.write(buffer, offset, count);
@@ -304,7 +346,7 @@ final class Wire implements Closeable {
     }
     @Override public synchronized void close() {
         closed = true;
-        if (datagram != null) datagram.close();
+        if (datagram != null && incoming == null) datagram.close();
         try { if (aliasSelector != null) aliasSelector.close(); } catch (IOException ignored) {}
         for (DatagramChannel channel : aliases) try { channel.close(); } catch (IOException ignored) {}
         try { if (listener != null) listener.close(); } catch (IOException ignored) {}

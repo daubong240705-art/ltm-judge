@@ -1,5 +1,13 @@
 # Bộ chấm
 
+## Chạy máy chủ phòng thi
+
+Build bằng `java judge/tools/Build.java`, rồi chạy `java -jar judge/build/judge.jar exam-server --config env`. `EXAM_BIND` mặc định `0.0.0.0`, `EXAM_PUBLIC_HOST` là IPv4/tên DNS hiển thị cho client, `EXAM_SERVER_TOKEN` là bí mật khớp với web và `WEB_INTERNAL_URL` mặc định `http://web:3000`. Thay `env` bằng đường dẫn JSON chứa các khóa cùng tên để cấu hình từ file; không commit file chứa token.
+
+`java judge/tools/ExamServerTest.java` build JAR, chạy daemon loopback với API giả lập và dùng các client mẫu qua mạng thật. Cần JDK 21 và JAX-WS RI có sẵn. Cổng dựa trên catalog `published`; khởi động lại sau khi đổi catalog. API dùng mạng Docker nội bộ; chỉ publish cổng thi như hướng dẫn trong `README.md` ở gốc repo.
+
+## Harness kiểm thử cục bộ (không triển khai lên web)
+
 Bộ chấm dùng giao tiếp mạng thật với JDK 21. Để build cục bộ, đặt bản JAX-WS RI 2.3.7 đã giải nén vào `third_party/jaxws-ri/` (cần `lib/*.jar`); Dockerfile tải bản ZIP và kiểm SHA-1 khi build. Chạy từ thư mục gốc repo:
 
 ```sh
@@ -28,4 +36,4 @@ java -jar judge/build/judge.jar --submission-dir work/submission --problem-id tc
 
 `run` dùng 4 ca công khai. `submit` dùng 4 ca công khai và 6 ca ẩn, yêu cầu biến môi trường `HIDDEN_TEST_SEED` từ môi trường tin cậy. `--seed-file` tùy chọn, định dạng `{"publicSeed":1433,"nonce":"ma-job-tin-cay"}`; `nonce` chỉ dùng trong `submit`. Đọc verdict từ `result.json`; mã thoát khác 0 báo lỗi CLI/ghi kết quả. `passed` là số ca đã đạt trước lỗi đầu tiên; `total` là số ca dự kiến.
 
-**Chỉ chạy bài tin cậy ngoài sandbox.** JVM riêng và `-Xmx` không cách ly hệ thống tệp, mạng hoặc tiến trình. Cách ly, vùng kết quả riêng và giám sát OOM quy được theo tiến trình thuộc giai đoạn sandbox. Không trỏ client mẫu vào server thi thật.
+**Chỉ chạy bài tin cậy.** JVM riêng và `-Xmx` không cách ly hệ thống tệp, mạng hoặc tiến trình. CLI cũ giữ lại cho `SelfTest` và `VerifyProblems`; không có route web gọi CLI này. Không trỏ client mẫu vào server thi thật.
