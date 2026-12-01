@@ -131,6 +131,10 @@ final class ExamAttempt {
             return clip(new String(raw, 0, size, StandardCharsets.UTF_8), 128) + " [hex "
                     + HexFormat.ofDelimiter(" ").formatHex(raw, 0, size) + (size < raw.length ? " …]" : "]");
         }
+        // Ngày giờ của WS (dateTime): hiển thị dạng yyyy-MM-dd cho dễ đọc thay vì XMLGregorianCalendarImpl{}.
+        if (value instanceof javax.xml.datatype.XMLGregorianCalendar calendar)
+            return String.format("%04d-%02d-%02d", calendar.getYear(), calendar.getMonth(), calendar.getDay());
+        if (value instanceof java.time.temporal.TemporalAccessor || value instanceof java.util.Date) return String.valueOf(value);
         if (depth >= 3) return "…";
         if (value.getClass().isArray() || value instanceof List<?>) {
             var items = new StringJoiner(", ", "[", "]");
