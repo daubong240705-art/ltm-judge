@@ -15,7 +15,7 @@ Xem [kế hoạch phát triển](docs/PLAN.md) để biết phạm vi và tiêu 
 | 4 | Sandbox và worker | Chưa làm |
 | 5 | Ngân hàng đề TCP và UDP | Chưa làm |
 | 6 | Website | Đã triển khai mã; chờ kiểm thử tích hợp |
-| 7 | Ôn tập, thi thử và quản trị | Chưa làm |
+| 7 | ~~Ôn tập, thi thử và quản trị~~ | Đã bỏ |
 | 8 | Triển khai máy chủ nhà | Chưa làm |
 | 9 | RMI và dịch vụ web | Chưa làm |
 

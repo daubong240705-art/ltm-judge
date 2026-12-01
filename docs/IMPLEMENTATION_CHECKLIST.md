@@ -34,7 +34,7 @@
 - [ ] Tài khoản A không đọc được nguồn, lịch sử hoặc kết quả của B qua URL/API; kiểm tra phản hồi ca ẩn không có payload, event, hex hay stdout/stderr.
 - [ ] Chụp cả dark và light, đối chiếu token với `UI_DESIGN.md`; kiểm tra mascot đổi tư thế theo verdict và không chuyển động khi hệ điều hành yêu cầu giảm chuyển động.
 
-## Giai đoạn 7 — Ôn tập, thi thử và quản trị
+## Giai đoạn 7 — Ôn tập, thi thử và quản trị (ĐÃ BỎ — 2026-12-01, không làm)
 
 - [ ] Mở gợi ý/lời giải theo yêu cầu; yêu thích/cần làm lại còn sau tải lại; một bài sai xuất hiện đúng nhóm thống kê lỗi.
 - [ ] Hoàn tất một kỳ thi thử từ chọn số câu tới tổng kết; API không trả gợi ý, lời giải hoặc chi tiết public trong phiên thi, từ chối bài đến muộn nhưng chấm được bài nhận trước hạn.
