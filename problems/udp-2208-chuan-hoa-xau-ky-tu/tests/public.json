@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"payload":"pROGrAMMING nETwOrK exAmPLE33","request":"i20rmazr6sbe"},"expected":{"result":"Programming Network Example33"}},
+  {"ordinal":2,"input":{"payload":"pROGrAMMING nETwOrK exAmPLE55","request":"2h3a2hr2ewlju"},"expected":{"result":"Programming Network Example55"}},
+  {"ordinal":3,"input":{"payload":"pROGrAMMING nETwOrK exAmPLE62","request":"g352x6eirztj"},"expected":{"result":"Programming Network Example62"}},
+  {"ordinal":4,"input":{"payload":"pROGrAMMING nETwOrK exAmPLE24","request":"12zdhnm6pv840"},"expected":{"result":"Programming Network Example24"}}
+]

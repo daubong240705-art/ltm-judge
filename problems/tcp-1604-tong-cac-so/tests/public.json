@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"18|21|-29|0"},"expected":{"result":"10"}},
+  {"ordinal":2,"input":{"input":"-29|-23|-29|-16"},"expected":{"result":"-97"}},
+  {"ordinal":3,"input":{"input":"-3|25|4|1"},"expected":{"result":"27"}},
+  {"ordinal":4,"input":{"input":"-4|28|24|2"},"expected":{"result":"50"}}
+]

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "problemId": "tcp-2207-he-co-so-2",
+  "variant": "tcp-data",
+  "port": 2207,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "timeoutMs": 2500,
+      "type": "utf"
+    },
+    {
+      "op": "send",
+      "name": "number",
+      "timeoutMs": 2000,
+      "type": "int",
+      "value": {
+        "ref": "number"
+      }
+    },
+    {
+      "op": "expect",
+      "name": "result",
+      "timeoutMs": 2000,
+      "type": "utf",
+      "value": {
+        "ref": "result"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expectClose",
+      "name": "close",
+      "timeoutMs": 2000
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "problemId": "udp-2209-bai-toan-quan-ly-sinh-vien",
+  "variant": "udp-object",
+  "port": 2209,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "timeoutMs": 2500,
+      "type": "udpText"
+    },
+    {
+      "op": "send",
+      "name": "input",
+      "timeoutMs": 2000,
+      "type": "udpObject",
+      "value": {
+        "ref": "input"
+      },
+      "model": "UDP.Student",
+      "requestId": {
+        "mode": "capture",
+        "key": "request",
+        "bytes": 8
+      }
+    },
+    {
+      "op": "expect",
+      "name": "result",
+      "timeoutMs": 2000,
+      "type": "udpObject",
+      "value": {
+        "ref": "result"
+      },
+      "model": "UDP.Student",
+      "compare": {
+        "mode": "custom",
+        "checker": "fields"
+      },
+      "requestId": {
+        "mode": "echo",
+        "key": "request",
+        "bytes": 8
+      }
+    }
+  ]
+}

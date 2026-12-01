@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"code":"K1","email":"","id":"SV486","name":"ngUYEn van tuAN NAM"},"request":"mnycrL5P+yA="},"expected":{"result":{"code":"K1","email":"namnvt@ptit.edu.vn","id":"SV486","name":"Nguyen Van Tuan Nam"}}},
+  {"ordinal":2,"input":{"input":{"code":"K1","email":"","id":"SV698","name":"ngUYEn van tuAN NAM"},"request":"B8T/smpEvKI="},"expected":{"result":{"code":"K1","email":"namnvt@ptit.edu.vn","id":"SV698","name":"Nguyen Van Tuan Nam"}}},
+  {"ordinal":3,"input":{"input":{"code":"K1","email":"","id":"SV40","name":"ngUYEn van tuAN NAM"},"request":"5NrTu/ygYh0="},"expected":{"result":{"code":"K1","email":"namnvt@ptit.edu.vn","id":"SV40","name":"Nguyen Van Tuan Nam"}}},
+  {"ordinal":4,"input":{"input":{"code":"K1","email":"","id":"SV261","name":"ngUYEn van tuAN NAM"},"request":"sHLi90jVNEc="},"expected":{"result":{"code":"K1","email":"namnvt@ptit.edu.vn","id":"SV261","name":"Nguyen Van Tuan Nam"}}}
+]

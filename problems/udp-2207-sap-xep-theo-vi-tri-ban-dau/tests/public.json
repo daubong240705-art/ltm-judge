@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"payload":"apple:3,zoo:1,wordt:2","request":"i20rmazr6sbe"},"expected":{"result":"zoo,wordt,apple"}},
+  {"ordinal":2,"input":{"payload":"apple:3,zoo:1,wordl:2","request":"2h3a2hr2ewlju"},"expected":{"result":"zoo,wordl,apple"}},
+  {"ordinal":3,"input":{"payload":"apple:3,zoo:1,wordk:2","request":"g352x6eirztj"},"expected":{"result":"zoo,wordk,apple"}},
+  {"ordinal":4,"input":{"payload":"apple:3,zoo:1,worde:2","request":"12zdhnm6pv840"},"expected":{"result":"zoo,worde,apple"}}
+]

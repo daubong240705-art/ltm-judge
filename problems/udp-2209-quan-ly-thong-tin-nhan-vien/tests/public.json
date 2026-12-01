@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"hireDate":"2024-07-15","id":"NV486","name":"jOHn dOE","salary":3500.0},"request":"mnycrL5P+yA="},"expected":{"result":{"hireDate":"15/07/2024","id":"NV486","name":"John Doe","salary":3780.0}}},
+  {"ordinal":2,"input":{"input":{"hireDate":"2024-07-15","id":"NV90","name":"jOHn dOE","salary":3200.0},"request":"akS8oho79p0="},"expected":{"result":{"hireDate":"15/07/2024","id":"NV90","name":"John Doe","salary":3456.0}}},
+  {"ordinal":3,"input":{"input":{"hireDate":"2024-07-15","id":"NV734","name":"jOHn dOE","salary":3000.0},"request":"F9jc8LBy4vc="},"expected":{"result":{"hireDate":"15/07/2024","id":"NV734","name":"John Doe","salary":3240.0}}},
+  {"ordinal":4,"input":{"input":{"hireDate":"2024-07-15","id":"NV392","name":"jOHn dOE","salary":2900.0},"request":"VInolbUDBpM="},"expected":{"result":{"hireDate":"15/07/2024","id":"NV392","name":"John Doe","salary":3132.0}}}
+]

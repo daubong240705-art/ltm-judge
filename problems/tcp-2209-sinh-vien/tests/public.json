@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"code":"SV","gpa":2.1999998,"gpaLetter":"?","id":277}},"expected":{"result":{"code":"SV","gpa":2.1999998,"gpaLetter":"C","id":277}}},
+  {"ordinal":2,"input":{"input":{"code":"SV","gpa":2.6,"gpaLetter":"?","id":486}},"expected":{"result":{"code":"SV","gpa":2.6,"gpaLetter":"C","id":486}}},
+  {"ordinal":3,"input":{"input":{"code":"SV","gpa":2.5,"gpaLetter":"?","id":229}},"expected":{"result":{"code":"SV","gpa":2.5,"gpaLetter":"C","id":229}}},
+  {"ordinal":4,"input":{"input":{"code":"SV","gpa":2.1,"gpaLetter":"?","id":90}},"expected":{"result":{"code":"SV","gpa":2.1,"gpaLetter":"C","id":90}}}
+]

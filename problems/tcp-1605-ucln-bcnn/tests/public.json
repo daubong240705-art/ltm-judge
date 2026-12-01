@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"a":115,"b":161},"expected":{"gcd":23,"lcm":805}},
+  {"ordinal":2,"input":{"a":85,"b":119},"expected":{"gcd":17,"lcm":595}},
+  {"ordinal":3,"input":{"a":115,"b":161},"expected":{"gcd":23,"lcm":805}},
+  {"ordinal":4,"input":{"a":105,"b":147},"expected":{"gcd":21,"lcm":735}}
+]

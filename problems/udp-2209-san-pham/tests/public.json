@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"product":{"code":"P155","id":"ID877","name":"T637 thinkpad lenovo","quantity":4649},"requestId":"mnycrL5P+yA="},"expected":{"updatedProduct":{"code":"P155","id":"ID877","name":"lenovo thinkpad T637","quantity":9464}}},
+  {"ordinal":2,"input":{"product":{"code":"P424","id":"ID539","name":"T404 thinkpad lenovo","quantity":3360},"requestId":"5NrTu/ygYh0="},"expected":{"updatedProduct":{"code":"P424","id":"ID539","name":"lenovo thinkpad T404","quantity":633}}},
+  {"ordinal":3,"input":{"product":{"code":"P319","id":"ID624","name":"T987 thinkpad lenovo","quantity":4207},"requestId":"VInolbUDBpM="},"expected":{"updatedProduct":{"code":"P319","id":"ID624","name":"lenovo thinkpad T987","quantity":7024}}},
+  {"ordinal":4,"input":{"product":{"code":"P828","id":"ID646","name":"T947 thinkpad lenovo","quantity":5606},"requestId":"jiCzTUBw5Rs="},"expected":{"updatedProduct":{"code":"P828","id":"ID646","name":"lenovo thinkpad T947","quantity":6065}}}
+]

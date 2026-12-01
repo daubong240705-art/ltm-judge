@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"zeta  beta Zebra apple word33"},"expected":{"result":"Zebra apple beta word33 zeta"}},
+  {"ordinal":2,"input":{"input":"zeta  beta Zebra apple word31"},"expected":{"result":"Zebra apple beta word31 zeta"}},
+  {"ordinal":3,"input":{"input":"zeta  beta Zebra apple word77"},"expected":{"result":"Zebra apple beta word77 zeta"}},
+  {"ordinal":4,"input":{"input":"zeta  beta Zebra apple word55"},"expected":{"result":"Zebra apple beta word55 zeta"}}
+]

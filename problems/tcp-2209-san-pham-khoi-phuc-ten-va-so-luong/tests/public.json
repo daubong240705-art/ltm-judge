@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"code":"SP917","id":277,"name":"T520 thinkpad lenovo","quantity":1169}},"expected":{"result":{"code":"SP917","id":277,"name":"lenovo thinkpad T520","quantity":9611}}},
+  {"ordinal":2,"input":{"input":{"code":"SP917","id":486,"name":"T520 thinkpad lenovo","quantity":1209}},"expected":{"result":{"code":"SP917","id":486,"name":"lenovo thinkpad T520","quantity":9021}}},
+  {"ordinal":3,"input":{"input":{"code":"SP917","id":229,"name":"T520 thinkpad lenovo","quantity":1149}},"expected":{"result":{"code":"SP917","id":229,"name":"lenovo thinkpad T520","quantity":9411}}},
+  {"ordinal":4,"input":{"input":{"code":"SP917","id":90,"name":"T520 thinkpad lenovo","quantity":1239}},"expected":{"result":{"code":"SP917","id":90,"name":"lenovo thinkpad T520","quantity":9321}}}
+]

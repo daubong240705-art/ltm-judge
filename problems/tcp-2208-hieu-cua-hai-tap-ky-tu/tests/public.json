@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"first":"AACc?C?2?!AabaCCbCCbé","second":"Ac1 "},"expected":{"difference":"C?C?2?!abaCCbCCbé"}},
+  {"ordinal":2,"input":{"first":"AACcB!1cC12 ","second":"Ac?"},"expected":{"difference":"CB!1C12 "}},
+  {"ordinal":3,"input":{"first":"AACcA!! 1C bCB1C","second":"Ac?"},"expected":{"difference":"C!! 1C bCB1C"}},
+  {"ordinal":4,"input":{"first":"AACccéa 2b1A3Abéé3c2C! é1c","second":"Ac1 "},"expected":{"difference":"Céa2b3béé32C!é"}}
+]

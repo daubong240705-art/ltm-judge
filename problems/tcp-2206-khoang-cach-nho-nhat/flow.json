@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "problemId": "tcp-2206-khoang-cach-nho-nhat",
+  "variant": "tcp-byte",
+  "port": 2206,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "timeoutMs": 2500,
+      "type": "bytes",
+      "framing": {
+        "mode": "fixedBytes",
+        "length": {
+          "ref": "identityBytes"
+        }
+      }
+    },
+    {
+      "op": "send",
+      "name": "input",
+      "timeoutMs": 2000,
+      "type": "bytes",
+      "value": {
+        "ref": "input"
+      },
+      "framing": {
+        "mode": "eof"
+      }
+    },
+    {
+      "op": "expect",
+      "name": "result",
+      "timeoutMs": 2000,
+      "type": "bytes",
+      "value": {
+        "ref": "result"
+      },
+      "compare": "exact",
+      "framing": {
+        "mode": "eof"
+      }
+    },
+    {
+      "op": "expectClose",
+      "name": "close",
+      "timeoutMs": 2000
+    }
+  ]
+}

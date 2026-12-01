@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"ba!aZb 3Q"},"expected":{"result":"baZQ"}},
+  {"ordinal":2,"input":{"input":"ba!aZb 1Q"},"expected":{"result":"baZQ"}},
+  {"ordinal":3,"input":{"input":"ba!aZb 7Q"},"expected":{"result":"baZQ"}},
+  {"ordinal":4,"input":{"input":"ba!aZb 5Q"},"expected":{"result":"baZQ"}}
+]

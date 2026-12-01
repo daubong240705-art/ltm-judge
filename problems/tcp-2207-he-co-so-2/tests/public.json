@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"number":5885},"expected":{"result":"1011011111101"}},
+  {"ordinal":2,"input":{"number":22843},"expected":{"result":"101100100111011"}},
+  {"ordinal":3,"input":{"number":29691},"expected":{"result":"111001111111011"}},
+  {"ordinal":4,"input":{"number":17038},"expected":{"result":"100001010001110"}}
+]

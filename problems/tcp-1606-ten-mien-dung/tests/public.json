@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"domains":"z333.edu, ptit.vn, abc.edu.vn, a.edu"},"expected":{"result":"z333.edu, a.edu"}},
+  {"ordinal":2,"input":{"domains":"z431.edu, ptit.vn, abc.edu.vn, a.edu"},"expected":{"result":"z431.edu, a.edu"}},
+  {"ordinal":3,"input":{"domains":"z877.edu, ptit.vn, abc.edu.vn, a.edu"},"expected":{"result":"z877.edu, a.edu"}},
+  {"ordinal":4,"input":{"domains":"z155.edu, ptit.vn, abc.edu.vn, a.edu"},"expected":{"result":"z155.edu, a.edu"}}
+]

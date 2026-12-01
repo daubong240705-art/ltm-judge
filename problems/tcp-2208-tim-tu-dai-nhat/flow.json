@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "problemId": "tcp-2208-tim-tu-dai-nhat",
+  "variant": "tcp-char",
+  "port": 2208,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "timeoutMs": 2500,
+      "type": "line"
+    },
+    {
+      "op": "send",
+      "name": "input",
+      "timeoutMs": 2000,
+      "type": "line",
+      "value": {
+        "ref": "input"
+      }
+    },
+    {
+      "op": "expect",
+      "name": "longest",
+      "timeoutMs": 2000,
+      "type": "line",
+      "value": {
+        "ref": "longest"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expect",
+      "name": "index",
+      "timeoutMs": 2000,
+      "type": "line",
+      "value": {
+        "ref": "index"
+      },
+      "compare": "int"
+    },
+    {
+      "op": "expectClose",
+      "name": "close",
+      "timeoutMs": 2000
+    }
+  ],
+  "lineEndings": "lfOrCrLf"
+}

@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"jklmnojklm"},"expected":{"result":"jklmno;6"}},
+  {"ordinal":2,"input":{"input":"efghijefgh"},"expected":{"result":"efghij;6"}},
+  {"ordinal":3,"input":{"input":"efghijefgh"},"expected":{"result":"efghij;6"}},
+  {"ordinal":4,"input":{"input":"qrstuvqrst"},"expected":{"result":"qrstuv;6"}}
+]

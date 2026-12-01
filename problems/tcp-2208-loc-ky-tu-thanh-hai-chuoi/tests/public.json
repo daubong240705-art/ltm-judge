@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"t#Y@z33!x"},"expected":{"lettersDigits":"tYz33x","specials":"#@!"}},
+  {"ordinal":2,"input":{"input":"t#Y@z31!x"},"expected":{"lettersDigits":"tYz31x","specials":"#@!"}},
+  {"ordinal":3,"input":{"input":"t#Y@z77!x"},"expected":{"lettersDigits":"tYz77x","specials":"#@!"}},
+  {"ordinal":4,"input":{"input":"t#Y@z55!x"},"expected":{"lettersDigits":"tYz55x","specials":"#@!"}}
+]

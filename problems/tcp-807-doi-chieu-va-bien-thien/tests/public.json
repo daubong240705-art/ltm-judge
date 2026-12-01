@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"numbers":"3,7,7,6,11"},"expected":{"turns":2,"variation":10}},
+  {"ordinal":2,"input":{"numbers":"21,25,25,24,29"},"expected":{"turns":2,"variation":10}},
+  {"ordinal":3,"input":{"numbers":"27,31,31,30,35"},"expected":{"turns":2,"variation":10}},
+  {"ordinal":4,"input":{"numbers":"25,29,29,28,33"},"expected":{"turns":2,"variation":10}}
+]

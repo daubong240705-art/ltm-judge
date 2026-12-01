@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "problemId": "tcp-1605-tong-hieu-tich",
+  "variant": "tcp-data",
+  "port": 1605,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "timeoutMs": 2500,
+      "type": "utf"
+    },
+    {
+      "op": "send",
+      "name": "a",
+      "timeoutMs": 2000,
+      "type": "int",
+      "value": {
+        "ref": "a"
+      }
+    },
+    {
+      "op": "send",
+      "name": "b",
+      "timeoutMs": 2000,
+      "type": "int",
+      "value": {
+        "ref": "b"
+      }
+    },
+    {
+      "op": "expect",
+      "name": "sum",
+      "timeoutMs": 2000,
+      "type": "int",
+      "value": {
+        "ref": "sum"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expect",
+      "name": "difference",
+      "timeoutMs": 2000,
+      "type": "int",
+      "value": {
+        "ref": "difference"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expect",
+      "name": "product",
+      "timeoutMs": 2000,
+      "type": "int",
+      "value": {
+        "ref": "product"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expectClose",
+      "name": "close",
+      "timeoutMs": 2000
+    }
+  ]
+}

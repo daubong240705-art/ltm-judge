@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "problemId": "tcp-2207-tung-xuc-xac",
+  "variant": "tcp-data",
+  "port": 2207,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "timeoutMs": 2500,
+      "type": "utf"
+    },
+    {
+      "op": "send",
+      "name": "n",
+      "timeoutMs": 2000,
+      "type": "int",
+      "value": {
+        "ref": "n"
+      }
+    },
+    {
+      "op": "repeat",
+      "name": "rollsGroup",
+      "timeoutMs": 2000,
+      "count": {
+        "ref": "n"
+      },
+      "steps": [
+        {
+          "op": "send",
+          "name": "rolls",
+          "timeoutMs": 2000,
+          "type": "int",
+          "value": {
+            "ref": "rolls"
+          }
+        }
+      ]
+    },
+    {
+      "op": "repeat",
+      "name": "probabilitiesGroup",
+      "timeoutMs": 2000,
+      "count": 6,
+      "steps": [
+        {
+          "op": "expect",
+          "name": "probabilities",
+          "timeoutMs": 2000,
+          "type": "float",
+          "value": {
+            "ref": "probabilities"
+          },
+          "compare": {
+            "mode": "double",
+            "eps": 1e-05
+          }
+        }
+      ]
+    },
+    {
+      "op": "expectClose",
+      "name": "close",
+      "timeoutMs": 2000
+    }
+  ]
+}

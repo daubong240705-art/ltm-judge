@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"ciphertext":"Abc XYZ! 31","shift":10},"expected":{"plaintext":"Qrs NOP! 31"}},
+  {"ordinal":2,"input":{"ciphertext":"Abc XYZ! 55","shift":10},"expected":{"plaintext":"Qrs NOP! 55"}},
+  {"ordinal":3,"input":{"ciphertext":"Abc XYZ! 49","shift":2},"expected":{"plaintext":"Yza VWX! 49"}},
+  {"ordinal":4,"input":{"ciphertext":"Abc XYZ! 2","shift":3},"expected":{"plaintext":"Xyz UVW! 2"}}
+]

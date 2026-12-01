@@ -1,0 +1,20 @@
+import java.net.Socket;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        String host = System.getenv().getOrDefault("SELFTEST_HOST", "127.0.0.1");
+        String identity = System.getenv().getOrDefault("SELFTEST_ID", "studentCode;qCode");
+        try (Socket socket = new Socket(host, 1604)) {
+            var output = socket.getOutputStream();
+            output.write(identity.getBytes(StandardCharsets.UTF_8));
+            output.flush();
+            String input = new String(socket.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+            output.write(solve(input).getBytes(StandardCharsets.UTF_8));
+        }
+    }
+    static String solve(String input) {
+        throw new UnsupportedOperationException("Chưa xử lý dữ liệu.");
+    }
+}
