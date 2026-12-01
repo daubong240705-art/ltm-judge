@@ -1,0 +1,88 @@
+{
+  "id": "ws-objectservice-bai-toan-quan-ly-sinh-vien",
+  "title": "Bài toán quản lý sinh viên",
+  "qcodes": [
+    "2RjVBzv0"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+      "ref": "ĐỀ SỐ 1 [B21DCCN001] · Bài 3 · dòng 27"
+    }
+  ],
+  "protocol": "WS",
+  "variant": "ws-object",
+  "port": 8080,
+  "service": "ObjectService",
+  "model": {
+    "class": "vn.medianews.StudentY",
+    "serialVersionUID": null,
+    "fields": [
+      [
+        "studentId",
+        "String"
+      ],
+      [
+        "name",
+        "String"
+      ],
+      [
+        "subject",
+        "String"
+      ],
+      [
+        "score",
+        "float"
+      ]
+    ]
+  },
+  "flow": [
+    {
+      "dir": "S->C",
+      "type": "rpc-return",
+      "name": "input",
+      "method": "requestListStudentY",
+      "args": [
+        "studentCode",
+        "qCode"
+      ],
+      "javaType": "StudentY"
+    },
+    {
+      "dir": "C->S",
+      "type": "rpc-submit",
+      "name": "result",
+      "method": "submitListStudentY",
+      "args": [
+        "studentCode",
+        "qCode",
+        "result"
+      ],
+      "javaType": "StudentY"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Lọc và giữ lại sinh viên có điểm số cao nhất theo từng môn học (giữ nguyên thứ tự xuất hiện trong danh sách ban đầu).",
+  "examples": [],
+  "knowledge": [
+    "SOAP",
+    "Object"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": null,
+  "issues": [],
+  "scope": "later",
+  "status": "published",
+  "version": "1",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [],
+  "hints": [],
+  "statement": "Một dịch vụ web (SOAP) được mô tả trong tệp `ObjectService.wsdl`, triển khai tại `http://<Exam Server>:8080/JNPWS/ObjectService?wsdl`.\n\nViết chương trình client (WS client) giao tiếp với `ObjectService` để thực hiện:\n\na. Gọi phương thức `requestListStudentY` với tham số `studentCode` và `qCode` để nhận về dữ liệu `StudentY`. Các thuộc tính của `StudentY`:\n\n- `studentId`: kiểu `String`\n- `name`: kiểu `String`\n- `subject`: kiểu `String`\n- `score`: kiểu `float`\n\nb. Lọc và giữ lại sinh viên có điểm số cao nhất theo từng môn học (giữ nguyên thứ tự xuất hiện trong danh sách ban đầu).\n\nc. Gọi phương thức `submitListStudentY` để gửi kết quả trở lại server.\n\nd. Kết thúc chương trình client.",
+  "statementMarkdown": "Một dịch vụ web (SOAP) được mô tả trong tệp `ObjectService.wsdl`, triển khai tại `http://<Exam Server>:8080/JNPWS/ObjectService?wsdl`.\n\nViết chương trình client (WS client) giao tiếp với `ObjectService` để thực hiện:\n\na. Gọi phương thức `requestListStudentY` với tham số `studentCode` và `qCode` để nhận về dữ liệu `StudentY`. Các thuộc tính của `StudentY`:\n\n- `studentId`: kiểu `String`\n- `name`: kiểu `String`\n- `subject`: kiểu `String`\n- `score`: kiểu `float`\n\nb. Lọc và giữ lại sinh viên có điểm số cao nhất theo từng môn học (giữ nguyên thứ tự xuất hiện trong danh sách ban đầu).\n\nc. Gọi phương thức `submitListStudentY` để gửi kết quả trở lại server.\n\nd. Kết thúc chương trình client.",
+  "originalStatement": "[Mã câu hỏi (qCode): 2RjVBzv0].  Một dịch vụ web được định nghĩa và mô tả trong tệp ObjectService.wsdl, được triển khai trên server tại URL http://<Exam_IP>:8080/JNPWS/ObjectService?wsdl để xử lý các bài toán với đối tượng.\nYêu cầu: Viết chương trình tại máy trạm (WS client) để giao tiếp với ObjectService thực hiện các công việc sau:\na. Triệu gọi phương thức requestListStudentY với tham số đầu vào là mã sinh viên (studentCode) và mã câu hỏi (qCode) để nhận về danh sách đối tượng StudentY từ server. Mỗi đối tượng Student có các thuộc tính:\n•studentId: kiểu String, đại diện cho mã sinh viên.\n•name: kiểu String, đại diện cho tên sinh viên.\n•subject: kiểu String, đại diện cho tên môn học.\n•score: kiểu float, đại diện cho điểm số của sinh viên trong môn học.\nb. Thực hiện: Lọc và giữ lại sinh viên có điểm số cao nhất theo từng môn học\nc. Triệu gọi phương thức submitListStudentY(String studentCode, String qCode, List<StudentY> studentYs) để gửi danh sách sinh viên đạt điểm cao nhất theo từng môn học trở lại server. (Lưu ý bảo toàn vị trí xuất hiện của sinh viên trong danh sách ban đầu)\nd. Kết thúc chương trình client."
+}

@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"discount":19,"id":3155,"name":"product-TLR3","price":1555.92}},"expected":{"result":{"discount":19,"id":3155,"name":"product-TLR3","price":1376.12}}},
+  {"ordinal":2,"input":{"input":{"discount":35,"id":3539,"name":"product-BJEA","price":496.06}},"expected":{"result":{"discount":35,"id":3539,"name":"product-BJEA","price":348.23}}},
+  {"ordinal":3,"input":{"input":{"discount":26,"id":8458,"name":"product-IM20","price":526.73}},"expected":{"result":{"discount":26,"id":8458,"name":"product-IM20","price":420.96}}},
+  {"ordinal":4,"input":{"input":{"discount":40,"id":4455,"name":"product-DM6B","price":1204.82}},"expected":{"result":{"discount":40,"id":4455,"name":"product-DM6B","price":795.72}}}
+]

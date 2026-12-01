@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "problemId": "ws-object-jnp-1433",
+  "variant": "ws-object",
+  "port": 2221,
+  "timeoutMs": 10000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "call",
+      "name": "input",
+      "service": "ObjectService",
+      "method": "requestListEmployeeY",
+      "direction": "request",
+      "timeoutMs": 8000,
+      "value": {
+        "ref": "input"
+      }
+    },
+    {
+      "op": "call",
+      "name": "result",
+      "service": "ObjectService",
+      "method": "submitListEmployeeY",
+      "direction": "submit",
+      "timeoutMs": 8000,
+      "value": {
+        "ref": "result"
+      },
+      "compare": {
+        "mode": "custom",
+        "checker": "result"
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "ws-objectservice-bai-toan-quan-ly-khach-hang-khong-hoat-dong",
+  "title": "Bài toán quản lý khách hàng không hoạt động",
+  "qcodes": [
+    "aYiLQ3wo"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+      "ref": "ĐỀ SỐ 5 [B21DCCN005] · Bài 3 · dòng 123"
+    }
+  ],
+  "protocol": "WS",
+  "variant": "ws-object",
+  "port": 8080,
+  "service": "ObjectService",
+  "model": {
+    "class": "vn.medianews.CustomerY",
+    "serialVersionUID": null,
+    "fields": [
+      [
+        "customerId",
+        "String"
+      ],
+      [
+        "lastTransactionDate",
+        "Date"
+      ]
+    ]
+  },
+  "flow": [
+    {
+      "dir": "S->C",
+      "type": "rpc-return",
+      "name": "input",
+      "method": "requestListCustomerY",
+      "args": [
+        "studentCode",
+        "qCode"
+      ],
+      "javaType": "CustomerY"
+    },
+    {
+      "dir": "C->S",
+      "type": "rpc-submit",
+      "name": "result",
+      "method": "submitListCustomerY",
+      "args": [
+        "studentCode",
+        "qCode",
+        "result"
+      ],
+      "javaType": "CustomerY"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Lọc và giữ lại các khách hàng **chưa có giao dịch nào trong vòng 6 tháng qua** (so với ngày hiện tại), giữ nguyên thứ tự ban đầu.",
+  "examples": [],
+  "knowledge": [
+    "SOAP",
+    "Object"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": null,
+  "issues": [],
+  "scope": "later",
+  "status": "published",
+  "version": "1",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [],
+  "hints": [],
+  "statement": "Một dịch vụ web (SOAP) được mô tả trong tệp `ObjectService.wsdl`, triển khai tại `http://<Exam Server>:8080/JNPWS/ObjectService?wsdl`.\n\nViết chương trình client (WS client) giao tiếp với `ObjectService` để thực hiện:\n\na. Gọi phương thức `requestListCustomerY` với tham số `studentCode` và `qCode` để nhận về dữ liệu `CustomerY`. Các thuộc tính của `CustomerY`:\n\n- `customerId`: kiểu `String`\n- `lastTransactionDate`: kiểu `Date`\n\nb. Lọc và giữ lại các khách hàng **chưa có giao dịch nào trong vòng 6 tháng qua** (so với ngày hiện tại), giữ nguyên thứ tự ban đầu.\n\nc. Gọi phương thức `submitListCustomerY` để gửi kết quả trở lại server.\n\nd. Kết thúc chương trình client.",
+  "statementMarkdown": "Một dịch vụ web (SOAP) được mô tả trong tệp `ObjectService.wsdl`, triển khai tại `http://<Exam Server>:8080/JNPWS/ObjectService?wsdl`.\n\nViết chương trình client (WS client) giao tiếp với `ObjectService` để thực hiện:\n\na. Gọi phương thức `requestListCustomerY` với tham số `studentCode` và `qCode` để nhận về dữ liệu `CustomerY`. Các thuộc tính của `CustomerY`:\n\n- `customerId`: kiểu `String`\n- `lastTransactionDate`: kiểu `Date`\n\nb. Lọc và giữ lại các khách hàng **chưa có giao dịch nào trong vòng 6 tháng qua** (so với ngày hiện tại), giữ nguyên thứ tự ban đầu.\n\nc. Gọi phương thức `submitListCustomerY` để gửi kết quả trở lại server.\n\nd. Kết thúc chương trình client.",
+  "originalStatement": "[Mã câu hỏi (qCode): aYiLQ3wo]. Một dịch vụ web được định nghĩa và mô tả trong tệp ObjectService.wsdl,đượctriểnkhaitrênservertạiURL http://<Exam_IP>:8080/JNPWS/ObjectService?wsdl để xử lý các bài toán với đối tượng.\nYêu cầu: Viết chương trình tại máy trạm (WS client) để giao tiếp với ObjectService thực hiện các công việc sau:\nTriệu gọi phương thức requestListCustomerY với tham số đầu vào là mã sinh viên (studentCode) và mã câu hỏi (qCode) để nhận về danh sách đối tượng CustomerY từ server. Mỗi đối tượng CustomerY có các thuộc tính:\ncustomerId: kiểu String, đại diện cho mã khách hàng.\nlastTransactionDate: kiểu Date, đại diện cho ngày giao dịch gần nhất của khách hàng.\nLọc và giữ lại các khách hàng chưa có giao dịch nào trong vòng 6 tháng qua (so với ngày hiện tại).\nTriệu gọi phương thức submitListCustomerY(String studentCode, String qCode, List<CustomerY> customerYs)  để gửi danh sách các khách hàng không hoạt động trong 6 tháng trở lại server.\nKết thúc chương trình client."
+}

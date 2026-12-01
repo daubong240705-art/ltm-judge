@@ -1,0 +1,69 @@
+{
+  "id": "tcp-data-jnp-1821",
+  "title": "Tổng doanh thu và nhóm có doanh thu cao nhất",
+  "qcodes": [],
+  "sources": [
+    {
+      "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+      "ref": "Q1821"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-data",
+  "port": 2207,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "utf",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "int",
+      "name": "n"
+    },
+    {
+      "dir": "S->C",
+      "type": "utf/double/int",
+      "name": "category, amount, quantity (n lần)"
+    },
+    {
+      "dir": "C->S",
+      "type": "utf",
+      "name": "result"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Tổng doanh thu và nhóm có doanh thu cao nhất",
+  "examples": [
+    {
+      "input": "n=1; BOOK, 120.50, 3",
+      "output": "category=BOOK;total=361.50;records=1"
+    }
+  ],
+  "knowledge": [
+    "TCP",
+    "DataInputStream",
+    "DataOutputStream"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": null,
+  "issues": [],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [],
+  "hints": [],
+  "statement": "Viết chương trình client kết nối TCP tới Exam Server tại cổng 2207, dùng `DataInputStream`/`DataOutputStream` để trao đổi dữ liệu.\n\na. Gửi chuỗi `studentCode;qCode` bằng `writeUTF`.\n\n**Ví dụ:** `B21DCCN001;A1B2C3D4`\n\nb. Nhận từ server một số nguyên `n` (`readInt`), sau đó nhận `n` bản ghi; mỗi bản ghi gồm lần lượt:\n- `category` bằng `readUTF`,\n- `amount` bằng `readDouble`,\n- `quantity` bằng `readInt`.\n\n**Ví dụ bản ghi:** `BOOK, 120.50, 3`\n\nc. Doanh thu của mỗi bản ghi là `amount * quantity`. Tính tổng doanh thu của toàn bộ bản ghi và tìm `category` có tổng doanh thu lớn nhất; nếu bằng nhau, chọn `category` nhỏ hơn theo thứ tự từ điển.\n\nd. Gửi kết quả bằng `writeUTF` theo định dạng `category=<category>;total=<tổng>;records=<n>`, tổng làm tròn 2 chữ số thập phân.\n\n**Ví dụ:** `category=BOOK;total=361.50;records=1`\n\ne. Đóng kết nối và kết thúc chương trình.",
+  "statementMarkdown": "Viết chương trình client kết nối TCP tới Exam Server tại cổng 2207, dùng `DataInputStream`/`DataOutputStream` để trao đổi dữ liệu.\n\na. Gửi chuỗi `studentCode;qCode` bằng `writeUTF`.\n\n**Ví dụ:** `B21DCCN001;A1B2C3D4`\n\nb. Nhận từ server một số nguyên `n` (`readInt`), sau đó nhận `n` bản ghi; mỗi bản ghi gồm lần lượt:\n- `category` bằng `readUTF`,\n- `amount` bằng `readDouble`,\n- `quantity` bằng `readInt`.\n\n**Ví dụ bản ghi:** `BOOK, 120.50, 3`\n\nc. Doanh thu của mỗi bản ghi là `amount * quantity`. Tính tổng doanh thu của toàn bộ bản ghi và tìm `category` có tổng doanh thu lớn nhất; nếu bằng nhau, chọn `category` nhỏ hơn theo thứ tự từ điển.\n\nd. Gửi kết quả bằng `writeUTF` theo định dạng `category=<category>;total=<tổng>;records=<n>`, tổng làm tròn 2 chữ số thập phân.\n\n**Ví dụ:** `category=BOOK;total=361.50;records=1`\n\ne. Đóng kết nối và kết thúc chương trình.",
+  "originalStatement": "Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 2207, sử dụng DataInputStream và DataOutputStream để trao đổi dữ liệu.\nYêu cầu\na. Gửi chuỗi chứa mã sinh viên và mã câu hỏi bằng phương thức writeUTF theo định dạng studentCode;qCode. Ví dụ: B21DCCN001;A1B2C3D4.\nb. Nhận từ server một số nguyên n, sau đó nhận n bản ghi; mỗi bản ghi gồm category bằng readUTF, amount bằng readDouble, và quantity bằng readInt. Ví dụ bản ghi: BOOK,120.50,3.\nc. Tính doanh thu từng bản ghi là amount * quantity, cộng tổng toàn bộ doanh thu và xác định category có tổng doanh thu lớn nhất; nếu bằng nhau chọn category theo thứ tự từ điển nhỏ hơn.\nd. Gửi kết quả bằng writeUTF theo định dạng category=<category>;total=<tổng>;records=<n>, làm tròn tổng 02 chữ số thập phân. Ví dụ: category=BOOK;total=361.50;records=1.\ne. Đóng kết nối hoặc kết thúc client sau khi nộp kết quả."
+}

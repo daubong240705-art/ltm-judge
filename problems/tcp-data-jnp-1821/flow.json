@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "problemId": "tcp-data-jnp-1821",
+  "variant": "tcp-data",
+  "port": 2207,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "timeoutMs": 2500,
+      "type": "utf"
+    },
+    {
+      "op": "send",
+      "name": "n",
+      "timeoutMs": 2000,
+      "type": "int",
+      "value": {
+        "ref": "n"
+      }
+    },
+    {
+      "op": "repeat",
+      "name": "recordsGroup",
+      "timeoutMs": 2000,
+      "count": {
+        "ref": "n"
+      },
+      "steps": [
+        {
+          "op": "send",
+          "name": "categories",
+          "timeoutMs": 2000,
+          "type": "utf",
+          "value": {
+            "ref": "categories"
+          }
+        },
+        {
+          "op": "send",
+          "name": "amounts",
+          "timeoutMs": 2000,
+          "type": "double",
+          "value": {
+            "ref": "amounts"
+          }
+        },
+        {
+          "op": "send",
+          "name": "quantities",
+          "timeoutMs": 2000,
+          "type": "int",
+          "value": {
+            "ref": "quantities"
+          }
+        }
+      ]
+    },
+    {
+      "op": "expect",
+      "name": "result",
+      "timeoutMs": 2000,
+      "type": "utf",
+      "value": {
+        "ref": "result"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expectClose",
+      "name": "close",
+      "timeoutMs": 2000
+    }
+  ]
+}

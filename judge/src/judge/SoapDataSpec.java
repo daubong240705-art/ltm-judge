@@ -11,7 +11,11 @@ enum SoapDataSpec implements ProblemSpec {
         int size = random.nextInt(5, 18);
         Object input = switch (this) {
             case DIVISORS -> random.nextInt(1, 10_001) + random.nextInt(10_000) / 10_000.0;
-            case FRACTION -> random.nextInt(-99_999, 100_000) / 100.0;
+            case FRACTION -> {
+                // Luôn có phân số rút gọn được (tử chẵn hoặc chia hết cho 5) để lời giải quên rút gọn bị bắt.
+                int k; do k = random.nextInt(-99_999, 100_000); while (k == 0 || (k % 2 != 0 && k % 5 != 0));
+                yield k / 100.0;
+            }
             case FACTORS -> numbers(random, size, 2, 5_001, List.of(28));
             case FREQUENCIES, DISTINCT -> numbers(random, size, 0, 11, List.of(3, 1, 3));
             case LARGEST -> numbers(random, size, 0, 40_001, List.of(3, 30, 34));

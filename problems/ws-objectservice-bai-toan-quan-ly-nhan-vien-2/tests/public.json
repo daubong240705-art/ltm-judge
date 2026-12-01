@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"endDate":"2023-05-27T12:00:00.000Z","startDate":"2023-04-18T12:00:00.000Z","workingDays":0}},"expected":{"result":{"endDate":"2023-05-27T12:00:00.000Z","startDate":"2023-04-18T12:00:00.000Z","workingDays":29}}},
+  {"ordinal":2,"input":{"input":{"endDate":"2021-04-06T12:00:00.000Z","startDate":"2021-02-19T12:00:00.000Z","workingDays":0}},"expected":{"result":{"endDate":"2021-04-06T12:00:00.000Z","startDate":"2021-02-19T12:00:00.000Z","workingDays":33}}},
+  {"ordinal":3,"input":{"input":{"endDate":"2021-09-15T12:00:00.000Z","startDate":"2021-09-01T12:00:00.000Z","workingDays":0}},"expected":{"result":{"endDate":"2021-09-15T12:00:00.000Z","startDate":"2021-09-01T12:00:00.000Z","workingDays":11}}},
+  {"ordinal":4,"input":{"input":{"endDate":"2024-08-28T12:00:00.000Z","startDate":"2024-07-25T12:00:00.000Z","workingDays":0}},"expected":{"result":{"endDate":"2024-08-28T12:00:00.000Z","startDate":"2024-07-25T12:00:00.000Z","workingDays":25}}}
+]

@@ -21,14 +21,13 @@ class Build {
                     var models = new ArrayList<Path>();
                     collect(problem.resolve("model"), models);
                     for (Path model : models) {
-                        String name = model.getFileName().toString();
-                        if ("RMI".equals(model.getParent().getFileName().toString())
-                                && Set.of("ByteService.java", "CharacterService.java", "DataService.java", "ObjectService.java").contains(name)) {
-                            Path previous = rmiContracts.putIfAbsent(name, model);
-                            if (previous != null) {
-                                if (Files.mismatch(previous, model) != -1) throw new IOException("Hợp đồng RMI không khớp: " + model);
-                                continue;
-                            }
+                        // Nhiều đề có thể dùng chung một model (vd TCP.Product, RMI.DataService): chỉ biên dịch một lần
+                        // khi nội dung giống hệt; khác nội dung là lỗi vì JVM của Exam Server chỉ có một lớp cùng tên.
+                        String key = problem.resolve("model").relativize(model).toString().replace('\\', '/');
+                        Path previous = rmiContracts.putIfAbsent(key, model);
+                        if (previous != null) {
+                            if (Files.mismatch(previous, model) != -1) throw new IOException("Model trùng tên nhưng khác nội dung: " + key + " (" + previous + " vs " + model + ")");
+                            continue;
                         }
                         sources.add(model);
                     }

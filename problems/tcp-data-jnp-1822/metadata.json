@@ -1,0 +1,69 @@
+{
+  "id": "tcp-data-jnp-1822",
+  "title": "Trung bình cắt biên và độ lệch chuẩn",
+  "qcodes": [],
+  "sources": [
+    {
+      "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+      "ref": "Q1822"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-data",
+  "port": 2207,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "utf",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "int",
+      "name": "n"
+    },
+    {
+      "dir": "S->C",
+      "type": "double",
+      "name": "values (n lần)"
+    },
+    {
+      "dir": "C->S",
+      "type": "utf",
+      "name": "result"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Trung bình cắt biên và độ lệch chuẩn",
+  "examples": [
+    {
+      "input": "n=4; 12.50, 30.00, 45.25, 80.00",
+      "output": "trimmedAvg=37.63;stddev=24.84;outliers=1"
+    }
+  ],
+  "knowledge": [
+    "TCP",
+    "DataInputStream",
+    "DataOutputStream"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": null,
+  "issues": [],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [],
+  "hints": [],
+  "statement": "Viết chương trình client kết nối TCP tới Exam Server tại cổng 2207, dùng `DataInputStream`/`DataOutputStream` để trao đổi dữ liệu.\n\na. Gửi chuỗi `studentCode;qCode` bằng `writeUTF`.\n\n**Ví dụ:** `B21DCCN001;A1B2C3D4`\n\nb. Nhận từ server một số nguyên `n` (`readInt`), sau đó nhận `n` giá trị `double` (`readDouble`) là các độ trễ.\n\n**Ví dụ:** `12.50, 30.00, 45.25, 80.00`\n\nc. Tính:\n- `trimmedAvg`: trung bình sau khi bỏ **một** giá trị nhỏ nhất và **một** giá trị lớn nhất;\n- `stddev`: độ lệch chuẩn của **toàn bộ** dãy (chia cho `n`);\n- `outliers`: số giá trị lớn hơn `average + stddev`, với `average` là trung bình của toàn bộ dãy.\n\nd. Gửi kết quả bằng `writeUTF` theo định dạng `trimmedAvg=<avg>;stddev=<stddev>;outliers=<n>`, các số thực làm tròn 2 chữ số thập phân.\n\n**Ví dụ:** dãy trên → gửi `trimmedAvg=37.63;stddev=24.84;outliers=1`\n\ne. Đóng kết nối và kết thúc chương trình.",
+  "statementMarkdown": "Viết chương trình client kết nối TCP tới Exam Server tại cổng 2207, dùng `DataInputStream`/`DataOutputStream` để trao đổi dữ liệu.\n\na. Gửi chuỗi `studentCode;qCode` bằng `writeUTF`.\n\n**Ví dụ:** `B21DCCN001;A1B2C3D4`\n\nb. Nhận từ server một số nguyên `n` (`readInt`), sau đó nhận `n` giá trị `double` (`readDouble`) là các độ trễ.\n\n**Ví dụ:** `12.50, 30.00, 45.25, 80.00`\n\nc. Tính:\n- `trimmedAvg`: trung bình sau khi bỏ **một** giá trị nhỏ nhất và **một** giá trị lớn nhất;\n- `stddev`: độ lệch chuẩn của **toàn bộ** dãy (chia cho `n`);\n- `outliers`: số giá trị lớn hơn `average + stddev`, với `average` là trung bình của toàn bộ dãy.\n\nd. Gửi kết quả bằng `writeUTF` theo định dạng `trimmedAvg=<avg>;stddev=<stddev>;outliers=<n>`, các số thực làm tròn 2 chữ số thập phân.\n\n**Ví dụ:** dãy trên → gửi `trimmedAvg=37.63;stddev=24.84;outliers=1`\n\ne. Đóng kết nối và kết thúc chương trình.",
+  "originalStatement": "Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 2207, sử dụng DataInputStream và DataOutputStream để trao đổi dữ liệu.\nYêu cầu\na. Gửi chuỗi chứa mã sinh viên và mã câu hỏi bằng phương thức writeUTF theo định dạng studentCode;qCode. Ví dụ: B21DCCN001;A1B2C3D4.\nb. Nhận từ server một số nguyên n, sau đó nhận n giá trị double biểu diễn độ trễ. Ví dụ: 12.50,30.00,45.25,80.00.\nc. Tính trung bình sau khi loại một giá trị nhỏ nhất và một giá trị lớn nhất, tính độ lệch chuẩn trên toàn bộ dãy, và đếm số giá trị lớn hơn average + stddev.\nd. Gửi kết quả bằng writeUTF theo định dạng trimmedAvg=<avg>;stddev=<stddev>;outliers=<n>, các số thực làm tròn 02 chữ số thập phân. Ví dụ: trimmedAvg=37.63;stddev=24.84;outliers=1.\ne. Đóng kết nối hoặc kết thúc client sau khi nộp kết quả."
+}

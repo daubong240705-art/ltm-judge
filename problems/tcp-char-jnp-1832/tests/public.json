@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"data":"refund, User login order? order! order login! Status. Status? order payment status, payment. user"},"expected":{"result":"order_order=2|login_order=1|login_status=1"}},
+  {"ordinal":2,"input":{"data":"payment Payment? account. Ticket. Account! payment! payment"},"expected":{"result":"payment_payment=2|account_payment=1|account_ticket=1"}},
+  {"ordinal":3,"input":{"data":"payment Account user order. ticket, user! status status refund!"},"expected":{"result":"account_user=1|order_ticket=1|payment_account=1"}},
+  {"ordinal":4,"input":{"data":"User? Account! Status status payment. order, Payment, Ticket"},"expected":{"result":"account_status=1|order_payment=1|payment_order=1"}}
+]

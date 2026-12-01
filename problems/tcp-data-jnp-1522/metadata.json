@@ -1,0 +1,69 @@
+{
+  "id": "tcp-data-jnp-1522",
+  "title": "Trung bình, phân vị 95 và số phần tử trên trung bình",
+  "qcodes": [],
+  "sources": [
+    {
+      "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+      "ref": "Q1522"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-data",
+  "port": 2207,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "utf",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "int",
+      "name": "n"
+    },
+    {
+      "dir": "S->C",
+      "type": "double",
+      "name": "values (n lần)"
+    },
+    {
+      "dir": "C->S",
+      "type": "utf",
+      "name": "result"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Trung bình, phân vị 95 và số phần tử trên trung bình",
+  "examples": [
+    {
+      "input": "n=10; 90.0,47.66,81.95,93.56,9.72,77.04,13.72,88.62,5.34,85.55",
+      "output": "59.32;93.56;6"
+    }
+  ],
+  "knowledge": [
+    "TCP",
+    "DataInputStream",
+    "DataOutputStream"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": null,
+  "issues": [],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [],
+  "hints": [],
+  "statement": "Viết chương trình client kết nối TCP tới Exam Server tại cổng 2207, dùng `DataInputStream`/`DataOutputStream` để trao đổi dữ liệu số thực.\n\na. Gửi chuỗi `studentCode;qCode` bằng `writeUTF`.\n\n**Ví dụ:** `B15DCCN999;1D25ED92`\n\nb. Nhận từ server một số nguyên `n` (`readInt`), sau đó nhận tiếp `n` giá trị `double` (`readDouble`).\n\nc. Tính:\n- `average`: giá trị trung bình của dãy;\n- `p95`: phần tử tại vị trí `ceil(n * 0.95) - 1` (đánh số từ 0) sau khi sắp xếp dãy tăng dần;\n- `aboveAvg`: số phần tử **lớn hơn** giá trị trung bình.\n\nd. Gửi kết quả bằng `writeUTF` theo định dạng `average;p95;aboveAvg`, các số thực làm tròn 2 chữ số thập phân.\n\n**Ví dụ:** dãy `90.0,47.66,81.95,93.56,9.72,77.04,13.72,88.62,5.34,85.55` → gửi `59.32;93.56;6`\n\ne. Đóng kết nối và kết thúc chương trình.",
+  "statementMarkdown": "Viết chương trình client kết nối TCP tới Exam Server tại cổng 2207, dùng `DataInputStream`/`DataOutputStream` để trao đổi dữ liệu số thực.\n\na. Gửi chuỗi `studentCode;qCode` bằng `writeUTF`.\n\n**Ví dụ:** `B15DCCN999;1D25ED92`\n\nb. Nhận từ server một số nguyên `n` (`readInt`), sau đó nhận tiếp `n` giá trị `double` (`readDouble`).\n\nc. Tính:\n- `average`: giá trị trung bình của dãy;\n- `p95`: phần tử tại vị trí `ceil(n * 0.95) - 1` (đánh số từ 0) sau khi sắp xếp dãy tăng dần;\n- `aboveAvg`: số phần tử **lớn hơn** giá trị trung bình.\n\nd. Gửi kết quả bằng `writeUTF` theo định dạng `average;p95;aboveAvg`, các số thực làm tròn 2 chữ số thập phân.\n\n**Ví dụ:** dãy `90.0,47.66,81.95,93.56,9.72,77.04,13.72,88.62,5.34,85.55` → gửi `59.32;93.56;6`\n\ne. Đóng kết nối và kết thúc chương trình.",
+  "originalStatement": "Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 2207, sử dụng DataInputStream và DataOutputStream để trao đổi dữ liệu số thực.\nYêu cầu\na. Gửi một chuỗi chứa mã sinh viên và mã câu hỏi bằng phương thức writeUTF theo định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;1D25ED92\".\nb. Nhận từ server một số nguyên n, sau đó nhận tiếp n giá trị double.\nc. Tính giá trị trung bình, giá trị p95 tại vị trí ceil(n * 0.95) - 1 sau khi sắp xếp tăng dần, và số phần tử lớn hơn giá trị trung bình.\nd. Gửi kết quả bằng writeUTF theo định dạng average;p95;aboveAvg, trong đó các giá trị số thực được làm tròn 02 chữ số thập phân. Ví dụ: 18.45;30.12;4.\ne. Đóng kết nối hoặc kết thúc client sau khi nộp kết quả.\nVí dụ: nếu dữ liệu nhận được là 90.0,47.66,81.95,93.56,9.72,77.04,13.72,88.62,5.34,85.55 thì dữ liệu nộp lại là 59.32;93.56;6."
+}

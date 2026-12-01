@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"code":"sv_bno_au-mth","gpa":3.68,"gpaLetter":"","id":4207}},"expected":{"result":{"code":"SVBNOAUMTH","gpa":3.68,"gpaLetter":"B+","id":4207}}},
+  {"ordinal":2,"input":{"input":{"code":"sv_x8z-m0-vs","gpa":2.47,"gpaLetter":"","id":5904}},"expected":{"result":{"code":"SVX8ZM0VS","gpa":2.47,"gpaLetter":"C","id":5904}}},
+  {"ordinal":3,"input":{"input":{"code":"sv_cvn_wp-5cf","gpa":1.34,"gpaLetter":"","id":6820}},"expected":{"result":{"code":"SVCVNWP5CF","gpa":1.34,"gpaLetter":"F","id":6820}}},
+  {"ordinal":4,"input":{"input":{"code":"sv.fe_9h-g3","gpa":3.44,"gpaLetter":"","id":9637}},"expected":{"result":{"code":"SVFE9HG3","gpa":3.44,"gpaLetter":"B+","id":9637}}}
+]

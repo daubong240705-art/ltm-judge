@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"data":"U300 action=TRANSFER risk=70 amount=5501.52||U301 action=TOPUP risk=44 amount=6209.11||U302 action=TOPUP risk=45 amount=5778.03||U303 action=TRANSFER risk=70 amount=4796.56||U304 action=TOPUP risk=34 amount=4642.29||U305 action=PAY risk=5 amount=1348.26"},"expected":{"result":"count=4;ids=U300,U301,U302,U303;amount=22285.22"}},
+  {"ordinal":2,"input":{"data":"U300 action=TOPUP risk=70 amount=6186.84||U301 action=TRANSFER risk=26 amount=8948.89||U302 action=WITHDRAW risk=40 amount=2002.08||U303 action=PAY risk=70 amount=638.20||U304 action=TRANSFER risk=70 amount=1733.40||U305 action=WITHDRAW risk=82 amount=4082.32"},"expected":{"result":"count=5;ids=U300,U301,U303,U304,U305;amount=21589.65"}},
+  {"ordinal":3,"input":{"data":"U300 action=TOPUP risk=70 amount=9724.60||U301 action=TRANSFER risk=51 amount=5605.21||U302 action=PAY risk=70 amount=1417.37||U303 action=WITHDRAW risk=52 amount=6191.33"},"expected":{"result":"count=4;ids=U300,U301,U302,U303;amount=22938.51"}},
+  {"ordinal":4,"input":{"data":"U300 action=TOPUP risk=70 amount=3531.44||U301 action=WITHDRAW risk=9 amount=5463.58||U302 action=TOPUP risk=76 amount=396.71||U303 action=TRANSFER risk=75 amount=4000.55||U304 action=TRANSFER risk=9 amount=5470.12"},"expected":{"result":"count=5;ids=U300,U301,U302,U303,U304;amount=18862.40"}}
+]

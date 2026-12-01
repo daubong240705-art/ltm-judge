@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"code":"LT839","id":2424,"name":"S14 vostro pavilion acer","quantity":865}},"expected":{"result":{"code":"LT839","id":2424,"name":"acer vostro pavilion S14","quantity":568}}},
+  {"ordinal":2,"input":{"input":{"code":"LT856","id":9646,"name":"A7 latitude pavilion lenovo","quantity":9482}},"expected":{"result":{"code":"LT856","id":9646,"name":"lenovo latitude pavilion A7","quantity":2849}}},
+  {"ordinal":3,"input":{"input":{"code":"LT555","id":7609,"name":"5410 pavilion zenbook hp","quantity":5944}},"expected":{"result":{"code":"LT555","id":7609,"name":"hp pavilion zenbook 5410","quantity":4495}}},
+  {"ordinal":4,"input":{"input":{"code":"LT869","id":7446,"name":"5410 latitude vostro lenovo","quantity":436}},"expected":{"result":{"code":"LT869","id":7446,"name":"lenovo latitude vostro 5410","quantity":634}}}
+]

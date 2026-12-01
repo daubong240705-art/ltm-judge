@@ -1,0 +1,88 @@
+{
+  "id": "ws-objectservice-bai-toan-quan-ly-du-an",
+  "title": "Bài toán quản lý dự án",
+  "qcodes": [
+    "R6UOuyyE"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+      "ref": "ĐỀ SỐ 8 [B21DCCN010] · Bài 1 · dòng 184"
+    }
+  ],
+  "protocol": "WS",
+  "variant": "ws-object",
+  "port": 8080,
+  "service": "ObjectService",
+  "model": {
+    "class": "vn.medianews.Project",
+    "serialVersionUID": null,
+    "fields": [
+      [
+        "projectId",
+        "String"
+      ],
+      [
+        "projectName",
+        "String"
+      ],
+      [
+        "completionPercentage",
+        "float"
+      ],
+      [
+        "dueDate",
+        "Date"
+      ]
+    ]
+  },
+  "flow": [
+    {
+      "dir": "S->C",
+      "type": "rpc-return",
+      "name": "input",
+      "method": "requestListProject",
+      "args": [
+        "studentCode",
+        "qCode"
+      ],
+      "javaType": "Project"
+    },
+    {
+      "dir": "C->S",
+      "type": "rpc-submit",
+      "name": "result",
+      "method": "submitListProject",
+      "args": [
+        "studentCode",
+        "qCode",
+        "result"
+      ],
+      "javaType": "Project"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Lọc và giữ lại các dự án có `completionPercentage` từ 80% trở lên **và** có hạn hoàn thành (`dueDate`) trong vòng 15 ngày tới (tính từ ngày hiện tại); giữ nguyên thứ tự ban đầu.",
+  "examples": [],
+  "knowledge": [
+    "SOAP",
+    "Object"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": null,
+  "issues": [],
+  "scope": "later",
+  "status": "published",
+  "version": "1",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [],
+  "hints": [],
+  "statement": "Một dịch vụ web (SOAP) được mô tả trong tệp `ObjectService.wsdl`, triển khai tại `http://<Exam Server>:8080/JNPWS/ObjectService?wsdl`.\n\nViết chương trình client (WS client) giao tiếp với `ObjectService` để thực hiện:\n\na. Gọi phương thức `requestListProject` với tham số `studentCode` và `qCode` để nhận về dữ liệu `Project`. Các thuộc tính của `Project`:\n\n- `projectId`: kiểu `String`\n- `projectName`: kiểu `String`\n- `completionPercentage`: kiểu `float`\n- `dueDate`: kiểu `Date`\n\nb. Lọc và giữ lại các dự án có `completionPercentage` từ 80% trở lên **và** có hạn hoàn thành (`dueDate`) trong vòng 15 ngày tới (tính từ ngày hiện tại); giữ nguyên thứ tự ban đầu.\n\nc. Gọi phương thức `submitListProject` để gửi kết quả trở lại server.\n\nd. Kết thúc chương trình client.",
+  "statementMarkdown": "Một dịch vụ web (SOAP) được mô tả trong tệp `ObjectService.wsdl`, triển khai tại `http://<Exam Server>:8080/JNPWS/ObjectService?wsdl`.\n\nViết chương trình client (WS client) giao tiếp với `ObjectService` để thực hiện:\n\na. Gọi phương thức `requestListProject` với tham số `studentCode` và `qCode` để nhận về dữ liệu `Project`. Các thuộc tính của `Project`:\n\n- `projectId`: kiểu `String`\n- `projectName`: kiểu `String`\n- `completionPercentage`: kiểu `float`\n- `dueDate`: kiểu `Date`\n\nb. Lọc và giữ lại các dự án có `completionPercentage` từ 80% trở lên **và** có hạn hoàn thành (`dueDate`) trong vòng 15 ngày tới (tính từ ngày hiện tại); giữ nguyên thứ tự ban đầu.\n\nc. Gọi phương thức `submitListProject` để gửi kết quả trở lại server.\n\nd. Kết thúc chương trình client.",
+  "originalStatement": "[Mã câu hỏi (qCode): R6UOuyyE]. Một dịch vụ web được định nghĩa và mô tả trong tệp ObjectService.wsdl,đượctriểnkhaitrênservertạiURL http://<Exam_IP>:8080/JNPWS/ObjectService?wsdl để xử lý các bài toán với đối tượng.\nYêu cầu: Viết chương trình tại máy trạm (WS client) để giao tiếp với ObjectService thực hiện các công việc sau:\nTriệu gọi phương thức requestListProject với tham số đầu vào là mã sinh viên (studentCode) và mã câu hỏi (qCode) để nhận về danh sách đối tượng Project từ server. Mỗi đối tượng Project có các thuộc tính:\nprojectId: kiểu String, đại diện cho mã dự án.\nprojectName: kiểu String, đại diện cho tên dự án.\ncompletionPercentage: kiểu float, đại diện cho tỷ lệ hoàn thành của dự án (tính theo %).\ndueDate: kiểu Date, đại diện cho hạn hoàn thành của dự án.\nLọc và giữ lại các dự án có completionPercentage từ 80% trở lên và có hạn hoàn thành (dueDate) trong vòng 15 ngày tới (tính từ ngày hiện tại).\nTriệu gọi phương thức submitListProject(String studentCode, String qCode, List<Project> projects) để gửi danh sách các dự án gần hoàn thành và cần ưu tiên trở lại server.\nKết thúc chương trình client"
+}

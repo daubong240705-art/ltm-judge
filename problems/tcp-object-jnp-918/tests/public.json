@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"code":"KH839","dayOfBirth":"02-26-2001","id":1502,"name":"vu thu lan","userName":""}},"expected":{"result":{"code":"KH839","dayOfBirth":"26/02/2001","id":1502,"name":"LAN, Vu Thu","userName":"vtlan"}}},
+  {"ordinal":2,"input":{"input":{"code":"KH607","dayOfBirth":"07-25-2003","id":2987,"name":"bui quang hung","userName":""}},"expected":{"result":{"code":"KH607","dayOfBirth":"25/07/2003","id":2987,"name":"HUNG, Bui Quang","userName":"bqhung"}}},
+  {"ordinal":3,"input":{"input":{"code":"KH175","dayOfBirth":"12-23-2000","id":4668,"name":"le hai nam","userName":""}},"expected":{"result":{"code":"KH175","dayOfBirth":"23/12/2000","id":4668,"name":"NAM, Le Hai","userName":"lhnam"}}},
+  {"ordinal":4,"input":{"input":{"code":"KH561","dayOfBirth":"07-17-2008","id":8609,"name":"le thu thi chi","userName":""}},"expected":{"result":{"code":"KH561","dayOfBirth":"17/07/2008","id":8609,"name":"CHI, Le Thu Thi","userName":"lttchi"}}}
+]

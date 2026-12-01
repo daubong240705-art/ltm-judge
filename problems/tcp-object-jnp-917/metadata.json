@@ -1,0 +1,100 @@
+{
+  "id": "tcp-object-jnp-917",
+  "title": "Khôi phục tên và số lượng laptop",
+  "qcodes": [],
+  "sources": [
+    {
+      "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+      "ref": "JNP-917"
+    },
+    {
+      "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+      "ref": "JNP-917"
+    },
+    {
+      "file": "sources/external/nvbangg-DBPTIT/README.md",
+      "ref": "TCP_OBJECT1"
+    },
+    {
+      "file": "sources/external/manhvu-CODE/README.md",
+      "ref": "4. TCP - Object Stream"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-object",
+  "port": 2209,
+  "service": null,
+  "model": {
+    "class": "TCP.Laptop",
+    "serialVersionUID": "20150711L",
+    "fields": [
+      [
+        "id",
+        "int"
+      ],
+      [
+        "code",
+        "String"
+      ],
+      [
+        "name",
+        "String"
+      ],
+      [
+        "quantity",
+        "int"
+      ]
+    ]
+  },
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "object-string",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "object",
+      "name": "input",
+      "class": "TCP.Laptop"
+    },
+    {
+      "dir": "C->S",
+      "type": "object",
+      "name": "result",
+      "class": "TCP.Laptop"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Khôi phục tên và số lượng laptop",
+  "examples": [
+    {
+      "input": "name=T520 thinkpad lenovo; quantity=1899",
+      "output": "name=lenovo thinkpad T520; quantity=9981"
+    }
+  ],
+  "knowledge": [
+    "TCP",
+    "ObjectInputStream",
+    "ObjectOutputStream",
+    "Serializable"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": null,
+  "issues": [],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [],
+  "hints": [],
+  "statement": "Viết chương trình client kết nối TCP tới Exam Server tại cổng 2209 (tối đa 5 giây cho mỗi yêu cầu), dùng `ObjectOutputStream`/`ObjectInputStream` để trao đổi đối tượng Java.\n\n**Lớp dữ liệu trao đổi** — tạo đúng package, tên lớp, `serialVersionUID`, tên và kiểu thuộc tính:\n\n```java\npackage TCP;\n\nimport java.io.Serializable;\n\npublic class Laptop implements Serializable {\n    private static final long serialVersionUID = 20150711L;\n\n    private int id;\n    private String code;\n    private String name;\n    private int quantity;\n\n    // constructor đầy đủ thuộc tính + getter/setter\n}\n```\n\na. Gửi một đối tượng `String` chứa `studentCode;qCode` bằng `writeObject`.\n\n**Ví dụ:** `B15DCCN999;5AD2B818`\n\nThông tin sản phẩm đã bị sửa sai:\n- Tên sản phẩm bị **đổi chỗ từ đầu tiên và từ cuối cùng**, ví dụ `lenovo thinkpad T520` bị chuyển thành `T520 thinkpad lenovo`.\n- Số lượng bị **đảo ngược các chữ số**, ví dụ `9981` thành `1899`.\n\nb. Nhận một đối tượng `TCP.Laptop` từ server.\n\nc. Sửa lại tên và số lượng cho đúng.\n\nd. Gửi đối tượng đã sửa lên server.\n\nĐóng kết nối và kết thúc chương trình.",
+  "statementMarkdown": "Viết chương trình client kết nối TCP tới Exam Server tại cổng 2209 (tối đa 5 giây cho mỗi yêu cầu), dùng `ObjectOutputStream`/`ObjectInputStream` để trao đổi đối tượng Java.\n\n**Lớp dữ liệu trao đổi** — tạo đúng package, tên lớp, `serialVersionUID`, tên và kiểu thuộc tính:\n\n```java\npackage TCP;\n\nimport java.io.Serializable;\n\npublic class Laptop implements Serializable {\n    private static final long serialVersionUID = 20150711L;\n\n    private int id;\n    private String code;\n    private String name;\n    private int quantity;\n\n    // constructor đầy đủ thuộc tính + getter/setter\n}\n```\n\na. Gửi một đối tượng `String` chứa `studentCode;qCode` bằng `writeObject`.\n\n**Ví dụ:** `B15DCCN999;5AD2B818`\n\nThông tin sản phẩm đã bị sửa sai:\n- Tên sản phẩm bị **đổi chỗ từ đầu tiên và từ cuối cùng**, ví dụ `lenovo thinkpad T520` bị chuyển thành `T520 thinkpad lenovo`.\n- Số lượng bị **đảo ngược các chữ số**, ví dụ `9981` thành `1899`.\n\nb. Nhận một đối tượng `TCP.Laptop` từ server.\n\nc. Sửa lại tên và số lượng cho đúng.\n\nd. Gửi đối tượng đã sửa lên server.\n\nĐóng kết nối và kết thúc chương trình.",
+  "originalStatement": "Thông tin sản phẩm vì một lý do nào đó đã bị sửa đổi thành không đúng, cụ thể:\na) Tên sản phẩm bị đổi ngược từ đầu tiên và từ cuối cùng, ví dụ: “lenovo thinkpad T520” bị chuyển thành “T520 thinkpad lenovo”\nb) Số lượng sản phẩm cũng bị đảo ngược giá trị, ví dụ từ 9981 thành 1899\nMột chương trình server cho phép kết nối qua giao thức TCP tại cổng 2209 (hỗ trợ thời gian giao tiếp tối đa cho mỗi yêu cầu là 5s). Yêu cầu là xây dựng một chương trình client tương tác với server sử dụng các luồng đối tượng (ObjectInputStream / ObjectOutputStream) để gửi/nhận và sửa các thông tin bị sai của sản phẩm. Chi tiết dưới đây:\na) Đối tượng trao đổi là thể hiện của lớp Laptop được mô tả như sau\nTên đầy đủ của lớp: TCP.LaptopCác thuộc tính: id int, code String, name String, quantity intHàm khởi tạo đầy đủ các thuộc tính được liệt kê ở trênTrường dữ liệu: private static final long serialVersionUID = 20150711L;\nb) Tương tác với server theo kịch bản\n1) Gửi đối tượng là chuỗi chứa mã sinh viên và mã câu hỏi với định dạng studentCode;qCode.\nVí dụ: B15DCCN999;5AD2B818\n2) Nhận một đối tượng là thể hiện của lớp Laptop từ server\n3) Sửa các thông tin sai của sản phẩm về tên và số lượng.\nGửi đối tượng vừa được sửa sai lên server\n4) Đóng socket và kết thúc chương trình."
+}

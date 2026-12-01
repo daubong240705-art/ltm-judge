@@ -1,0 +1,79 @@
+{
+  "id": "tcp-data-jnp-988",
+  "title": "Tổng, trung bình và phương sai của dãy số",
+  "qcodes": [],
+  "sources": [
+    {
+      "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+      "ref": "JNP-988"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-data",
+  "port": 2207,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "utf",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "int",
+      "name": "n"
+    },
+    {
+      "dir": "S->C",
+      "type": "int",
+      "name": "values (n lần)"
+    },
+    {
+      "dir": "C->S",
+      "type": "int",
+      "name": "sum"
+    },
+    {
+      "dir": "C->S",
+      "type": "float",
+      "name": "average"
+    },
+    {
+      "dir": "C->S",
+      "type": "float",
+      "name": "variance"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Tổng, trung bình và phương sai của dãy số",
+  "examples": [
+    {
+      "input": "n=5; 5, 9, 3, 6, 8",
+      "output": "31, 6.2, 4.5599995"
+    }
+  ],
+  "knowledge": [
+    "TCP",
+    "DataInputStream",
+    "DataOutputStream"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": null,
+  "issues": [],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [],
+  "hints": [],
+  "statement": "Viết chương trình client kết nối TCP tới Exam Server tại cổng 2207 (thời gian giao tiếp tối đa 5 giây cho mỗi yêu cầu), dùng `DataInputStream`/`DataOutputStream` để trao đổi dữ liệu.\n\na. Gửi chuỗi `studentCode;qCode` bằng `writeUTF`.\n\n**Ví dụ:** `B10DCCN000;A1B2C3D4`\n\nb. Nhận lần lượt từ server: số nguyên `n` là kích thước mảng, rồi `n` số nguyên `a1, a2, …, an` (đều bằng `readInt`).\n\n**Ví dụ:** `n = 5`, các giá trị `5, 9, 3, 6, 8`\n\nc. Tính tổng, trung bình cộng và phương sai của mảng, rồi gửi lần lượt: tổng bằng `writeInt`, trung bình và phương sai bằng `writeFloat`.\n\nPhương sai = [(x1 − TB)² + (x2 − TB)² + … + (xn − TB)²] / n\n\n**Ví dụ:** gửi lần lượt `31`, `6.2`, `4.5599995`\n\nd. Đóng kết nối và kết thúc chương trình.",
+  "statementMarkdown": "Viết chương trình client kết nối TCP tới Exam Server tại cổng 2207 (thời gian giao tiếp tối đa 5 giây cho mỗi yêu cầu), dùng `DataInputStream`/`DataOutputStream` để trao đổi dữ liệu.\n\na. Gửi chuỗi `studentCode;qCode` bằng `writeUTF`.\n\n**Ví dụ:** `B10DCCN000;A1B2C3D4`\n\nb. Nhận lần lượt từ server: số nguyên `n` là kích thước mảng, rồi `n` số nguyên `a1, a2, …, an` (đều bằng `readInt`).\n\n**Ví dụ:** `n = 5`, các giá trị `5, 9, 3, 6, 8`\n\nc. Tính tổng, trung bình cộng và phương sai của mảng, rồi gửi lần lượt: tổng bằng `writeInt`, trung bình và phương sai bằng `writeFloat`.\n\nPhương sai = [(x1 − TB)² + (x2 − TB)² + … + (xn − TB)²] / n\n\n**Ví dụ:** gửi lần lượt `31`, `6.2`, `4.5599995`\n\nd. Đóng kết nối và kết thúc chương trình.",
+  "originalStatement": "Một chương trình server cho phép kết nối qua TCP tại cổng 2207 (hỗ trợ thời gian liên lạc tối đa cho mỗi yêu cầu là 5 giây). Yêu cầu là xây dựng chương trình client tương tác với server bằng các byte stream (DataInputStream/DataOutputStream) để trao đổi thông tin theo trình tự sau:\na. Gửi một chuỗi chứa mã sinh viên và mã câu hỏi ở định dạng studentCode;qCode.\nVí dụ: B10DCCN000;A1B2C3D4\nb. Nhận lần lượt từ server các số nguyên gồm:\nsố nguyên n kích thước của mảngcác số nguyên a1, a2, ... an là các giá trị trong mảng.\nVí dụ: n = 5, và các giá trị 5, 9, 3, 6, 8\nc. Tính tổng, trung bình cộng, và phương sai của mảng. Gửi kết quả lần lượt lên server dưới dạng số nguyên và float. Ví dụ, gửi lên lần lượt: 31, 6.2, 4.5599995.\nBiết:\nPhương sai = [(x1 - Trung bình)^2 + (x2 - Trung bình)^2 + ... + (xn - Trung bình)^2] / n\nd. Đóng kết nối và kết thúc chương trình."
+}

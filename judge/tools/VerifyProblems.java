@@ -120,6 +120,7 @@ class VerifyProblems {
     static Object snapshot(Object value) throws ReflectiveOperationException {
         if (value == null || value instanceof String || value instanceof Number || value instanceof Boolean) return value;
         if (value instanceof byte[] bytes) return Base64.getEncoder().encodeToString(bytes);
+        if (value instanceof javax.xml.datatype.XMLGregorianCalendar calendar) return calendar.toXMLFormat();
         if (value instanceof int[] integers) return Arrays.stream(integers).boxed().toList();
         if (value instanceof Map<?,?> map) {
             var result = new TreeMap<String,Object>();

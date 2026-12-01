@@ -1,0 +1,84 @@
+{
+  "id": "ws-objectservice-bai-toan-quan-ly-nhan-vien",
+  "title": "Bài toán quản lý nhân viên",
+  "qcodes": [
+    "vewbvojZ"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+      "ref": "ĐỀ SỐ 4 [B21DCCN004] · Bài 3 · dòng 100"
+    },
+    {
+      "file": "sources/external/manhvu-CODE/README.md",
+      "ref": "13. WS - Object Service"
+    }
+  ],
+  "protocol": "WS",
+  "variant": "ws-object",
+  "port": 8080,
+  "service": "ObjectService",
+  "model": {
+    "class": "vn.medianews.EmployeeY",
+    "serialVersionUID": null,
+    "fields": [
+      [
+        "name",
+        "String"
+      ],
+      [
+        "startDate",
+        "Date"
+      ]
+    ]
+  },
+  "flow": [
+    {
+      "dir": "S->C",
+      "type": "rpc-return",
+      "name": "input",
+      "method": "requestListEmployeeY",
+      "args": [
+        "studentCode",
+        "qCode"
+      ],
+      "javaType": "EmployeeY"
+    },
+    {
+      "dir": "C->S",
+      "type": "rpc-submit",
+      "name": "result",
+      "method": "submitListEmployeeY",
+      "args": [
+        "studentCode",
+        "qCode",
+        "result"
+      ],
+      "javaType": "EmployeeY"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Sắp xếp danh sách theo thâm niên từ cao đến thấp (người có ngày bắt đầu làm việc sớm nhất đứng đầu). Nếu hai nhân viên có cùng ngày bắt đầu, giữ nguyên thứ tự ban đầu của họ.",
+  "examples": [],
+  "knowledge": [
+    "SOAP",
+    "Object"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": null,
+  "issues": [],
+  "scope": "later",
+  "status": "published",
+  "version": "1",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [],
+  "hints": [],
+  "statement": "Một dịch vụ web (SOAP) được mô tả trong tệp `ObjectService.wsdl`, triển khai tại `http://<Exam Server>:8080/JNPWS/ObjectService?wsdl`.\n\nViết chương trình client (WS client) giao tiếp với `ObjectService` để thực hiện:\n\na. Gọi phương thức `requestListEmployeeY` với tham số `studentCode` và `qCode` để nhận về dữ liệu `EmployeeY`. Các thuộc tính của `EmployeeY`:\n\n- `name`: kiểu `String`\n- `startDate`: kiểu `Date`\n\nb. Sắp xếp danh sách theo thâm niên từ cao đến thấp (người có ngày bắt đầu làm việc sớm nhất đứng đầu). Nếu hai nhân viên có cùng ngày bắt đầu, giữ nguyên thứ tự ban đầu của họ.\n\nc. Gọi phương thức `submitListEmployeeY` để gửi kết quả trở lại server.\n\nd. Kết thúc chương trình client.",
+  "statementMarkdown": "Một dịch vụ web (SOAP) được mô tả trong tệp `ObjectService.wsdl`, triển khai tại `http://<Exam Server>:8080/JNPWS/ObjectService?wsdl`.\n\nViết chương trình client (WS client) giao tiếp với `ObjectService` để thực hiện:\n\na. Gọi phương thức `requestListEmployeeY` với tham số `studentCode` và `qCode` để nhận về dữ liệu `EmployeeY`. Các thuộc tính của `EmployeeY`:\n\n- `name`: kiểu `String`\n- `startDate`: kiểu `Date`\n\nb. Sắp xếp danh sách theo thâm niên từ cao đến thấp (người có ngày bắt đầu làm việc sớm nhất đứng đầu). Nếu hai nhân viên có cùng ngày bắt đầu, giữ nguyên thứ tự ban đầu của họ.\n\nc. Gọi phương thức `submitListEmployeeY` để gửi kết quả trở lại server.\n\nd. Kết thúc chương trình client.",
+  "originalStatement": "[Mã câu hỏi (qCode): vewbvojZ]. Một dịch vụ web được định nghĩa và mô tả trong tệp ObjectService.wsdl,đượctriểnkhaitrênservertạiURL http://<Exam_IP>:8080/JNPWS/ObjectService?wsdl để xử lý các bài toán với đối tượng.\nYêu cầu: Viết chương trình tại máy trạm (WS client) để giao tiếp với ObjectService thực hiện các công việc sau:\nTriệu gọi phương thức requestListEmployeeY với tham số đầu vào là mã sinh viên (studentCode) và mã câu hỏi (qCode) để nhận về một danh sách đối tượng EmployeeY từ server. Mỗi đối tượng Employee có các thuộc tính:\nname: kiểu String, đại diện cho tên của nhân viên.\nstartDate: kiểu Date, đại diện cho ngày bắt đầu làm việc của nhân viên.\nSắp xếp danh sách Employee theo thứ tự thâm niên từ cao đến thấp (người có ngày bắt đầu làm việc sớm nhất sẽ đứng đầu danh sách).\nNếu hai nhân viên có cùng ngày bắt đầu làm việc, giữ nguyên thứ tự ban đầu của họ trong danh sách.\nTriệu gọi phương thức submitListEmployeeY(String studentCode, String qCode, List<EmployeeY> data) để gửi danh sách nhân viên đã sắp xếp trở lại server.\nKết thúc chương trình client."
+}

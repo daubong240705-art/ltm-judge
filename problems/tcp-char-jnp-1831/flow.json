@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "problemId": "tcp-char-jnp-1831",
+  "variant": "tcp-char",
+  "port": 2208,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "lineEndings": "lfOrCrLf",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "timeoutMs": 2500,
+      "type": "line"
+    },
+    {
+      "op": "send",
+      "name": "data",
+      "timeoutMs": 2000,
+      "type": "line",
+      "value": {
+        "ref": "data"
+      }
+    },
+    {
+      "op": "expect",
+      "name": "result",
+      "timeoutMs": 2000,
+      "type": "line",
+      "value": {
+        "ref": "result"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expectClose",
+      "name": "close",
+      "timeoutMs": 2000
+    }
+  ]
+}

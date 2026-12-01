@@ -67,7 +67,7 @@ class ExamServerTest {
                 int wrongCount = 0;
                 for (var problem : problems) {
                     String wrong = wrongs.get(problem.slug());
-                    if (wrong == null && (problem.variant().startsWith("rmi-") || problem.variant().startsWith("ws-"))) wrong = "wrong-value";
+                    if (wrong == null && (problem.variant().startsWith("rmi-") || problem.variant().startsWith("ws-"))) wrong = firstWrongWithWa(problem.slug());
                     if (wrong == null) continue;
                     try { client(work, problem, "wrong/" + wrong, "WA"); wrongCount++; }
                     catch (Exception error) {
@@ -92,6 +92,22 @@ class ExamServerTest {
                 for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) Files.deleteIfExists(path);
             }
         }
+    }
+
+    /** Lời giải sai đầu tiên (theo tên) của đề có verdict mong đợi là WA; ưu tiên thư mục "wrong-value". */
+    static String firstWrongWithWa(String slug) throws IOException {
+        Path root = Path.of("problems", slug, "solutions", "wrong");
+        if (Files.isRegularFile(root.resolve("wrong-value/Main.java"))) return "wrong-value";
+        if (!Files.isDirectory(root)) return null;
+        try (var dirs = Files.list(root)) {
+            for (Path dir : dirs.sorted().toList()) {
+                Path expected = dir.resolve("expected.json");
+                if (Files.isRegularFile(expected) && Files.readString(expected).replaceAll("\\s", "").contains("\"verdict\":\"WA\"")) {
+                    return dir.getFileName().toString();
+                }
+            }
+        }
+        return null;
     }
 
     static List<Problem> catalog() throws Exception {

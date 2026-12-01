@@ -1,0 +1,94 @@
+{
+  "id": "ws-object-jnp-1439",
+  "title": "Lọc khách có tổng chi tiêu trên 5000 và ít nhất 5 lần mua",
+  "qcodes": [],
+  "sources": [
+    {
+      "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+      "ref": "JNP-1439"
+    },
+    {
+      "file": "sources/external/dbpshit-client/all_jnp_public_questions.json",
+      "ref": "JNP-1439"
+    },
+    {
+      "file": "sources/external/nvbangg-DBPTIT/README.md",
+      "ref": "WS_OBJECT2"
+    }
+  ],
+  "protocol": "WS",
+  "variant": "ws-object",
+  "port": 2221,
+  "service": "ObjectService",
+  "model": {
+    "class": "vn.medianews.Customer",
+    "serialVersionUID": null,
+    "fields": [
+      [
+        "customerId",
+        "String"
+      ],
+      [
+        "location",
+        "String"
+      ],
+      [
+        "purchaseCount",
+        "int"
+      ],
+      [
+        "totalSpent",
+        "float"
+      ]
+    ]
+  },
+  "flow": [
+    {
+      "dir": "S->C",
+      "type": "rpc-return",
+      "name": "input",
+      "method": "requestListCustomer",
+      "args": [
+        "studentCode",
+        "qCode"
+      ],
+      "javaType": "Customer"
+    },
+    {
+      "dir": "C->S",
+      "type": "rpc-submit",
+      "name": "result",
+      "method": "submitListCustomer",
+      "args": [
+        "studentCode",
+        "qCode",
+        "result"
+      ],
+      "javaType": "Customer"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Lọc và giữ lại các khách hàng có `totalSpent` lớn hơn 5000 **và** `purchaseCount` từ 5 trở lên (không yêu cầu thứ tự).",
+  "examples": [],
+  "knowledge": [
+    "SOAP",
+    "Object"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": null,
+  "issues": [],
+  "scope": "later",
+  "status": "published",
+  "version": "1",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [],
+  "hints": [],
+  "statement": "Một dịch vụ web (SOAP) được mô tả trong tệp `ObjectService.wsdl`, triển khai tại `http://<Exam Server>:2221/ObjectService?wsdl`.\n\nViết chương trình client (WS client) giao tiếp với `ObjectService` để thực hiện:\n\na. Gọi phương thức `requestListCustomer` với tham số `studentCode` và `qCode` để nhận về dữ liệu `Customer`. Các thuộc tính của `Customer`:\n\n- `customerId`: kiểu `String`\n- `location`: kiểu `String`\n- `purchaseCount`: kiểu `int`\n- `totalSpent`: kiểu `float`\n\nb. Lọc và giữ lại các khách hàng có `totalSpent` lớn hơn 5000 **và** `purchaseCount` từ 5 trở lên (không yêu cầu thứ tự).\n\nc. Gọi phương thức `submitListCustomer` để gửi kết quả trở lại server.\n\nd. Kết thúc chương trình client.",
+  "statementMarkdown": "Một dịch vụ web (SOAP) được mô tả trong tệp `ObjectService.wsdl`, triển khai tại `http://<Exam Server>:2221/ObjectService?wsdl`.\n\nViết chương trình client (WS client) giao tiếp với `ObjectService` để thực hiện:\n\na. Gọi phương thức `requestListCustomer` với tham số `studentCode` và `qCode` để nhận về dữ liệu `Customer`. Các thuộc tính của `Customer`:\n\n- `customerId`: kiểu `String`\n- `location`: kiểu `String`\n- `purchaseCount`: kiểu `int`\n- `totalSpent`: kiểu `float`\n\nb. Lọc và giữ lại các khách hàng có `totalSpent` lớn hơn 5000 **và** `purchaseCount` từ 5 trở lên (không yêu cầu thứ tự).\n\nc. Gọi phương thức `submitListCustomer` để gửi kết quả trở lại server.\n\nd. Kết thúc chương trình client.",
+  "originalStatement": "Một dịch vụ web (hỗ trợ SOAP version 1.1) được định nghĩa và mô tả trong tệp ObjectService.wsdl, được triển khai trên server tại URL http://<Exam_IP>:2221/ObjectService?wsdl để xử lý các bài toán với đối tượng.\nYêu cầu: Viết chương trình tại máy trạm (WS client) để giao tiếp với ObjectService thực hiện các công việc sau:\na. Triệu gọi phương thức requestListCustomer với tham số đầu vào là mã sinh viên (studentCode) và mã câu hỏi (qCode) để nhận về danh sách đối tượng Customer từ server. Mỗi đối tượng Customer có các thuộc tính:\ncustomerId: kiểu String, đại diện cho mã khách hàng.location: kiểu String, đại diện cho địa điểm của khách hàng.purchaseCount: kiểu int, đại diện cho số lần mua hàng của khách hàng.totalSpent: kiểu float, đại diện cho tổng số tiền đã chi tiêu của khách hàng.\nb. Lọc và giữ lại các khách hàng có totalSpent lớn hơn 5000 và có purchaseCount từ 5 trở lên.\nc. Triệu gọi phương thức submitListCustomer(String studentCode, String qCode, List<Customer> customers) để gửi danh sách các khách hàng tiềm năng trở lại server.\nd. Kết thúc chương trình client."
+}

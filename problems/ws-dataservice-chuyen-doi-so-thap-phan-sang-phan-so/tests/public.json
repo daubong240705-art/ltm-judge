@@ -1,6 +1,6 @@
 [
   {"ordinal":1,"input":{"input":-281.85},"expected":{"result":[-5637,20]}},
-  {"ordinal":2,"input":{"input":606.63},"expected":{"result":[60663,100]}},
-  {"ordinal":3,"input":{"input":-134.25},"expected":{"result":[-537,4]}},
-  {"ordinal":4,"input":{"input":27.35},"expected":{"result":[547,20]}}
+  {"ordinal":2,"input":{"input":-134.25},"expected":{"result":[-537,4]}},
+  {"ordinal":3,"input":{"input":27.35},"expected":{"result":[547,20]}},
+  {"ordinal":4,"input":{"input":-831.78},"expected":{"result":[-41589,50]}}
 ]

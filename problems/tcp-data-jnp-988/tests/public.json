@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"n":14,"values":[12,18,16,18,10,3,3,20,5,5,1,7,19,5]},"expected":{"average":10.142858,"sum":142,"variance":43.693874}},
+  {"ordinal":2,"input":{"n":6,"values":[8,8,16,17,7,9]},"expected":{"average":10.833333,"sum":65,"variance":16.472223}},
+  {"ordinal":3,"input":{"n":7,"values":[7,10,9,16,17,3,7]},"expected":{"average":9.857142,"sum":69,"variance":21.836735}},
+  {"ordinal":4,"input":{"n":5,"values":[10,7,5,13,10]},"expected":{"average":9.0,"sum":45,"variance":7.6}}
+]

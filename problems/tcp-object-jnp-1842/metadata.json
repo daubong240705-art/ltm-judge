@@ -1,0 +1,88 @@
+{
+  "id": "tcp-object-jnp-1842",
+  "title": "Chuẩn hoá mã và xếp hạng GPA nâng cao",
+  "qcodes": [],
+  "sources": [
+    {
+      "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+      "ref": "Q1842"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-object",
+  "port": 2209,
+  "service": null,
+  "model": {
+    "class": "TCP.Student",
+    "serialVersionUID": "20151107L",
+    "fields": [
+      [
+        "id",
+        "int"
+      ],
+      [
+        "code",
+        "String"
+      ],
+      [
+        "gpa",
+        "float"
+      ],
+      [
+        "gpaLetter",
+        "String"
+      ]
+    ]
+  },
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "object-string",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "object",
+      "name": "input",
+      "class": "TCP.Student"
+    },
+    {
+      "dir": "C->S",
+      "type": "object",
+      "name": "result",
+      "class": "TCP.Student"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Chuẩn hoá mã và xếp hạng GPA nâng cao",
+  "examples": [
+    {
+      "input": "id=2002; code=sv-ab3-24; gpa=3.45",
+      "output": "code=SVAB324; gpaLetter=B+"
+    }
+  ],
+  "knowledge": [
+    "TCP",
+    "ObjectInputStream",
+    "ObjectOutputStream",
+    "Serializable"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": null,
+  "issues": [],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [],
+  "hints": [],
+  "statement": "Viết chương trình client kết nối TCP tới Exam Server tại cổng 2209 (tối đa 5 giây cho mỗi yêu cầu), dùng `ObjectOutputStream`/`ObjectInputStream` để trao đổi đối tượng Java.\n\n**Lớp dữ liệu trao đổi** — tạo đúng package, tên lớp, `serialVersionUID`, tên và kiểu thuộc tính:\n\n```java\npackage TCP;\n\nimport java.io.Serializable;\n\npublic class Student implements Serializable {\n    private static final long serialVersionUID = 20151107L;\n\n    private int id;\n    private String code;\n    private float gpa;\n    private String gpaLetter;\n\n    // constructor đầy đủ thuộc tính + getter/setter\n}\n```\n\na. Gửi một đối tượng `String` chứa `studentCode;qCode` bằng `writeObject`.\n\n**Ví dụ:** `B15DCCN999;5AD2B818`\n\nb. Nhận từ server một đối tượng `TCP.Student`.\n\n**Ví dụ:** `id=2002; code=sv-ab3-24; gpa=3.45`\n\nc. Chuẩn hoá `code`: chuyển sang chữ hoa rồi loại bỏ mọi ký tự không thuộc `[A-Z0-9]`. Sau đó thiết lập `gpaLetter`:\n- `A` nếu `gpa >= 3.7`\n- `B+` nếu `gpa >= 3.4`\n- `B` nếu `gpa >= 3.0`\n- `C+` nếu `gpa >= 2.5`\n- `C` nếu `gpa >= 2.0`\n- `F` trong các trường hợp còn lại\n\nd. Gửi lại đối tượng `TCP.Student` đã cập nhật (giữ nguyên `id` và `gpa`).\n\n**Ví dụ:** `code=SVAB324; gpaLetter=B+`\n\nĐóng kết nối và kết thúc chương trình.",
+  "statementMarkdown": "Viết chương trình client kết nối TCP tới Exam Server tại cổng 2209 (tối đa 5 giây cho mỗi yêu cầu), dùng `ObjectOutputStream`/`ObjectInputStream` để trao đổi đối tượng Java.\n\n**Lớp dữ liệu trao đổi** — tạo đúng package, tên lớp, `serialVersionUID`, tên và kiểu thuộc tính:\n\n```java\npackage TCP;\n\nimport java.io.Serializable;\n\npublic class Student implements Serializable {\n    private static final long serialVersionUID = 20151107L;\n\n    private int id;\n    private String code;\n    private float gpa;\n    private String gpaLetter;\n\n    // constructor đầy đủ thuộc tính + getter/setter\n}\n```\n\na. Gửi một đối tượng `String` chứa `studentCode;qCode` bằng `writeObject`.\n\n**Ví dụ:** `B15DCCN999;5AD2B818`\n\nb. Nhận từ server một đối tượng `TCP.Student`.\n\n**Ví dụ:** `id=2002; code=sv-ab3-24; gpa=3.45`\n\nc. Chuẩn hoá `code`: chuyển sang chữ hoa rồi loại bỏ mọi ký tự không thuộc `[A-Z0-9]`. Sau đó thiết lập `gpaLetter`:\n- `A` nếu `gpa >= 3.7`\n- `B+` nếu `gpa >= 3.4`\n- `B` nếu `gpa >= 3.0`\n- `C+` nếu `gpa >= 2.5`\n- `C` nếu `gpa >= 2.0`\n- `F` trong các trường hợp còn lại\n\nd. Gửi lại đối tượng `TCP.Student` đã cập nhật (giữ nguyên `id` và `gpa`).\n\n**Ví dụ:** `code=SVAB324; gpaLetter=B+`\n\nĐóng kết nối và kết thúc chương trình.",
+  "originalStatement": "Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 2209, sử dụng ObjectInputStream và ObjectOutputStream để trao đổi đối tượng Java.\nLớp dữ liệu trao đổi\nTạo lớp dưới đây trong project client, đúng package, tên lớp, serialVersionUID, tên và kiểu của từng thuộc tính. Nếu khác, server không đọc được đối tượng gửi lên.\npackage TCP;\npublic class Student implements java.io.Serializable {\nprivate static final long serialVersionUID = 20151107L;\nprivate int id;\nprivate String code;\nprivate float gpa;\nprivate String gpaLetter;\npublic Student() { }\npublic Student(int id, String code, float gpa, String gpaLetter) { /* gán 4 thuộc tính */ }\n// getter/setter cho tất cả thuộc tính\n}\nYêu cầu\na. Gửi một đối tượng String chứa mã sinh viên và mã câu hỏi theo định dạng studentCode;qCode bằng ObjectOutputStream. Ví dụ: B21DCCN001;5AD2B818.\nb. Nhận từ server một đối tượng TCP.Student. Ví dụ: id=2002; code=sv-ab3-24; gpa=3.45.\nc. Chuẩn hóa code: chuyển sang chữ hoa rồi loại bỏ mọi ký tự không thuộc [A-Z0-9]. Sau đó thiết lập gpaLetter:\nA nếu gpa >= 3.7\nB+ nếu gpa >= 3.4\nB nếu gpa >= 3.0\nC+ nếu gpa >= 2.5\nC nếu gpa >= 2.0\nF trong các trường hợp còn lại\nd. Gửi lại đối tượng TCP.Student đã cập nhật (giữ nguyên id và gpa). Ví dụ: code=SVAB324; gpaLetter=B+.\ne. Đóng kết nối và kết thúc chương trình."
+}

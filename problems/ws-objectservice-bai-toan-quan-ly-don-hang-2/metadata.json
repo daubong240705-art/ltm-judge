@@ -1,0 +1,84 @@
+{
+  "id": "ws-objectservice-bai-toan-quan-ly-don-hang-2",
+  "title": "Bài toán quản lý đơn hàng – 2",
+  "qcodes": [
+    "CuW1L0ev"
+  ],
+  "sources": [
+    {
+      "file": "MẪU ĐỀ ÔN THI CUỐI KỲ WEB SERVICE.docx",
+      "ref": "ĐỀ SỐ 13 [B21DCCN021] · Bài 2 · dòng 261"
+    }
+  ],
+  "protocol": "WS",
+  "variant": "ws-object",
+  "port": 8080,
+  "service": "ObjectService",
+  "model": {
+    "class": "vn.medianews.Order",
+    "serialVersionUID": null,
+    "fields": [
+      [
+        "customerId",
+        "String"
+      ],
+      [
+        "amount",
+        "float"
+      ],
+      [
+        "status",
+        "String"
+      ]
+    ]
+  },
+  "flow": [
+    {
+      "dir": "S->C",
+      "type": "rpc-return",
+      "name": "input",
+      "method": "requestListOrder",
+      "args": [
+        "studentCode",
+        "qCode"
+      ],
+      "javaType": "Order"
+    },
+    {
+      "dir": "C->S",
+      "type": "rpc-submit",
+      "name": "result",
+      "method": "submitListOrder",
+      "args": [
+        "studentCode",
+        "qCode",
+        "result"
+      ],
+      "javaType": "Order"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Chỉ giữ lại các hoá đơn của khách hàng có **tổng giá trị đơn hàng cao nhất** (cộng tất cả đơn của khách đó); giữ nguyên thứ tự ban đầu.",
+  "examples": [],
+  "knowledge": [
+    "SOAP",
+    "Object"
+  ],
+  "difficulty": "medium",
+  "has_reference_solution": null,
+  "issues": [],
+  "scope": "later",
+  "status": "published",
+  "version": "1",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [],
+  "hints": [],
+  "statement": "Một dịch vụ web (SOAP) được mô tả trong tệp `ObjectService.wsdl`, triển khai tại `http://<Exam Server>:8080/JNPWS/ObjectService?wsdl`.\n\nViết chương trình client (WS client) giao tiếp với `ObjectService` để thực hiện:\n\na. Gọi phương thức `requestListOrder` với tham số `studentCode` và `qCode` để nhận về dữ liệu `Order`. Các thuộc tính của `Order`:\n\n- `customerId`: kiểu `String`\n- `amount`: kiểu `float`\n- `status`: kiểu `String`\n\nb. Chỉ giữ lại các hoá đơn của khách hàng có **tổng giá trị đơn hàng cao nhất** (cộng tất cả đơn của khách đó); giữ nguyên thứ tự ban đầu.\n\nc. Gọi phương thức `submitListOrder` để gửi kết quả trở lại server.\n\nd. Kết thúc chương trình client.",
+  "statementMarkdown": "Một dịch vụ web (SOAP) được mô tả trong tệp `ObjectService.wsdl`, triển khai tại `http://<Exam Server>:8080/JNPWS/ObjectService?wsdl`.\n\nViết chương trình client (WS client) giao tiếp với `ObjectService` để thực hiện:\n\na. Gọi phương thức `requestListOrder` với tham số `studentCode` và `qCode` để nhận về dữ liệu `Order`. Các thuộc tính của `Order`:\n\n- `customerId`: kiểu `String`\n- `amount`: kiểu `float`\n- `status`: kiểu `String`\n\nb. Chỉ giữ lại các hoá đơn của khách hàng có **tổng giá trị đơn hàng cao nhất** (cộng tất cả đơn của khách đó); giữ nguyên thứ tự ban đầu.\n\nc. Gọi phương thức `submitListOrder` để gửi kết quả trở lại server.\n\nd. Kết thúc chương trình client.",
+  "originalStatement": "[Mã câu hỏi (qCode): CuW1L0ev]. Một dịch vụ web được định nghĩa và mô tả trong tệp ObjectService.wsdl,đượctriểnkhaitrênservertạiURL http://<Exam_IP>:8080/JNPWS/ObjectService?wsdl để xử lý các bài toán với đối tượng.\nYêu cầu: Viết chương trình tại máy trạm (WS client) để giao tiếp với ObjectService thực hiện các công việc sau:\nTriệu gọi phương thức requestListOrder với tham số đầu vào là mã sinh viên (studentCode) và mã câu hỏi (qCode) để nhận về danh sách đối tượng Order từ server. Mỗi đối tượng Order có các thuộc tính:\ncustomerId: kiểu String, đại diện cho mã khách hàng.\namount: kiểu float, đại diện cho giá trị của đơn hàng.\nstatus: kiểu String, đại diện cho trạng thái của đơn hàng, với các trạng thái có thể là \"completed\", \"pending\", hoặc \"canceled\".\nThực hiện lọc và chỉ giữ lại các hóa đơn của khách hàng có tổng giá trị đơn hàng cao nhất\nTriệu gọi phương thức submitListOrder(String studentCode, String qCode, List<Order> data) để gửi danh sách hóa đơn của khách hàng có tổng giá trị đơn hàng cao nhất.\nKết thúc chương trình client."
+}

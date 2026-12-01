@@ -1,0 +1,69 @@
+{
+  "id": "tcp-data-jnp-1521",
+  "title": "Giá trị nhỏ nhất, lớn nhất và tổng",
+  "qcodes": [],
+  "sources": [
+    {
+      "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+      "ref": "Q1521"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-data",
+  "port": 2207,
+  "service": null,
+  "model": null,
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "utf",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "int",
+      "name": "n"
+    },
+    {
+      "dir": "S->C",
+      "type": "int",
+      "name": "values (n lần)"
+    },
+    {
+      "dir": "C->S",
+      "type": "utf",
+      "name": "result"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Giá trị nhỏ nhất, lớn nhất và tổng",
+  "examples": [
+    {
+      "input": "n=12; 496,342,197,73,-52,124,130,228,238,-147,-329,411",
+      "output": "-329;496;1711"
+    }
+  ],
+  "knowledge": [
+    "TCP",
+    "DataInputStream",
+    "DataOutputStream"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": null,
+  "issues": [],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [],
+  "hints": [],
+  "statement": "Viết chương trình client kết nối TCP tới Exam Server tại cổng 2207, dùng `DataInputStream`/`DataOutputStream` để trao đổi dữ liệu.\n\na. Gửi chuỗi `studentCode;qCode` bằng `writeUTF`.\n\n**Ví dụ:** `B15DCCN999;1D25ED92`\n\nb. Nhận từ server một số nguyên `n` (`readInt`), sau đó nhận tiếp `n` số nguyên (`readInt`).\n\nc. Tìm giá trị nhỏ nhất, giá trị lớn nhất và tổng của toàn bộ dãy số.\n\nd. Gửi kết quả bằng `writeUTF` theo định dạng `min;max;sum`.\n\n**Ví dụ:** dãy `496,342,197,73,-52,124,130,228,238,-147,-329,411` → gửi `-329;496;1711`\n\ne. Đóng kết nối và kết thúc chương trình.",
+  "statementMarkdown": "Viết chương trình client kết nối TCP tới Exam Server tại cổng 2207, dùng `DataInputStream`/`DataOutputStream` để trao đổi dữ liệu.\n\na. Gửi chuỗi `studentCode;qCode` bằng `writeUTF`.\n\n**Ví dụ:** `B15DCCN999;1D25ED92`\n\nb. Nhận từ server một số nguyên `n` (`readInt`), sau đó nhận tiếp `n` số nguyên (`readInt`).\n\nc. Tìm giá trị nhỏ nhất, giá trị lớn nhất và tổng của toàn bộ dãy số.\n\nd. Gửi kết quả bằng `writeUTF` theo định dạng `min;max;sum`.\n\n**Ví dụ:** dãy `496,342,197,73,-52,124,130,228,238,-147,-329,411` → gửi `-329;496;1711`\n\ne. Đóng kết nối và kết thúc chương trình.",
+  "originalStatement": "Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 2207, sử dụng DataInputStream và DataOutputStream để trao đổi dữ liệu.\nYêu cầu\na. Gửi một chuỗi chứa mã sinh viên và mã câu hỏi bằng phương thức writeUTF theo định dạng \"studentCode;qCode\". Ví dụ: \"B15DCCN999;1D25ED92\".\nb. Nhận từ server một số nguyên n, sau đó nhận tiếp n số nguyên.\nc. Tìm giá trị nhỏ nhất, giá trị lớn nhất và tổng của toàn bộ dãy số.\nd. Gửi kết quả bằng writeUTF theo định dạng min;max;sum. Ví dụ: 3;20;87.\ne. Đóng kết nối hoặc kết thúc client sau khi nộp kết quả.\nVí dụ: nếu dữ liệu nhận được là 496,342,197,73,-52,124,130,228,238,-147,-329,411 thì dữ liệu nộp lại là -329;496;1711."
+}

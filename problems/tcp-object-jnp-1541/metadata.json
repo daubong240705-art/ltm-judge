@@ -1,0 +1,88 @@
+{
+  "id": "tcp-object-jnp-1541",
+  "title": "Tính giá cuối cùng của sản phẩm",
+  "qcodes": [],
+  "sources": [
+    {
+      "file": "sources/external/dbpshit-client/master_jnp_questions_bank.json",
+      "ref": "Q1541"
+    }
+  ],
+  "protocol": "TCP",
+  "variant": "tcp-object",
+  "port": 2209,
+  "service": null,
+  "model": {
+    "class": "TCP.Product",
+    "serialVersionUID": "20231107L",
+    "fields": [
+      [
+        "id",
+        "int"
+      ],
+      [
+        "name",
+        "String"
+      ],
+      [
+        "price",
+        "double"
+      ],
+      [
+        "discount",
+        "int"
+      ]
+    ]
+  },
+  "flow": [
+    {
+      "dir": "C->S",
+      "type": "object-string",
+      "name": "identity",
+      "value": "studentCode;qCode"
+    },
+    {
+      "dir": "S->C",
+      "type": "object",
+      "name": "input",
+      "class": "TCP.Product"
+    },
+    {
+      "dir": "C->S",
+      "type": "object",
+      "name": "result",
+      "class": "TCP.Product"
+    },
+    {
+      "dir": "close"
+    }
+  ],
+  "task": "Tính giá cuối cùng của sản phẩm",
+  "examples": [
+    {
+      "input": "id=9817; name=product-74SD; price=786.64; discount=32",
+      "output": "price=534.92"
+    }
+  ],
+  "knowledge": [
+    "TCP",
+    "ObjectInputStream",
+    "ObjectOutputStream",
+    "Serializable"
+  ],
+  "difficulty": "easy",
+  "has_reference_solution": null,
+  "issues": [],
+  "scope": "v1",
+  "status": "published",
+  "version": "1",
+  "tests": {
+    "public": 4,
+    "hidden": 6
+  },
+  "assumptions": [],
+  "hints": [],
+  "statement": "Viết chương trình client kết nối TCP tới Exam Server tại cổng 2209 (tối đa 5 giây cho mỗi yêu cầu), dùng `ObjectOutputStream`/`ObjectInputStream` để trao đổi đối tượng Java.\n\n**Lớp dữ liệu trao đổi** — tạo đúng package, tên lớp, `serialVersionUID`, tên và kiểu thuộc tính:\n\n```java\npackage TCP;\n\nimport java.io.Serializable;\n\npublic class Product implements Serializable {\n    private static final long serialVersionUID = 20231107L;\n\n    private int id;\n    private String name;\n    private double price;\n    private int discount;\n\n    // constructor đầy đủ thuộc tính + getter/setter\n}\n```\n\na. Gửi một đối tượng `String` chứa `studentCode;qCode` bằng `writeObject`.\n\n**Ví dụ:** `B15DCCN999;5AD2B818`\n\nb. Nhận từ server một đối tượng `TCP.Product` đã có sẵn `id`, `name`, `price` và `discount`.\n\nc. Tính lại `price` theo công thức `round2(price * (100 - discount) / 100)` (làm tròn 2 chữ số thập phân). Giữ nguyên `id`, `name` và `discount`.\n\nd. Gửi lại đối tượng `TCP.Product` đã cập nhật `price` lên server.\n\n**Ví dụ:** nhận `id=9817; name=product-74SD; price=786.64; discount=32` → gửi lại `id=9817; name=product-74SD; price=534.92; discount=32`.\n\nĐóng kết nối và kết thúc chương trình.",
+  "statementMarkdown": "Viết chương trình client kết nối TCP tới Exam Server tại cổng 2209 (tối đa 5 giây cho mỗi yêu cầu), dùng `ObjectOutputStream`/`ObjectInputStream` để trao đổi đối tượng Java.\n\n**Lớp dữ liệu trao đổi** — tạo đúng package, tên lớp, `serialVersionUID`, tên và kiểu thuộc tính:\n\n```java\npackage TCP;\n\nimport java.io.Serializable;\n\npublic class Product implements Serializable {\n    private static final long serialVersionUID = 20231107L;\n\n    private int id;\n    private String name;\n    private double price;\n    private int discount;\n\n    // constructor đầy đủ thuộc tính + getter/setter\n}\n```\n\na. Gửi một đối tượng `String` chứa `studentCode;qCode` bằng `writeObject`.\n\n**Ví dụ:** `B15DCCN999;5AD2B818`\n\nb. Nhận từ server một đối tượng `TCP.Product` đã có sẵn `id`, `name`, `price` và `discount`.\n\nc. Tính lại `price` theo công thức `round2(price * (100 - discount) / 100)` (làm tròn 2 chữ số thập phân). Giữ nguyên `id`, `name` và `discount`.\n\nd. Gửi lại đối tượng `TCP.Product` đã cập nhật `price` lên server.\n\n**Ví dụ:** nhận `id=9817; name=product-74SD; price=786.64; discount=32` → gửi lại `id=9817; name=product-74SD; price=534.92; discount=32`.\n\nĐóng kết nối và kết thúc chương trình.",
+  "originalStatement": "Một chương trình server cho phép kết nối qua giao thức TCP tại cổng 2209, sử dụng ObjectInputStream và ObjectOutputStream để trao đổi đối tượng Java.Lớp dữ liệu trao đổiTạo lớp dưới đây trong project client, đúng package, tên lớp, serialVersionUID, tên và kiểu của từng thuộc tính. Nếu khác, server không đọc được đối tượng gửi lên.package TCP;\npublic class Product implements java.io.Serializable {\nprivate static final long serialVersionUID = 20231107L;\nprivate int id;\nprivate String name;\nprivate double price;\nprivate int discount;\npublic Product() { }\npublic Product(int id, String name, double price, int discount) { /* gán 4 thuộc tính */ }\n// getter/setter cho tất cả thuộc tính\n}\nYêu cầua. Gửi một đối tượng String chứa mã sinh viên và mã câu hỏi theo định dạng studentCode;qCode bằng ObjectOutputStream. Ví dụ: B15DCCN999;5AD2B818.b. Nhận từ server một đối tượng TCP.Product đã có sẵn id, name, price và discount.c. Tính lại price theo công thức round2(price * (100 - discount) / 100). Giữ nguyên id, name và discount.d. Gửi lại đối tượng TCP.Product đã cập nhật price lên server.e. Đóng kết nối và kết thúc chương trình.Ví dụ: nhận id=9817; name=product-74SD; price=786.64; discount=32 thì gửi lại id=9817; name=product-74SD; price=534.92; discount=32."
+}

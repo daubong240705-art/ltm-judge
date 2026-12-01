@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"code":"sv1le5p","gpa":3.68,"gpaLetter":"","id":3155}},"expected":{"result":{"code":"SV1LE5P","gpa":3.68,"gpaLetter":"A","id":3155}}},
+  {"ordinal":2,"input":{"input":{"code":"sva1jea","gpa":0.96,"gpaLetter":"","id":1502}},"expected":{"result":{"code":"SVA1JEA","gpa":0.96,"gpaLetter":"F","id":1502}}},
+  {"ordinal":3,"input":{"input":{"code":"svbl4f8","gpa":2.22,"gpaLetter":"","id":8760}},"expected":{"result":{"code":"SVBL4F8","gpa":2.22,"gpaLetter":"D","id":8760}}},
+  {"ordinal":4,"input":{"input":{"code":"sv77y00","gpa":3.12,"gpaLetter":"","id":7319}},"expected":{"result":{"code":"SV77Y00","gpa":3.12,"gpaLetter":"C","id":7319}}}
+]

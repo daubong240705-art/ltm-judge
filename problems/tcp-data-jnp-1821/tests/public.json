@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"amounts":[418.13,367.09,68.1,399.91,10.42],"categories":["GAME","TOY","GAME","SPORT","SPORT"],"n":5,"quantities":[3,10,1,3,1]},"expected":{"result":"category=TOY;total=6203.54;records=5"}},
+  {"ordinal":2,"input":{"amounts":[400.49,229.14,393.73,397.99,313.06,349.2,422.52,399.79,81.71,361.75,299.5,254.58,472.56],"categories":["TOY","BOOK","MUSIC","BOOK","TOY","FOOD","MUSIC","GAME","GAME","BOOK","MUSIC","MUSIC","TOY"],"n":13,"quantities":[9,8,2,6,8,5,2,7,7,1,8,3,9]},"expected":{"result":"category=TOY;total=24853.48;records=13"}},
+  {"ordinal":3,"input":{"amounts":[238.96,160.87,18.71,243.01],"categories":["GAME","MUSIC","TOY","FOOD"],"n":4,"quantities":[6,7,9,3]},"expected":{"result":"category=GAME;total=3457.27;records=4"}},
+  {"ordinal":4,"input":{"amounts":[483.86,317.69,129.49,241.7,204.86,303.41,83.34,147.25,498.8,381.76,204.7,156.86],"categories":["GAME","FOOD","GAME","TOY","FOOD","GAME","GAME","BOOK","TOY","FOOD","BOOK","SPORT"],"n":12,"quantities":[1,1,6,1,10,8,6,2,6,8,9,6]},"expected":{"result":"category=FOOD;total=15920.95;records=12"}}
+]

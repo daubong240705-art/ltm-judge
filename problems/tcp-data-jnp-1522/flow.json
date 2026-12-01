@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "problemId": "tcp-data-jnp-1522",
+  "variant": "tcp-data",
+  "port": 2207,
+  "timeoutMs": 5000,
+  "charset": "UTF-8",
+  "steps": [
+    {
+      "op": "expectCode",
+      "name": "identity",
+      "timeoutMs": 2500,
+      "type": "utf"
+    },
+    {
+      "op": "send",
+      "name": "n",
+      "timeoutMs": 2000,
+      "type": "int",
+      "value": {
+        "ref": "n"
+      }
+    },
+    {
+      "op": "repeat",
+      "name": "valuesGroup",
+      "timeoutMs": 2000,
+      "count": {
+        "ref": "n"
+      },
+      "steps": [
+        {
+          "op": "send",
+          "name": "values",
+          "timeoutMs": 2000,
+          "type": "double",
+          "value": {
+            "ref": "values"
+          }
+        }
+      ]
+    },
+    {
+      "op": "expect",
+      "name": "result",
+      "timeoutMs": 2000,
+      "type": "utf",
+      "value": {
+        "ref": "result"
+      },
+      "compare": "exact"
+    },
+    {
+      "op": "expectClose",
+      "name": "close",
+      "timeoutMs": 2000
+    }
+  ]
+}

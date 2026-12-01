@@ -70,6 +70,17 @@ final class RpcProblems {
             case "ws-characterservice-xoay-vong-ky-tu" -> new Registry(id, "ws-character", 8080, SoapCharacterSpec.ROTATE_SIZE, null);
             case "ws-character-jnp-1422" -> new Registry(id, "ws-character", 2221, SoapCharacterSpec.ROTATE_ASCII, null);
             case "ws-character-jnp-1428" -> new Registry(id, "ws-character", 2221, SoapCharacterSpec.GROUP_VOWELS, null);
+            case "ws-objectservice-bai-toan-quan-ly-sinh-vien" -> new Registry(id, "ws-object", 8080, new SoapTopStudentPerSubject(), null);
+            case "ws-objectservice-bai-toan-phan-loai-hoc-luc-sinh-vien" -> new Registry(id, "ws-object", 8080, new SoapStudentGroupsAD(), null);
+            case "ws-objectservice-bai-toan-quan-ly-nhan-vien" -> new Registry(id, "ws-object", 8080, new SoapEmployeeSeniority(), null);
+            case "ws-object-jnp-1433" -> new Registry(id, "ws-object", 2221, new SoapEmployeeSeniority2221(), null);
+            case "ws-objectservice-bai-toan-quan-ly-khach-hang-khong-hoat-dong" -> new Registry(id, "ws-object", 8080, new SoapInactiveCustomers(), null);
+            case "ws-objectservice-bai-toan-quan-ly-don-hang" -> new Registry(id, "ws-object", 8080, new SoapPriorityOrders(), null);
+            case "ws-objectservice-bai-toan-quan-ly-du-an" -> new Registry(id, "ws-object", 8080, new SoapNearlyDoneProjects(), null);
+            case "ws-objectservice-bai-toan-quan-ly-khach-hang-theo-dia-diem" -> new Registry(id, "ws-object", 8080, new SoapPotentialCustomers(), null);
+            case "ws-object-jnp-1439" -> new Registry(id, "ws-object", 2221, new SoapPotentialCustomers2221(), null);
+            case "ws-objectservice-bai-toan-quan-ly-don-hang-2" -> new Registry(id, "ws-object", 8080, new SoapTopCustomerOrders(), null);
+            case "ws-objectservice-bai-toan-quan-ly-nhan-vien-2" -> new Registry(id, "ws-object", 8080, new SoapWorkingDays(), null);
             case "ws-objectservice-bai-toan-quan-ly-san-pham" -> new Registry(id, "ws-object", 8080, new SoapProductSpec(), null);
             default -> throw new IllegalArgumentException();
         };
