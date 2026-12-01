@@ -53,12 +53,18 @@ public final class Main {
             String student = str(context.get("studentCode")), code = str(context.get("qCode"));
             require(student.matches("[A-Za-z0-9]{1,64}") && code.matches("[A-Za-z0-9]{1,64}"));
             Session.Limits limits = new Session.Limits(setting(context, "compileTimeoutMs", 10000, 60000),
-                    setting(context, "acceptTimeoutMs", 2500, 60000), setting(context, "sessionTimeoutMs", 5000, 60000),
+                    setting(context, "acceptTimeoutMs", 2500, 60000),
+                    setting(context, "sessionTimeoutMs", registry.variant().startsWith("ws-") ? 8000 : 5000, 60000),
                     setting(context, "heapMb", 64, 512));
             String bindValue = options.getOrDefault("--bind", "127.0.0.1");
             require(bindValue.matches("[0-9]{1,3}(\\.[0-9]{1,3}){3}"));
             InetAddress bind = InetAddress.getByName(bindValue);
             boolean sandbox = "true".equals(options.get("--sandbox-launch"));
+            boolean rpc = RpcSession.applies(registry);
+            boolean soap = registry.variant().startsWith("ws-");
+            if (rpc && sandbox && bind.isAnyLocalAddress()) {
+                bind = InetAddress.getByName(RpcSession.EXAM_IP);
+            }
             require((sandbox || !bind.isAnyLocalAddress()) && !bind.isMulticastAddress());
 
             boolean submit = mode.equals("submit");
@@ -72,6 +78,7 @@ public final class Main {
             }
             Random hiddenRandom = submit ? new Random(hiddenSeed(registry, nonce)) : null;
             List<Session.Plan> plans = new ArrayList<>();
+            List<RpcSession.Plan> rpcPlans = new ArrayList<>();
             total = PUBLIC_COUNT + (submit ? HIDDEN_COUNT : 0);
             for (int index = 0; index < total; index++) {
                 boolean hidden = index >= PUBLIC_COUNT;
@@ -80,7 +87,8 @@ public final class Main {
                 var bindings = new HashMap<>(data.bindings());
                 String identity = student + ";" + code;
                 bindings.put("identityBytes", Wire.bytes(identity).length);
-                plans.add(Session.plan(registry, flow, bindings, expected.bindings(), identity, hidden));
+                if (rpc) rpcPlans.add(RpcSession.plan(flow, bindings, expected.bindings(), student, code, hidden));
+                else plans.add(Session.plan(registry, flow, bindings, expected.bindings(), identity, hidden));
             }
             Path directory = Path.of(options.get("--submission-dir")).toRealPath();
             Path outputDir = Path.of(options.get("--output")).toAbsolutePath().normalize().getParent().toRealPath();
@@ -89,13 +97,16 @@ public final class Main {
             try {
                 if (sandbox) Files.setPosixFilePermissions(classes, java.nio.file.attribute.PosixFilePermissions.fromString("rwxr-xr-x"));
                 diagnostic = "COMPILE";
-                var compiled = Submission.compile(directory, classes, limits.compileMs());
+                String classpath = soap ? Submission.soapClasspath(classes) : classes.toString();
+                var compiled = Submission.compile(directory, classes, classpath, limits.compileMs());
                 compile = compiled.result();
                 verdict = str(compile.get("verdict"));
                 if (verdict.equals("AC")) {
                     diagnostic = "OK";
-                    for (Session.Plan plan : plans) {
-                        Map<String,Object> test = Session.run(registry, flow, plan, limits, bind, classes, directory, compiled.main(), tests.size() + 1, sandbox);
+                    for (int index = 0; index < total; index++) {
+                        Map<String,Object> test = rpc
+                                ? RpcSession.run(registry, flow, rpcPlans.get(index), limits, bind, classes, directory, compiled.main(), index + 1, sandbox)
+                                : Session.run(registry, flow, plans.get(index), limits, bind, classes, directory, compiled.main(), index + 1, sandbox);
                         tests.add(test);
                         verdict = str(test.get("verdict"));
                         if (!verdict.equals("AC")) { diagnostic = str(test.get("diagnosticCode")); break; }

@@ -64,7 +64,7 @@ record Registry(String id, String variant, int port, ProblemSpec spec, Class<?> 
             case "udp-2209-bai-toan-quan-ly-sinh-vien" -> new Registry(id, "udp-object", 2209, new Udp2209BaiToanQuanLySinhVien(), UDP.Student.class);
             case "udp-2209-chuan-hoa-thong-tin-sach" -> new Registry(id, "udp-object", 2209, new Udp2209ChuanHoaThongTinSach(), UDP.Book.class);
             case "udp-2209-quan-ly-thong-tin-nhan-vien" -> new Registry(id, "udp-object", 2209, new Udp2209QuanLyThongTinNhanVien(), UDP.Employee.class);
-            default -> throw new IllegalArgumentException();
+            default -> RpcProblems.find(id);
         };
     }
 }

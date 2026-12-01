@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"discount":22.0,"finalPrice":0.0,"price":560.33,"taxRate":16.0}},"expected":{"result":{"discount":22.0,"finalPrice":506.9866,"price":560.33,"taxRate":16.0}}},
+  {"ordinal":2,"input":{"input":{"discount":2.0,"finalPrice":0.0,"price":455.55,"taxRate":14.0}},"expected":{"result":{"discount":2.0,"finalPrice":508.94046,"price":455.55,"taxRate":14.0}}},
+  {"ordinal":3,"input":{"input":{"discount":11.0,"finalPrice":0.0,"price":59.62,"taxRate":23.0}},"expected":{"result":{"discount":11.0,"finalPrice":65.266014,"price":59.62,"taxRate":23.0}}},
+  {"ordinal":4,"input":{"input":{"discount":29.0,"finalPrice":0.0,"price":1007.24,"taxRate":13.0}},"expected":{"result":{"discount":29.0,"finalPrice":808.10864,"price":1007.24,"taxRate":13.0}}}
+]

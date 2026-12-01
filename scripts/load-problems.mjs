@@ -15,7 +15,8 @@ const bank = bankText ? parse(bankText) : null;
 const overrides = bank?.problems ?? bank ?? {};
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const javaPath = /^(?:[A-Za-z_$][\w$]*\/)*[A-Za-z_$][\w$]*\.java$/;
-const steps = list => (list ?? []).map(({ op, name, type, timeoutMs, steps: children }) => ({ op, name, type, timeoutMs, ...(children && { steps: steps(children) }) }));
+const steps = list => (list ?? []).map(({ op, name, type, timeoutMs, service, method, direction, steps: children }) =>
+  ({ op, name, type, timeoutMs, service, method, direction, ...(children && { steps: steps(children) }) }));
 
 async function original(meta) {
   if (typeof meta.statement_original === 'string') return meta.statement_original;
@@ -56,8 +57,15 @@ for (const folder of (await readdir(root, { withFileTypes: true })).sort((left, 
   const flow = parse(await read(new URL('flow.json', directory)));
   if (flow.problemId !== meta.id || flow.variant !== meta.variant || flow.port !== meta.port) throw Error(`Flow không khớp: ${meta.id}`);
   const modelPath = meta.model?.class?.replaceAll('.', '/') + '.java';
-  const modelSource = meta.model && javaPath.test(modelPath) ? await read(new URL(`model/${modelPath}`, directory)) : undefined;
+  const modelSource = meta.model && !meta.variant.startsWith('ws-') && javaPath.test(modelPath)
+    ? await read(new URL(`model/${modelPath}`, directory)) : undefined;
   const starterSource = await optional(new URL('starter/Main.java', directory));
+  const starterFiles = starterSource === undefined ? [] : [{ path: 'Main.java', source: starterSource }];
+  if (meta.variant.startsWith('rmi-')) {
+    const interfacePath = `RMI/${meta.service?.replace(/^RMI/, '')}.java`;
+    if (!/^RMI\/[A-Za-z]+Service\.java$/.test(interfacePath)) throw Error(`Interface không hợp lệ: ${meta.id}`);
+    starterFiles.push({ path: interfacePath, source: await read(new URL(`model/${interfacePath}`, directory)) });
+  }
   const content = {
     task: meta.statement_normalized ?? meta.statement ?? meta.task,
     original: meta.statement_original ?? meta.originalStatement ?? await original(meta),
@@ -65,9 +73,9 @@ for (const folder of (await readdir(root, { withFileTypes: true })).sort((left, 
     examples: (meta.examples ?? []).map(({ input, output }) => ({ input, output })),
     issues: [...new Set([...(meta.assumptions ?? []), ...(meta.issues ?? [])])],
     hints: meta.hints ?? [],
-    steps: steps(flow.steps), ips: meta.ips,
+    steps: steps(flow.steps), ips: meta.ips, service: meta.service,
     model: modelSource === undefined ? undefined : { path: modelPath, source: modelSource },
-    starter: starterSource === undefined ? undefined : { files: [{ path: 'Main.java', source: starterSource }], mainClass: '' },
+    starter: starterFiles.length === 0 ? undefined : { files: starterFiles, mainClass: '' },
   };
   problems.push({ meta, version, status, difficulty, content });
 }

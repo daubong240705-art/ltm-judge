@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "problemId": "rmi-rmicharacterservice-dem-so-lan-xuat-hien-1",
+  "variant": "rmi-character",
+  "port": 1099,
+  "timeoutMs": 9000,
+  "steps": [
+    {
+      "op": "call",
+      "name": "input",
+      "service": "RMICharacterService",
+      "method": "requestCharacter",
+      "direction": "request",
+      "timeoutMs": 8000,
+      "value": {
+        "ref": "input"
+      }
+    },
+    {
+      "op": "call",
+      "name": "result",
+      "service": "RMICharacterService",
+      "method": "submitCharacter",
+      "direction": "submit",
+      "timeoutMs": 8000,
+      "value": {
+        "ref": "result"
+      },
+      "compare": "exact"
+    }
+  ]
+}

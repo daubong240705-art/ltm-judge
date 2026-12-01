@@ -1,0 +1,18 @@
+package judge;
+
+final class RpcProblems {
+    private RpcProblems() { }
+
+    static Registry find(String id) {
+        return switch (id) {
+            case "rmi-rmibyteservice-chuyen-doi-he-bat-phan" -> new Registry(id, "rmi-byte", 1099, new OctalSpec(), null);
+            case "rmi-rmicharacterservice-dem-so-lan-xuat-hien-1" -> new Registry(id, "rmi-character", 1099, new FrequencySpec(), null);
+            case "rmi-rmidataservice-phan-tu-lon-thu-k" -> new Registry(id, "rmi-data", 1099, new RankSpec(), null);
+            case "rmi-rmiobjectservice-san-pham-1" -> new Registry(id, "rmi-object", 1099, new RmiProductSpec(), RMI.Product.class);
+            case "ws-dataservice-phan-tu-lon-thu-k-va-nho-thu-k" -> new Registry(id, "ws-data", 8080, new SoapRankSpec(), null);
+            case "ws-characterservice-sap-xep-chuoi-theo-so-nguyen-am" -> new Registry(id, "ws-character", 8080, new SoapVowelsSpec(), null);
+            case "ws-objectservice-bai-toan-quan-ly-san-pham" -> new Registry(id, "ws-object", 8080, new SoapProductSpec(), null);
+            default -> throw new IllegalArgumentException();
+        };
+    }
+}

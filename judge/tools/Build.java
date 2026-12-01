@@ -1,6 +1,7 @@
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;
+import java.util.jar.*;
 
 class Build {
     public static void main(String[] args) throws Exception {
@@ -21,10 +22,36 @@ class Build {
                 }
             }
             var compile = new ArrayList<>(List.of("--release", "21", "-encoding", "UTF-8", "-proc:none", "-d", classes.toString()));
+            Path libs = root.resolve("third_party/jaxws-ri/lib");
+            Path ws = Files.createDirectories(build.resolve("ws/lib"));
+            List<Path> dependencies;
+            try (var paths = Files.list(libs)) {
+                dependencies = paths.filter(path -> path.toString().endsWith(".jar")).sorted().toList();
+            }
+            if (dependencies.isEmpty()) throw new IOException("Thiếu thư viện JAX-WS RI 2.3.7.");
+            compile.addAll(List.of("-classpath", libs + File.separator + "*"));
+            var manifest = new Manifest();
+            var attributes = manifest.getMainAttributes();
+            attributes.put(Attributes.Name.MANIFEST_VERSION, "1.0");
+            attributes.put(Attributes.Name.MAIN_CLASS, "judge.Main");
+            var entries = new ArrayList<>(List.of("ws/client.jar"));
+            for (Path dependency : dependencies) {
+                Files.copy(dependency, ws.resolve(dependency.getFileName()), StandardCopyOption.REPLACE_EXISTING);
+                entries.add("ws/lib/" + dependency.getFileName());
+            }
+            attributes.put(Attributes.Name.CLASS_PATH, String.join(" ", entries));
+            Path manifestFile = staging.resolve("MANIFEST.MF");
+            try (var stream = Files.newOutputStream(manifestFile)) { manifest.write(stream); }
             sources.forEach(path -> compile.add(path.toString()));
             run("javac", compile);
             Path jar = staging.resolve("judge.jar");
-            run("jar", List.of("--create", "--file", jar.toString(), "--main-class", "judge.Main", "-C", classes.toString(), "."));
+            Path stub = staging.resolve("client.jar");
+            run("jar", List.of("--create", "--file", stub.toString(), "-C", classes.toString(), "vn"));
+            try (var paths = Files.walk(classes.resolve("vn"))) {
+                for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) Files.delete(path);
+            }
+            run("jar", List.of("--create", "--file", jar.toString(), "--manifest", manifestFile.toString(), "-C", classes.toString(), "."));
+            Files.move(stub, ws.resolveSibling("client.jar"), StandardCopyOption.REPLACE_EXISTING);
             Files.move(jar, build.resolve("judge.jar"), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
             System.out.println("Build OK: judge/build/judge.jar");
         } finally {

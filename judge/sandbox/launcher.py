@@ -60,12 +60,15 @@ def serve(connection):
             return
         if flags & (socket.MSG_TRUNC | socket.MSG_CTRUNC) or len(fds) != 2:
             raise ValueError("Yêu cầu khởi chạy không hợp lệ.")
-        classes, heap, main = message.decode().split("\0")
+        classes, heap, main, *protocol = message.decode().split("\0")
         if not classes.startswith("/tmp/") or not heap.isdecimal() or not 1 <= int(heap) <= 512 or main.startswith("-"):
             raise ValueError("Tham số khởi chạy không hợp lệ.")
         env = {key: os.environ[key] for key in ("PATH", "LANG", "SELFTEST_ID", "SELFTEST_HOST") if key in os.environ}
+        if protocol not in ([], ["soap"]):
+            raise ValueError("Classpath không hợp lệ.")
+        classpath = classes + (":/opt/judge/ws/client.jar:/opt/judge/ws/lib/*" if protocol else "")
         command = unprivileged(CLIENT) + ["java", f"-Xmx{heap}m", "-XX:ActiveProcessorCount=1",
-                                         "-Dfile.encoding=UTF-8", "-classpath", classes, main]
+                                         "-Dfile.encoding=UTF-8", "-classpath", classpath, main]
         with subprocess.Popen(command, cwd="/work/submission", env=env, stdin=subprocess.DEVNULL,
                               stdout=fds[0], stderr=fds[1], start_new_session=True) as process:
             connection.settimeout(0.05)

@@ -175,3 +175,10 @@ Cho hidden, `result.json` chỉ chứa verdict, ordinal, timing làm tròn và m
 - **GIẢ ĐỊNH:** văn bản raw/line/UDP dùng UTF-8; nhận LF hoặc CRLF cho dòng ký tự. Các bước dùng ngân sách 2 giây (2,5 giây cho định danh), toàn phiên tối đa 5 giây, gồm thời gian khởi chạy JVM; mốc timeout CLI có thể siết thêm. UDP không có tín hiệu đóng trên dây. `WriteByte` chỉ gửi một byte kết quả để có bằng chứng thiếu frame: nếu bốn byte ghép lại thành một `int` sai, riêng frame đó có thể là WA.
 - Dừng chấm khi gặp lỗi đầu tiên. Ca ẩn giữ trường `visibility` để nhận diện, timing làm tròn 100 ms và lỗi dùng `TEST_FAILED`; event công khai bỏ prefix ID của UDP, che toàn bộ wire preview khi ID không đáng tin. Chỉ so sánh thời gian theo deadline, không yêu cầu số đo thực thi trùng giữa hai lượt.
 - Harness ngoài Docker dành cho bài tin cậy. Dọn tiến trình con bằng `ProcessHandle` theo khả năng hệ điều hành; không thay cgroups/Job Objects. Chưa gán `MLE` từ mã thoát hoặc nội dung stderr; phải có tín hiệu OOM quy được khi tích hợp sandbox. Phân tích Schema tổng quát trong CI cũng chưa thuộc launcher.
+## Chấm lời gọi RMI và SOAP
+
+DSL `call` khai báo service, operation nhận/nộp và binding từ `ProblemSpec`. RMI bind registry 1099 trên IP thi, đặt `java.rmi.server.hostname` thành IP thi và export remote object ở cổng cố định 1100. SOAP publish WSDL và SOAP trên HTTP 8080, dưới `/JNPWS/`, bằng `javax.xml.ws.Endpoint` của JAX-WS RI 2.3.7.
+
+Ghi operation, thứ tự, định danh và kết quả đối chiếu trong phiên; không xuất định danh hay dữ liệu ca ẩn. Sai service/định danh, nộp thiếu/thừa/sai thứ tự là lỗi giao thức; giá trị nộp sai là `WA`. Sai package/chữ ký có thể xuất hiện khi tra cứu hoặc gọi RMI; sai `serialVersionUID` có thể xuất hiện khi giải tuần tự tại hai đầu. Không suy ra căn nguyên khi chỉ có một mã thoát chung từ JVM.
+
+Dùng contract tin cậy phía chấm và lọc giải tuần tự RMI; không tải lớp của bài nộp vào JVM chấm. Classpath SOAP phía client chỉ chứa stub và thư viện công khai, không chứa harness hay dữ liệu ẩn.

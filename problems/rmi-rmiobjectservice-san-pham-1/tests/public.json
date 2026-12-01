@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":{"code":"ptit-431","exportPrice":0.0,"id":"P8333","importPrice":969.49}},"expected":{"result":{"code":"PTIT-431","exportPrice":1163.388,"id":"P8333","importPrice":969.49}}},
+  {"ordinal":2,"input":{"input":{"code":"ptit-3637","exportPrice":0.0,"id":"P3155","importPrice":932.0}},"expected":{"result":{"code":"PTIT-3637","exportPrice":1118.3999999999999,"id":"P3155","importPrice":932.0}}},
+  {"ordinal":3,"input":{"input":{"code":"ptit-1502","exportPrice":0.0,"id":"P1762","importPrice":227.45}},"expected":{"result":{"code":"PTIT-1502","exportPrice":272.94,"id":"P1762","importPrice":227.45}}},
+  {"ordinal":4,"input":{"input":{"code":"ptit-2404","exportPrice":0.0,"id":"P6424","importPrice":546.78}},"expected":{"result":{"code":"PTIT-2404","exportPrice":656.136,"id":"P6424","importPrice":546.78}}}
+]

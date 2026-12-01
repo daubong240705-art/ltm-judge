@@ -20,7 +20,7 @@
 - **UDP text:** `wAKCZwjj`, `J5SE2YXc`, `JQCO3izC`, `2sIjAYaU`, `iv00Hrq6` đều có nhiều trường sau ID. `aKZwZxWk` mang danh sách `word:index` trong một trường; `CvlqJmaa` mang danh sách vị trí sau dấu hai chấm và giữ dấu phẩy cuối; `lIQVug9S` nhận hai chuỗi nhị phân trong cùng trường phân cách phẩy, trả một tổng thập phân.
 - **Cổng độc lập adapter:** không suy ra codec từ số cổng. `tcp-data` xuất hiện ở 807, 1605, 2206 và 2207; `tcp-object` có 809 và 2209. WS kết hợp UDP không tính vào 59 đề v1.
 
-## RMI và WS để sau
+## RMI và WS ngoài phạm vi v1
 
 | Biến thể | Điểm vào | Kiểu và khác biệt |
 |---|---|---|
@@ -114,3 +114,21 @@ Dùng `flow` trong JSON như bản mô tả tuần tự, không phải mã thự
 | So khớp và chẩn đoán | Kết quả kỳ vọng lấy từ fixture/generator; chọn so khớp exact text, số hoặc trường model theo đề, không tự bỏ khoảng trắng. `close` kết thúc phiên; log theo tên bước/chiều/kiểu và che dữ liệu test ẩn. |
 
 Không có quy tắc tạo test ẩn, codec chạy thật hay bộ chấm trong giai đoạn này. Việc cần làm tiếp là xác minh các framing thô, cổng mâu thuẫn và fixture cho các issue trên; sau đó mới biến `flow` dự thảo thành hợp đồng có thể kiểm thử.
+## RMI & WS
+
+Registry RMI dùng cổng 1099. Mọi phương thức nhận hai `String` (mã sinh viên, mã đề), khai báo `RemoteException`; hàm nộp trả `void`.
+
+| Binding | Interface (package `RMI`) | Nhận | Nộp |
+| --- | --- | --- | --- |
+| `RMIByteService` | `ByteService` | `requestData`: `byte[]` | `submitData(byte[])` |
+| `RMICharacterService` | `CharacterService` | `requestCharacter`: `String` | `submitCharacter(String)` |
+| `RMIDataService` | `DataService` | `requestData`: `java.lang.Object` | `submitData(java.lang.Object)` |
+| `RMIObjectService` | `ObjectService` | `requestObject`: `Serializable` | `submitObject(Serializable)` |
+
+Người học tự khai báo interface/model đúng package và `serialVersionUID` như lúc thi. Không chép các lớp bài giải `Object`, `Byte`, `Character` và `Data` làm model.
+
+SOAP document/literal wrapped: namespace `http://medianews.vn/`, URL `http://<IP>:8080/JNPWS/<Service>?wsdl`. Tên port là tên service cộng hậu tố `Port`. Hai tham số đầu là `studentCode`, `qCode`; tham số nộp là `data` (Data/Character) hoặc `object` (Object). Client sinh sẵn trong package `vn.medianews` thay cho bước Web Service Client của NetBeans.
+
+- `DataService`: `getData → List<Integer>`, `getDataDouble → double`; `submitDataInt(int)`, `submitDataString(String)`, `submitDataIntArray(List<Integer>)`, `submitDataStringArray(List<String>)`.
+- `CharacterService`: `requestCharacter → List<Integer>`, `requestString → String`, `requestStringArray → List<String>`; `submitCharacterString(String)`, `submitCharacterCharArray(List<Integer>)`, `submitCharacterStringArray(List<String>)`.
+- `ObjectService`: cặp `requestX`/`submitX` có kiểu `Employee` hoặc `ProductY` cho `X` tương ứng; `List<T>` cho `X=ListT` với `T` là `Order`, `OrderY`, `Customer`, `CustomerY`, `Student`, `StudentY`, `Project`, `EmployeeY`. Các chữ ký lấy từ SEI `vn.medianews`, không suy từ tên wrapper rời.

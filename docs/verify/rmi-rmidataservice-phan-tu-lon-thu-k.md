@@ -1,0 +1,16 @@
+# Phần tử lớn thứ k
+
+- Trạng thái: `verified`
+- Cổng: 1099
+
+Chuẩn 10/10 (4 public, 6 hidden); 2 lời giải sai đúng verdict; 3 lượt cùng seed.
+
+| Lời giải | Mong đợi | Thực tế | Đạt | Chẩn đoán |
+|---|---|---|---|---|
+| reference | AC | AC | 10/10 | OK |
+| missing-submit | Protocol Error | Protocol Error | 0/10 | RPC_MISSING |
+| wrong-value | WA | WA | 0/10 | VALUE |
+
+- GIẢ ĐỊNH: Nộp Integer, phù hợp lời giải nguồn và chữ ký Object.
+
+Không đối chiếu với máy chủ thi thật.

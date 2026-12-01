@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":["aa","b","io","c","ex","za","plh","kadeqccecpr","pwoktspgh","kinxkwgp","rcb"]},"expected":{"result":["b","c","plh","rcb","ex","za","pwoktspgh","kinxkwgp","aa","io","kadeqccecpr"]}},
+  {"ordinal":2,"input":{"input":["aa","b","io","c","ex","za","noszdwhe","ainrmzifhcx","mgsptgc","rfjoxfia","kgaolkw","chvjrxecbe","vhh","rnfwdu","ieckmd","ndvqmdgn","uptmdtdqklr"]},"expected":{"result":["b","c","mgsptgc","vhh","ndvqmdgn","ex","za","rnfwdu","uptmdtdqklr","aa","io","noszdwhe","kgaolkw","chvjrxecbe","ieckmd","ainrmzifhcx","rfjoxfia"]}},
+  {"ordinal":3,"input":{"input":["aa","b","io","c","ex","za","ou","rgjmfvyqus"]},"expected":{"result":["b","c","ex","za","rgjmfvyqus","aa","io","ou"]}},
+  {"ordinal":4,"input":{"input":["aa","b","io","c","ex","za","tahedx","qjhaunpqr","eekgrbmwg","kbsg","rtioaphjd"]},"expected":{"result":["b","c","kbsg","ex","za","aa","io","tahedx","qjhaunpqr","eekgrbmwg","rtioaphjd"]}}
+]

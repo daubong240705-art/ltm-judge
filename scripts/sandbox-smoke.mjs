@@ -8,14 +8,9 @@ const probeSeed = 'sandbox-smoke-public-marker';
 const identity = 'B00DCCN001;SelfTest';
 const host = '203.162.10.109';
 const prime = 'tcp-2206-tong-cac-so-nguyen-to';
-const problems = [];
-for (const entry of await readdir('problems', { withFileTypes: true })) {
-  if (!entry.isDirectory()) continue;
-  try { await readdir(join('problems', entry.name, 'solutions', 'reference')); }
-  catch (error) { if (error.code === 'ENOENT') continue; throw error; }
-  problems.push(entry.name);
-}
-if (problems.length !== 6) throw Error('Cần đúng sáu đề mẫu.');
+const problems = [prime, 'tcp-2207-phep-toan-co-ban', 'tcp-2208-hieu-cua-hai-tap-ky-tu',
+  'tcp-2209-san-pham-tinh-giam-gia-theo-gia', 'udp-2207-tong-cac-chu-so', 'udp-2209-san-pham',
+  'rmi-rmibyteservice-chuyen-doi-he-bat-phan', 'ws-objectservice-bai-toan-quan-ly-san-pham'];
 const root = resolve('judge/build');
 await mkdir(root, { recursive: true });
 const work = await mkdtemp(join(root, 'sandbox-smoke-'));
@@ -76,6 +71,10 @@ try {
     await mkdir(directory);
     if (item.problem) {
       await cp(join('problems', problem, 'solutions/reference'), directory, { recursive: true });
+      if (problem.startsWith('ws-')) {
+        const source = join(directory, 'Main.java');
+        await writeFile(source, (await readFile(source, 'utf8')).replace('new ObjectService_Service(wsdl)', 'new ObjectService_Service()'));
+      }
       const model = join('problems', problem, 'model');
       try { await cp(model, directory, { recursive: true }); }
       catch (error) { if (error.code !== 'ENOENT') throw error; }
@@ -94,7 +93,7 @@ try {
     try {
       const mount = `type=bind,src=${directory},dst=/work/submission,readonly`;
       const flags = [...sandboxFlags(mount, DEFAULT_IPS, 512, 1, 256), '--env', `SELFTEST_ID=${identity}`, '--env',
-        `SELFTEST_HOST=${index % 2 ? '36.50.135.242' : host}`];
+        `SELFTEST_HOST=${problem.startsWith('rmi-') || problem.startsWith('ws-') || index % 2 === 0 ? host : '36.50.135.242'}`];
       const mode = item.mode ?? 'run';
       const raw = await runSandbox(`ltm-judge-smoke-${randomUUID()}`, flags, image,
         ['--problem-id', problem, '--problem-version', '1', '--mode', mode], mode === 'submit' ? probeSeed : undefined, 90_000);

@@ -2,13 +2,14 @@ import { db } from './db';
 import type { SourceFile, Workspace } from './files';
 import { sign, type Viewer } from './security';
 
-type Step = { op: string; name?: string; type?: string; timeoutMs?: number; steps?: Step[] };
+type Step = { op: string; name?: string; type?: string; timeoutMs?: number; steps?: Step[];
+  service?: string; method?: string; direction?: 'request' | 'submit' };
 export type Problem = {
   id: string; slug: string; problem_id: string; version: number; title: string; status: string;
   variant: string; difficulty: string | null; port: number;
   content: { task: string; original?: string; examples: { input: string; output: string }[];
     issues: string[]; qcodes: string[]; sources: { file: string; ref: string }[]; steps: Step[];
-    model?: SourceFile; starter?: Workspace; ips?: string[] };
+    model?: SourceFile; starter?: Workspace; ips?: string[]; service?: string };
   q_code: string | null; is_accepted: boolean | null; attempt_count: number | null; best_score: string | null;
 };
 

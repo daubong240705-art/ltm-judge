@@ -14,14 +14,20 @@ final class Submission {
         String suffix = File.separatorChar == '\\' ? ".exe" : "";
         return Path.of(System.getProperty("java.home"), "bin", tool + suffix).toString();
     }
-    static Compilation compile(Path directory, Path classes, int timeout) throws Exception {
+    static String soapClasspath(Path classes) throws Exception {
+        Path root = Path.of(Main.class.getProtectionDomain().getCodeSource().getLocation().toURI()).resolveSibling("ws");
+        Path stub = root.resolve("client.jar");
+        if (!Files.isRegularFile(stub)) throw new IOException("Thiếu client SOAP.");
+        return classes + File.pathSeparator + stub + File.pathSeparator + root.resolve("lib") + File.separator + "*";
+    }
+    static Compilation compile(Path directory, Path classes, String classpath, int timeout) throws Exception {
         long start = System.nanoTime();
         var manifest = obj(Json.read(safe(directory, "manifest.json")));
         fields(manifest, "sources mainClass");
         var sources = list(manifest.get("sources"));
         require(!sources.isEmpty() && sources.size() <= 64);
         var command = new ArrayList<>(List.of(jdk("javac"), "--release", "21", "-encoding", "UTF-8", "-proc:none",
-                "-classpath", classes.toString(), "-sourcepath", classes.toString(), "-d", classes.toString()));
+                "-classpath", classpath, "-sourcepath", classes.toString(), "-d", classes.toString()));
         Set<String> names = new HashSet<>();
         long size = 0;
         for (Object item : sources) {

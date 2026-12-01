@@ -1,13 +1,20 @@
 # Bộ chấm
 
-Bộ chấm chạy sáu đề mẫu trên socket thật, dùng JDK 21, không cần Docker hoặc tải phụ thuộc. Chạy các lệnh từ thư mục gốc repo:
+Bộ chấm dùng giao tiếp mạng thật với JDK 21. Để build cục bộ, đặt bản JAX-WS RI 2.3.7 đã giải nén vào `third_party/jaxws-ri/` (cần `lib/*.jar`); Dockerfile tải bản ZIP và kiểm SHA-1 khi build. Chạy từ thư mục gốc repo:
 
 ```sh
 java judge/tools/Build.java
 java judge/tools/SelfTest.java
 ```
 
-Build tạo `judge/build/judge.jar`. Self-test build lại, dùng cổng 2206–2209 lần lượt trên `127.0.0.1`, chạy hai lượt cùng seed và trả mã thoát khác 0 nếu có lỗi. Không chạy nhiều lượt self-test đồng thời.
+Build tạo `judge/build/judge.jar` và `judge/build/ws/` (giữ cùng nhau). Self-test chạy 6 đề TCP/UDP và 7 đề RMI/SOAP trên `127.0.0.1`, hai lượt cùng seed. Không chạy đồng thời các công cụ dùng chung cổng/build.
+
+## RMI và SOAP
+
+- RMI: registry `1099`, export `1100`, trên IP bind. Thêm interface và model của đề vào manifest, ở đúng package `RMI`; starter trên web có interface và cho phép thêm model.
+- SOAP: server `:8080/JNPWS/<Service>?wsdl`; thêm `import vn.medianews.*` và dùng lớp `*_Service`. Bộ chấm cấp sẵn stub JAX-WS gốc và dependencies, không cần khai báo chúng trong manifest. Khi bind cục bộ, truyền URL `127.0.0.1` vào constructor; constructor mặc định của stub gốc trỏ IP thi, chỉ dùng trong sandbox mô phỏng.
+- Tách `studentCode` và `qCode` thành hai tham số. Flow `call` đối chiếu operation theo thứ tự; `RPC_SERVICE`, `RPC_ORDER`, `RPC_MISSING`, `RPC_EXTRA` phân biệt lỗi lời gọi, `VALUE` là sai kết quả. Chẩn đoán bổ sung `RMI_SIGNATURE`, `RMI_PACKAGE`, `RMI_UID` khi lỗi RMI tương ứng xuất hiện trong stderr. Bài SOAP mặc định có 8 giây JVM mỗi ca; dữ liệu ca ẩn không xuất hiện trong nhật ký.
+- `java judge/tools/VerifyProblems.java --only rpc --repeat 3` kiểm chứng riêng nhóm đề này. Trạng thái `verified` không tự động công bố.
 
 ## Chấm thủ công
 

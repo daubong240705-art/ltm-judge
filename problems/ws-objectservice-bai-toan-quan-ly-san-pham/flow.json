@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "problemId": "ws-objectservice-bai-toan-quan-ly-san-pham",
+  "variant": "ws-object",
+  "port": 8080,
+  "timeoutMs": 9000,
+  "steps": [
+    {
+      "op": "call",
+      "name": "input",
+      "service": "ObjectService",
+      "method": "requestProductY",
+      "direction": "request",
+      "timeoutMs": 8000,
+      "value": {
+        "ref": "input"
+      }
+    },
+    {
+      "op": "call",
+      "name": "result",
+      "service": "ObjectService",
+      "method": "submitProductY",
+      "direction": "submit",
+      "timeoutMs": 8000,
+      "value": {
+        "ref": "result"
+      },
+      "compare": {
+        "mode": "custom",
+        "checker": "product"
+      }
+    }
+  ]
+}

@@ -51,6 +51,7 @@
 
 ## Giai đoạn 9 — RMI và Web Service (WS)
 
-- [ ] Chạy ít nhất một đề RMI và một đề SOAP từ nguồn: client tham khảo kết nối thật tới RMI registry/interface tương thích hoặc SOAP service theo WSDL tương thích `vn.medianews`, không gọi máy thi thật.
-- [ ] Với mỗi đề ứng viên, đạt cùng cổng kiểm chứng như giai đoạn 5: 10–20 ca, lời giải chuẩn AC 100%, ít nhất hai lời giải sai bị bắt, ba lượt cùng seed cho cùng verdict và số ca qua.
+- [x] Chạy 4 đề RMI và 3 đề SOAP cục bộ qua registry/HTTP thật, với interface từ nguồn và client SOAP `vn.medianews`; không gọi máy thi thật.
+- [x] 7 đề mẫu `verified`: mỗi đề 4 ca công khai + 6 ca ẩn, lời giải chuẩn AC 10/10 và hai lời giải sai bị bắt qua ba lượt cùng seed. Xem báo cáo từng đề trong `docs/verify/`.
 - [ ] Chỉ publish đề đã verify; kiểm tra trên sandbox rằng giao tiếp chỉ diễn ra nội bộ và API không trả dữ liệu ca ẩn cho cả hai giao thức.
+  Docker smoke chưa chạy trong môi trường thiếu quyền Docker; chưa công bố 7 đề này.

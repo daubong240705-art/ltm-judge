@@ -29,6 +29,26 @@ record Flow(int timeout, boolean crlf, List<Step> steps) {
         String endings = str(root.getOrDefault("lineEndings", "lf"));
         require(Set.of("lf", "lfOrCrLf").contains(endings));
         List<?> raw = list(root.get("steps"));
+        if (RpcSession.applies(registry)) {
+            require(raw.size() >= 2 && raw.size() <= 128);
+            var calls = new ArrayList<Step>();
+            Set<String> names = new HashSet<>();
+            for (Object item : raw) {
+                var data = obj(item);
+                fields(data, "op name service method direction value compare timeoutMs");
+                require("call".equals(data.get("op")));
+                String name = key(data.get("name"));
+                require(names.add(name));
+                String direction = str(data.get("direction"));
+                require(Set.of("request", "submit").contains(direction));
+                require(data.containsKey("compare") == direction.equals("submit"));
+                if (data.containsKey("compare")) validateCompare(data.get("compare"), registry);
+                RpcSession.validate(registry, key(data.get("service")), key(data.get("method")), direction);
+                ref(data.get("value"));
+                calls.add(new Step("call", name, direction, limit(data.get("timeoutMs"), 1, 60000), data, List.of()));
+            }
+            return new Flow(limit(root.get("timeoutMs"), 1, 60000), false, List.copyOf(calls));
+        }
         require(raw.size() >= 2 && raw.size() <= 256);
         Set<String> names = new HashSet<>();
         List<Step> steps = new ArrayList<>();

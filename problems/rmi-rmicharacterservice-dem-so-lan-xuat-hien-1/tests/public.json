@@ -1,0 +1,6 @@
+[
+  {"ordinal":1,"input":{"input":"BAABBCC"},"expected":{"result":"B3A2C2"}},
+  {"ordinal":2,"input":{"input":"BAABBCEDEE"},"expected":{"result":"B3A2C1E3D1"}},
+  {"ordinal":3,"input":{"input":"BAABBCGEABDEDGGCGFFDEBD"},"expected":{"result":"B5A3C2G4E3D4F2"}},
+  {"ordinal":4,"input":{"input":"BAABBCEFF"},"expected":{"result":"B3A2C1E1F2"}}
+]

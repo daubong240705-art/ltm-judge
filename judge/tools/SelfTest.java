@@ -9,7 +9,11 @@ class SelfTest {
     private static final String HOST = "127.0.0.1";
     private static final Set<String> SAMPLE_IDS = Set.of("tcp-2206-tong-cac-so-nguyen-to", "tcp-2207-phep-toan-co-ban",
             "tcp-2208-hieu-cua-hai-tap-ky-tu", "tcp-2209-san-pham-tinh-giam-gia-theo-gia",
-            "udp-2207-tong-cac-chu-so", "udp-2209-san-pham");
+            "udp-2207-tong-cac-chu-so", "udp-2209-san-pham",
+            "rmi-rmibyteservice-chuyen-doi-he-bat-phan", "rmi-rmicharacterservice-dem-so-lan-xuat-hien-1",
+            "rmi-rmidataservice-phan-tu-lon-thu-k", "rmi-rmiobjectservice-san-pham-1",
+            "ws-dataservice-phan-tu-lon-thu-k-va-nho-thu-k", "ws-characterservice-sap-xep-chuoi-theo-so-nguyen-am",
+            "ws-objectservice-bai-toan-quan-ly-san-pham");
 
     public static void main(String[] args) throws Exception {
         run(List.of("judge/tools/Build.java"), Map.of(), false);
@@ -23,7 +27,8 @@ class SelfTest {
             Files.writeString(seedFile, "{\"publicSeed\":1433,\"nonce\":\"selftest\"}");
             Path results = Files.createDirectory(work.resolve("results"));
             List<Fixture> fixtures = discover();
-            if (fixtures.size() != 24) throw new IllegalStateException("Cần đúng 6 đề và 24 lời giải mẫu.");
+            if (fixtures.size() < 45 || fixtures.stream().map(Fixture::problem).distinct().count() != SAMPLE_IDS.size())
+                throw new IllegalStateException("Thiếu đề hoặc lời giải mẫu.");
             System.out.printf("%-43s %-19s %-16s %-16s %s%n", "Đề", "Lời giải", "Mong đợi", "Thực tế", "Kiểm tra");
             for (Fixture fixture : fixtures) {
                 Path submission = Files.createTempDirectory(work, "submission-");
@@ -48,7 +53,9 @@ class SelfTest {
                     System.err.println("  " + diagnostic(first) + " / " + verdict(second) + ": " + diagnostic(second) + "; tái lập: " + same);
                 }
             }
-            System.out.println(passed ? "PASS 24/24; 60/60 test lời giải đúng mỗi lượt; 2 lượt cùng seed." : "FAIL: Self-test không đạt.");
+            int correctCases = SAMPLE_IDS.size() * 10;
+            System.out.println(passed ? "PASS %d/%d; %d/%d test lời giải đúng mỗi lượt; 2 lượt cùng seed."
+                    .formatted(fixtures.size(), fixtures.size(), correctCases, correctCases) : "FAIL: Self-test không đạt.");
         } finally {
             try (var paths = Files.walk(work)) {
                 for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) Files.delete(path);

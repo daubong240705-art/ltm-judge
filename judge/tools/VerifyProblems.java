@@ -35,10 +35,11 @@ class VerifyProblems {
             write.setAccessible(true);
             for (Object item : (List<?>) read(PROBLEMS.resolve("_inventory.json"))) {
                 var metadata = object(item);
-                if (!"v1".equals(metadata.get("scope"))) continue;
                 String id = (String) metadata.get("id"), variant = (String) metadata.get("variant");
-                if (filter != null && !filter.equals(id) && !filter.equals(variant)) continue;
                 Path problem = PROBLEMS.resolve(id), metadataPath = problem.resolve("metadata.json");
+                boolean rpc = Set.of("RMI", "WS").contains(metadata.get("protocol")) || variant.startsWith("ws-") || variant.startsWith("rmi-");
+                if (!"v1".equals(metadata.get("scope")) && !(rpc && Files.isRegularFile(problem.resolve("flow.json")))) continue;
+                if (filter != null && !filter.equals(id) && !filter.equals(variant) && !(filter.equals("rpc") && rpc)) continue;
                 if (Files.isRegularFile(metadataPath)) metadata.putAll(object(read(metadataPath)));
                 var details = new StringBuilder();
                 String result;
@@ -50,7 +51,7 @@ class VerifyProblems {
                     } else {
                         result = verify(problem, repeat, details);
                         savePublicFixtures(loader, problem);
-                        metadata.put("status", ((List<?>) metadata.getOrDefault("issues", List.of())).isEmpty() ? "published" : "verified");
+                        metadata.put("status", !rpc && ((List<?>) metadata.getOrDefault("issues", List.of())).isEmpty() ? "published" : "verified");
                     }
                 } catch (Exception error) {
                     failed = true;

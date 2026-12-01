@@ -6,21 +6,36 @@
   "properties": {
     "schemaVersion": {"const": 1},
     "problemId": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
-    "variant": {"enum": ["tcp-byte", "tcp-data", "tcp-char", "tcp-object", "udp-text", "udp-object"]},
+    "variant": {"enum": ["tcp-byte", "tcp-data", "tcp-char", "tcp-object", "udp-text", "udp-object", "rmi-byte", "rmi-character", "rmi-data", "rmi-object", "ws-data", "ws-character", "ws-object"]},
     "port": {"type": "integer", "minimum": 1, "maximum": 65535},
     "timeoutMs": {"$ref": "#/$defs/timeout"},
     "charset": {"const": "UTF-8"},
     "lineEndings": {"enum": ["lf", "lfOrCrLf"]},
-    "steps": {
-      "type": "array", "minItems": 2, "maxItems": 256,
-      "prefixItems": [{"$ref": "#/$defs/identity"}],
-      "items": {"oneOf": [{"$ref": "#/$defs/transfer"}, {"$ref": "#/$defs/repeat"}, {"$ref": "#/$defs/close"}]}
-    }
+    "steps": {"type": "array", "minItems": 2, "maxItems": 256}
   },
   "if": {"properties": {"variant": {"const": "tcp-char"}}},
   "then": {"required": ["lineEndings"]},
   "else": {"not": {"required": ["lineEndings"]}},
+  "allOf": [{
+    "if": {"properties": {"variant": {"pattern": "^(rmi|ws)-"}}},
+    "then": {"properties": {"steps": {"maxItems": 128, "items": {"$ref": "#/$defs/call"}}}},
+    "else": {"properties": {"steps": {
+      "prefixItems": [{"$ref": "#/$defs/identity"}],
+      "items": {"oneOf": [{"$ref": "#/$defs/transfer"}, {"$ref": "#/$defs/repeat"}, {"$ref": "#/$defs/close"}]}
+    }}}
+  }],
   "$defs": {
+    "call": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "name", "service", "method", "direction", "value", "timeoutMs"],
+      "properties": {
+        "op": {"const": "call"}, "name": {"$ref": "#/$defs/key"}, "service": {"$ref": "#/$defs/key"},
+        "method": {"$ref": "#/$defs/key"}, "direction": {"enum": ["request", "submit"]},
+        "value": {"$ref": "#/$defs/ref"}, "compare": {"$ref": "#/$defs/compare"}, "timeoutMs": {"$ref": "#/$defs/timeout"}
+      },
+      "if": {"properties": {"direction": {"const": "submit"}}},
+      "then": {"required": ["compare"]}, "else": {"not": {"required": ["compare"]}}
+    },
     "timeout": {"type": "integer", "minimum": 1, "maximum": 60000},
     "key": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*$", "maxLength": 64},
     "ref": {"type": "object", "required": ["ref"], "additionalProperties": false, "properties": {"ref": {"$ref": "#/$defs/key"}}},
