@@ -92,5 +92,6 @@
     "Gửi định danh theo giao thức trước khi đọc đối tượng.",
     "Đổi chỗ từ đầu và cuối tên, đảo chữ số quantity.",
     "Gửi đối tượng đã cập nhật và giữ nguyên các trường còn lại."
-  ]
+  ],
+  "statementMarkdown": "Server cho phép kết nối qua giao thức TCP tại cổng 2209, với thời gian giao tiếp tối đa 5 giây cho mỗi yêu cầu. Viết chương trình client sử dụng luồng đối tượng (`ObjectInputStream`/`ObjectOutputStream`) theo kịch bản sau.\n\n**Model Java:**\n\n```java\npackage TCP;\n\nimport java.io.Serializable;\n\npublic class Product917 implements Serializable {\n    private static final long serialVersionUID = 917L;\n\n    private int id;\n    private String code;\n    private String name;\n    private int quantity;\n\n    public Product917(int id, String code, String name, int quantity) {\n        this.id = id;\n        this.code = code;\n        this.name = name;\n        this.quantity = quantity;\n    }\n}\n```\n\na. Gửi đối tượng `String` chứa mã sinh viên và mã câu hỏi theo định dạng `studentCode;qCode`.\n\n**Ví dụ:** `B15DCCN999;5AD2B818`\n\nb. Nhận một đối tượng `Product917` từ server.\n\nc. Khôi phục tên bằng cách đổi chỗ từ đầu và từ cuối, rồi khôi phục số lượng bằng cách đảo thứ tự các chữ số. Gửi lại đối tượng đã sửa.\n\n**Ví dụ về dữ liệu bị sửa sai:** `lenovo thinkpad T520` bị đổi thành `T520 thinkpad lenovo`; `9981` bị đổi thành `1899`.\n\nd. Đóng kết nối và kết thúc chương trình.\n\n> Ghi chú: Dùng TCP.Product917 với UID 917L theo đề, không thay bằng TCP.Laptop."
 }

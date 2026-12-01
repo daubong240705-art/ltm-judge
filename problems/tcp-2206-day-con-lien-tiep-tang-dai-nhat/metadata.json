@@ -72,5 +72,6 @@
   "tests": {
     "public": 4,
     "hidden": 6
-  }
+  },
+  "statementMarkdown": "Server cho phép kết nối qua giao thức TCP tại cổng 2206, với thời gian giao tiếp tối đa 5 giây cho mỗi yêu cầu. Viết chương trình client sử dụng luồng byte (`InputStream`/`OutputStream`) theo kịch bản sau.\n\na. Gửi chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng `studentCode;qCode`.\n\n**Ví dụ:** `B16DCCN999;76B68B3B`\n\nb. Nhận một chuỗi các số nguyên phân tách bằng dấu phẩy. **Ví dụ:** `5,10,20,25,50,40,30,35`.\n\nc. Tìm đoạn con tăng dần dài nhất và gửi độ dài lên server. Đề gốc minh họa đoạn `5,10,20,25` có độ dài `4`.\n\nd. Đóng kết nối và kết thúc chương trình.\n\n> Ghi chú: Máy chủ mô phỏng đóng nửa ghi sau dữ liệu; client đọc đến EOF, vẫn ghi được phản hồi. Không thêm ký tự phân cách vào thông điệp. Bộ chấm tìm đoạn liên tiếp tăng nghiêm ngặt; đoạn trong ví dụ còn kéo dài đến `50`, nên độ dài tối đa là `5`."
 }

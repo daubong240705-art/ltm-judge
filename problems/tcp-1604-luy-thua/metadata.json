@@ -74,5 +74,6 @@
   },
   "ips": [
     "172.188.19.218"
-  ]
+  ],
+  "statementMarkdown": "Server cho phép kết nối qua giao thức TCP tại cổng 1604, với thời gian giao tiếp tối đa 5 giây cho mỗi yêu cầu. Viết chương trình client sử dụng luồng byte (`InputStream`/`OutputStream`) theo kịch bản sau.\n\na. Gửi chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng `studentCode;qCode`.\n\n**Ví dụ:** `B20DCCN999;ABCDEF`\n\nb. Nhận một chuỗi chứa hai số nguyên `a` và `b`, phân tách bằng `|`. **Ví dụ:** `2|5`.\n\nc. Tính `a^b` và gửi kết quả lên server. **Ví dụ:** `32`.\n\nd. Đóng kết nối và kết thúc chương trình.\n\n> Ghi chú: Máy chủ mô phỏng đóng nửa ghi sau dữ liệu; client đọc đến EOF, vẫn ghi được phản hồi. Không thêm ký tự phân cách vào thông điệp. Chỉ sinh số mũ nguyên không âm để kết quả là số nguyên."
 }

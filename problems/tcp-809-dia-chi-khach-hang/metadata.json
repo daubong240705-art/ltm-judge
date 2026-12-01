@@ -94,5 +94,6 @@
     "Gửi định danh theo giao thức trước khi đọc đối tượng.",
     "Viết hoa đầu từ và viết thường phần còn lại, bỏ ký tự đặc biệt và khoảng trắng thừa trong addressLine; chỉ giữ số và dấu gạch ngang trong postalCode.",
     "Gửi đối tượng đã cập nhật và giữ nguyên các trường còn lại."
-  ]
+  ],
+  "statementMarkdown": "Server cho phép kết nối qua giao thức TCP tại cổng 809, với thời gian giao tiếp tối đa 5 giây cho mỗi yêu cầu. Viết chương trình client sử dụng luồng đối tượng (`ObjectInputStream`/`ObjectOutputStream`) theo kịch bản sau.\n\n**Model Java:**\n\n```java\npackage TCP;\n\nimport java.io.Serializable;\n\npublic class Address implements Serializable {\n    private static final long serialVersionUID = 20180801L;\n\n    private int id;\n    private String code;\n    private String addressLine;\n    private String city;\n    private String postalCode;\n}\n```\n\na. Gửi đối tượng `String` chứa mã sinh viên và mã câu hỏi theo định dạng `studentCode;qCode`.\n\n**Ví dụ:** `B15DCCN999;A1B2C3D4`\n\nb. Nhận một đối tượng `TCP.Address` từ server và chuẩn hóa:\n- `addressLine`: viết hoa chữ cái đầu mỗi từ, viết thường phần còn lại, bỏ ký tự đặc biệt và khoảng trắng thừa. **Ví dụ:** `123 nguyen!!! van cu` → `123 Nguyen Van Cu`.\n- `postalCode`: chỉ giữ chữ số và dấu `-`. **Ví dụ:** `123-456`.\n\nc. Gửi đối tượng đã chuẩn hóa lên server.\n\nd. Đóng kết nối và kết thúc chương trình."
 }

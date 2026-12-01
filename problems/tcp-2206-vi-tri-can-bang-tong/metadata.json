@@ -72,5 +72,6 @@
   "tests": {
     "public": 4,
     "hidden": 6
-  }
+  },
+  "statementMarkdown": "Server cho phép kết nối qua giao thức TCP tại cổng 2206, với thời gian giao tiếp tối đa 5 giây cho mỗi yêu cầu. Viết chương trình client sử dụng luồng byte (`InputStream`/`OutputStream`) theo kịch bản sau.\n\na. Gửi chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng `studentCode;qCode`.\n\n**Ví dụ:** `B16DCCN999;E56FAB67`\n\nb. Nhận một chuỗi các số nguyên phân tách bằng dấu phẩy. **Ví dụ:** ` 3,7,2,5,8,1`.\n\nc. Tìm vị trí có độ lệch giữa tổng bên trái và tổng bên phải nhỏ nhất. Gửi vị trí, tổng trái, tổng phải và độ lệch, theo đúng thứ tự. **Ví dụ:** Vị trí `3` có độ lệch `3`; gửi `3,12,9,3`.\n\nd. Đóng kết nối và kết thúc chương trình.\n\n> Ghi chú: Máy chủ mô phỏng đóng nửa ghi sau dữ liệu; client đọc đến EOF, vẫn ghi được phản hồi. Không thêm ký tự phân cách vào thông điệp. Chỉ sinh dãy có đúng một vị trí tối ưu."
 }

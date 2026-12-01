@@ -65,5 +65,6 @@
   "tests": {
     "public": 4,
     "hidden": 6
-  }
+  },
+  "statementMarkdown": "Server cho phép kết nối qua giao thức TCP tại cổng 2208, với thời gian giao tiếp tối đa 5 giây cho mỗi yêu cầu. Viết chương trình client sử dụng luồng ký tự (`BufferedWriter`/`BufferedReader`) theo kịch bản sau.\n\na. Gửi chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng `studentCode;qCode`.\n\n**Ví dụ:** `B15DCCN999;X1107ABC`\n\nb. Nhận một chuỗi ngẫu nhiên gồm nhiều từ phân tách bằng khoảng trắng.\n\nc. Tách các từ dựa trên khoảng trắng, sau đó sắp xếp theo thứ tự từ điển có phân biệt chữ hoa và chữ thường.\n\nd. Gửi chuỗi đã sắp xếp lên server.\n\n> Ghi chú: Mỗi thông điệp là một dòng; kết quả cách nhau bởi một dấu cách."
 }

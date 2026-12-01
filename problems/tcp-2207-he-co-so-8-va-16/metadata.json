@@ -69,5 +69,6 @@
   "tests": {
     "public": 4,
     "hidden": 6
-  }
+  },
+  "statementMarkdown": "Server cho phép kết nối qua giao thức TCP tại cổng 2207, với thời gian giao tiếp tối đa 5 giây cho mỗi yêu cầu. Viết chương trình client sử dụng luồng dữ liệu (`DataInputStream`/`DataOutputStream`) theo kịch bản sau.\n\na. Gửi chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng `studentCode;qCode`.\n\n**Ví dụ:** `B10DCCN001;A1B2C3D4`\n\nb. Nhận một số nguyên hệ thập phân từ server. **Ví dụ:** `255`.\n\nc. Chuyển số nguyên sang hệ cơ số 8 và 16 rồi gửi hai biểu diễn theo thứ tự đó. **Ví dụ:** `377;FF`.\n\nd. Đóng kết nối và kết thúc chương trình.\n\n> Ghi chú: Gửi một chuỗi UTF duy nhất, với hai biểu diễn phân tách bằng dấu chấm phẩy như ví dụ."
 }

@@ -83,5 +83,6 @@
   "tests": {
     "public": 4,
     "hidden": 6
-  }
+  },
+  "statementMarkdown": "Server cho phép kết nối qua giao thức TCP tại cổng 2206, với thời gian giao tiếp tối đa 5 giây cho mỗi yêu cầu. Viết chương trình client sử dụng luồng dữ liệu (`DataInputStream`/`DataOutputStream`) theo kịch bản sau.\n\na. Gửi chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng `studentCode;qCode`.\n\n**Ví dụ:** `B16DCCN999;FF49DC02`\n\nb. Nhận một mảng gồm `n` số nguyên.\n\nc. Gửi lần lượt tổng, trung bình cộng và phương sai của dãy. Gửi trung bình cộng và phương sai dưới dạng `float`, không làm tròn.\n\nd. Đóng kết nối và kết thúc chương trình.\n\n> Ghi chú: Theo đề dùng cổng 2206; thứ tự n rồi n số int, phương sai chia n theo mã tham khảo."
 }

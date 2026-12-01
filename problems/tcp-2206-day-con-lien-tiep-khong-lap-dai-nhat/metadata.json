@@ -71,5 +71,6 @@
   "tests": {
     "public": 4,
     "hidden": 6
-  }
+  },
+  "statementMarkdown": "Server cho phép kết nối qua giao thức TCP tại cổng 2206, với thời gian giao tiếp tối đa 5 giây cho mỗi yêu cầu. Viết chương trình client sử dụng luồng byte (`InputStream`/`OutputStream`) theo kịch bản sau.\n\na. Gửi chuỗi chứa mã sinh viên và mã câu hỏi theo định dạng `studentCode;qCode`.\n\n**Ví dụ:** `B16DCCN999;10048F28`\n\nb. Nhận chuỗi ký tự `s` từ server, với `10 ≤ len(s) ≤ 1000`. **Ví dụ trong đề:** `abcabcbb`.\n\nc. Tìm chuỗi con liên tiếp dài nhất không chứa ký tự lặp. Nếu có nhiều chuỗi cùng độ dài lớn nhất, chọn chuỗi xuất hiện sớm nhất trong `s`. Gửi kết quả theo định dạng `longestsubstring;length`. **Ví dụ:** `abc;3`.\n\nd. Đóng kết nối và kết thúc chương trình.\n\n> Ghi chú: Máy chủ mô phỏng đóng nửa ghi sau dữ liệu; client đọc đến EOF, vẫn ghi được phản hồi. Không thêm ký tự phân cách vào thông điệp. Chuỗi minh họa ngắn hơn giới hạn `10` ký tự của đề."
 }
