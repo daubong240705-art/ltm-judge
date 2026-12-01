@@ -34,8 +34,6 @@ export default async function ForumThread({ params, searchParams }: { params: Pr
         {canDelete(user, thread.user_id) && <CommunityAction command={{ op: 'delete', type: 'thread', id }} confirm="Xoá chủ đề và ẩn toàn bộ trả lời?" redirectTo="/forum">Xoá chủ đề</CommunityAction>}
       </div>}
     </article>
-    <section className="panel community-panel" id="discussion"><h2>Trả lời</h2>
-      <Discussion type="post" scopeId={id} path={`/forum/${id}`} search={search} user={user} locked={thread.locked} />
-    </section>
+    <Discussion type="post" scopeId={id} path={`/forum/${id}`} search={search} user={user} locked={thread.locked} />
   </div>;
 }

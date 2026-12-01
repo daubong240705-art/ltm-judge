@@ -21,7 +21,7 @@ export function Pager({ window, path, search, noun, pageKey = 'page', sizeKey = 
         : <Link key={number} className="button pager-number" aria-label={`Trang ${number}`} aria-current={number === page ? 'page' : undefined} href={href(number)}>{number}</Link>)}
       {page < pages ? <Link className="button" href={href(page + 1)}>Sau ›</Link> : <button disabled>Sau ›</button>}
     </div>
-    <Select key={size} name={sizeKey} label="Mỗi trang" initial={size} options={sizes}
+    <Select inline key={size} name={sizeKey} label="Mỗi trang" initial={size} options={sizes}
       onChange={value => router.push(queryUrl(path, search, { [sizeKey]: value, [pageKey]: undefined }, anchor))} />
   </nav>;
 }

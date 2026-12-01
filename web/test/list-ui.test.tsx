@@ -44,7 +44,7 @@ it('sorts by protocol group, port, name and slug by default', () => {
     ['tcp-data', 1605, 'A'], ['tcp-byte', 2206, 'A'], ['tcp-byte', 1604, 'Z'], ['rmi-data', null, 'A'], ['tcp-char', 2208, 'A'],
   ] as const;
   const rows = fixture.map(([variant, port, title], index) => ({ variant, port, title, slug: String(index), is_accepted: index === 2 }));
-  expect([...rows].sort((left, right) => compareProblems(left, right)).map(row => Number(row.slug))).toEqual([6, 5, 3, 4, 8, 1, 2, 7, 0]);
+  expect([...rows].sort((left, right) => compareProblems(left, right)).map(row => Number(row.slug))).toEqual([6, 5, 3, 4, 8, 1, 7, 0, 2]);
   expect([...rows].sort((left, right) => compareProblems(left, right, 'status'))[0].slug).toBe('2');
 });
 

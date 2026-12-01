@@ -26,7 +26,7 @@ export default async function Forum({ searchParams }: { searchParams: Promise<Se
     <section className="panel community-panel" aria-label="Danh sách chủ đề">
       <FilterForm key={JSON.stringify(filters)} path="/forum" search={filters} chips={chips}>
         <SearchField initial={query} label="Tìm theo tiêu đề" maxLength={150} placeholder="Nhập từ khoá…" />
-        <Select label="Chuyên mục" name="category" initial={category ?? ''} options={[{ value: '', label: 'Tất cả chuyên mục' },
+        <Select inline label="Chuyên mục" name="category" initial={category ?? ''} options={[{ value: '', label: 'Tất cả chuyên mục' },
           ...categoryKeys.map(key => ({ value: key, label: categories[key] }))]} />
       </FilterForm>
       {user ? <details className="community-control"><summary>Tạo chủ đề</summary>

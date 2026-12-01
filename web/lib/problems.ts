@@ -31,8 +31,6 @@ const qCodeAlphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789
 export const questionCode = (user: Viewer, problem: Problem) => problem.q_code ??
   [...Buffer.from(sign(`qcode:${user.id}:${problem.problem_id}`), 'base64url').subarray(0, 8)]
     .map(byte => qCodeAlphabet[byte % qCodeAlphabet.length]).join('');
-export { problemType } from './problem-list';
-
 export async function storeQuestionCode(user: Viewer, problem: Problem) {
   if (problem.q_code) return problem.q_code;
   const { rows } = await db.query<{ q_code: string }>(`INSERT INTO user_problem_state (user_id,problem_id,q_code) VALUES ($1,$2,$3)

@@ -4,12 +4,18 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { outsideSelect, selectAction, toggleChoice } from '@/lib/select-state';
 
 export type Option = { value: string; label: string };
-type Props = { label: string; name: string; options: Option[] } & (
+type OptionGroup = { label: string; options: Option[] };
+type MenuOption = Option & { members?: string[] };
+type Props = { label: string; name: string; options: Option[]; inline?: boolean } & (
   { multiple?: false; initial: string; onChange?: (value: string) => void } |
-  { multiple: true; initial: string[]; draftChips?: boolean; onChange?: (value: string[]) => void });
+  { multiple: true; initial: string[]; groups?: OptionGroup[]; draftChips?: boolean; onChange?: (value: string[]) => void });
 
 export function Select(props: Props) {
   const { label, name, options, multiple } = props;
+  const sections = props.multiple ? props.groups?.map(group => ({ label: group.label, entries: [
+    { value: `group:${group.label}`, label: `Chọn cả ${group.label}`, members: group.options.map(option => option.value) }, ...group.options,
+  ] })) : undefined;
+  const menuOptions: MenuOption[] = sections?.flatMap(section => section.entries) ?? options;
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -20,7 +26,7 @@ export function Select(props: Props) {
   const [active, setActive] = useState(0);
   const chosen = options.filter(entry => selected.includes(entry.value));
   const showChips = props.multiple && (!props.draftChips || selected.length !== props.initial.length || selected.some(value => !props.initial.includes(value)));
-  const current = Math.max(0, options.findIndex(entry => selected.includes(entry.value)));
+  const current = Math.max(0, menuOptions.findIndex(entry => selected.includes(entry.value)));
 
   useEffect(() => {
     if (!open) return;
@@ -31,7 +37,7 @@ export function Select(props: Props) {
   }, [open]);
   useEffect(() => {
     const menu = list.current;
-    const option = menu?.children[active] as HTMLElement | undefined;
+    const option = menu?.querySelectorAll<HTMLElement>('[role="option"]')[active];
     if (!open || !menu || !option) return;
     if (option.offsetTop < menu.scrollTop) menu.scrollTop = option.offsetTop;
     if (option.offsetTop + option.offsetHeight > menu.scrollTop + menu.clientHeight) menu.scrollTop = option.offsetTop + option.offsetHeight - menu.clientHeight;
@@ -43,10 +49,12 @@ export function Select(props: Props) {
     setOpen(true);
   }
   function choose(index: number) {
-    const option = options[index];
+    const option = menuOptions[index];
     if (!option) return;
     if (props.multiple) {
-      const next = toggleChoice(selected, option.value);
+      const members = option.members;
+      const next = members ? (members.every(value => selected.includes(value)) ? selected.filter(value => !members.includes(value))
+        : [...new Set([...selected, ...members])]) : toggleChoice(selected, option.value);
       setSelected(next);
       props.onChange?.(next);
     } else {
@@ -59,7 +67,7 @@ export function Select(props: Props) {
   function handleKeys(event: KeyboardEvent) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.nativeEvent.isComposing) return;
     const now = Date.now();
-    const action = selectAction(event.key, active, options.map(entry => entry.label), now - typeahead.current.time < 650 ? typeahead.current.text : '');
+    const action = selectAction(event.key, active, menuOptions.map(entry => entry.label), now - typeahead.current.time < 650 ? typeahead.current.text : '');
     if (action.close) {
       if (event.key === 'Escape') event.preventDefault();
       button.current?.focus({ preventScroll: true });
@@ -71,7 +79,18 @@ export function Select(props: Props) {
     if (action.active !== undefined) { event.preventDefault(); setActive(action.active); }
   }
 
-  return <div className="select-field" ref={root} onBlur={event => {
+  function renderOption(option: MenuOption) {
+    const index = menuOptions.indexOf(option);
+    const checked = option.members ? option.members.every(value => selected.includes(value)) : selected.includes(option.value);
+    const mixed = !checked && option.members?.some(value => selected.includes(value));
+    return <li key={option.value} id={`${id}-option-${index}`} role="option" aria-selected={checked}
+      aria-label={mixed ? `${option.label} (đã chọn một phần)` : undefined}
+      data-active={index === active} onPointerDown={event => event.preventDefault()} onClick={() => { setActive(index); choose(index); }}>
+      <span aria-hidden="true" className={multiple ? 'select-checkbox' : 'select-check'}>{checked ? '✓' : mixed ? '−' : ''}</span>{option.label}
+    </li>;
+  }
+
+  return <div className={`select-field${props.inline ? ' select-inline' : ''}`} ref={root} onBlur={event => {
     if (outsideSelect(event.currentTarget, event.relatedTarget)) setOpen(false);
   }}>
     <span id={`${id}-label`}>{label}</span>
@@ -81,9 +100,9 @@ export function Select(props: Props) {
       onClick={() => open ? setOpen(false) : openList(current)} onKeyDown={event => {
         if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
           event.preventDefault();
-          openList(event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1 : current);
+          openList(event.key === 'Home' ? 0 : event.key === 'End' ? menuOptions.length - 1 : current);
         } else if (event.key.length === 1 && event.key !== ' ' && !event.altKey && !event.ctrlKey && !event.metaKey) {
-          const result = selectAction(event.key, current, options.map(entry => entry.label));
+          const result = selectAction(event.key, current, menuOptions.map(entry => entry.label));
           openList(result.active ?? current);
           typeahead.current = { text: result.typed ?? '', time: Date.now() };
         }
@@ -91,12 +110,12 @@ export function Select(props: Props) {
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg></button>
     {open && <ul id={`${id}-list`} ref={list} tabIndex={-1} className="select-options" role="listbox" aria-labelledby={`${id}-label`}
       aria-multiselectable={multiple || undefined} aria-activedescendant={`${id}-option-${active}`} onKeyDown={handleKeys}>
-      {options.map((option, index) => <li key={option.value} id={`${id}-option-${index}`} role="option" aria-selected={selected.includes(option.value)}
-        data-active={index === active} onPointerDown={event => event.preventDefault()} onClick={() => { setActive(index); choose(index); }}>
-        <span aria-hidden="true" className={multiple ? 'select-checkbox' : 'select-check'}>{selected.includes(option.value) ? '✓' : ''}</span>{option.label}
-      </li>)}
+      {sections ? sections.map((section, index) => <li role="presentation" className="select-section" key={section.label}>
+        <div className="select-heading" id={`${id}-group-${index}`}>{section.label}</div>
+        <ul role="group" aria-labelledby={`${id}-group-${index}`}>{section.entries.map(renderOption)}</ul>
+      </li>) : menuOptions.map(renderOption)}
     </ul>}
     {showChips && chosen.length > 0 && <div className="line filter-chips">{chosen.map(option => <button type="button" key={option.value}
-      aria-label={`Bỏ ${option.label}`} onClick={() => { button.current?.focus(); choose(options.indexOf(option)); }}>{option.label} ×</button>)}</div>}
+      aria-label={`Bỏ ${option.label}`} onClick={() => { button.current?.focus(); choose(menuOptions.indexOf(option)); }}>{option.label} ×</button>)}</div>}
   </div>;
 }

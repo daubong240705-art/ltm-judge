@@ -4,13 +4,14 @@
 
 - `/` chuyển đến `/problems` nếu có phiên đăng nhập, nếu không chuyển đến `/login`.
 - `/login`, `/register`: giữ form tài khoản và Turnstile theo cấu hình. Khi đăng ký phải nhập mã sinh viên (MSV).
-- `/problems`: tìm theo mã hoặc tên (không phân biệt dấu), chọn nhiều dạng bài và lọc Tất cả / Đã AC / Chưa AC. Có chip cho bộ lọc đang áp dụng, nút xoá từng mục hoặc xoá tất cả, và số kết quả trên tổng số bài. Thứ tự mặc định: TCP Byte → TCP Data → TCP Char → TCP Object → UDP → RMI → WS; trong nhóm theo cổng rồi tên. Có thể đổi sang sắp theo tên hoặc đưa bài Đã AC lên trước.
-- Danh sách hiển thị tiến độ tổng và theo dạng. Cả dòng mở được trang đề; chỉ bài Đã AC có nhãn ✓, nền pha 9% `--ok` và vạch trái 3px. Dạng bài có pill theo `--p-1` đến `--p-4`; cổng dùng font mono.
+- `/problems`: tìm theo mã hoặc tên (không phân biệt dấu), chọn nhiều dạng bài và lọc Tất cả / Đã AC / Chưa AC. Dropdown chia mục theo giao thức và cho phép chọn hoặc bỏ chọn cả giao thức. Có chip cho bộ lọc đang áp dụng, nút xoá từng mục hoặc xoá tất cả, và số kết quả trên tổng số bài.
+- Thứ tự mặc định: **TCP Byte → TCP Data → TCP Char → TCP Object → UDP Data → UDP String → UDP Object → RMI Byte → RMI Character → RMI Data → RMI Object → WS Data → WS Character → WS Object**. Variant `udp-text` dùng cổng 2207 cho UDP Data, 2208 cho UDP String. Biến thể lạ nằm trong mục “(khác)” của giao thức và xếp sau 14 dạng chuẩn. Trong cùng dạng, sắp theo cổng rồi tên. Có thể đổi sang sắp theo tên hoặc đưa bài Đã AC lên trước.
+- Danh sách hiển thị tiến độ tổng và theo giao thức; mở mỗi mục để xem số `x/y AC` của từng dạng. Cả dòng mở được trang đề; chỉ bài Đã AC có nhãn ✓, nền pha 9% `--ok` và vạch trái 3px. Pill ghi tên đầy đủ của dạng, màu `--p-1` đến `--p-4` lần lượt cho TCP, UDP, RMI, WS; cổng dùng font mono.
 - `/profile`: sửa MSV (bắt buộc), đổi mật khẩu. Tài khoản cũ chưa có MSV được nhắc cập nhật trước khi kết nối. Quản trị viên có thể bật/tắt đăng ký tại đây.
 
 ## Trang đề
 
-`/problems/[slug]` dùng một cột rộng: breadcrumb **Bài tập › Tên bài**, khung **Nội dung**, **Lịch sử giao tiếp** rồi **Bình luận** với đề công bố. Không có editor, chạy thử hay nộp mã nguồn.
+`/problems/[slug]` dùng một cột rộng: breadcrumb **Bài tập › Tên bài**, khung **Nội dung**, **Lịch sử giao tiếp** rồi **Thảo luận** với đề công bố. Không có trình soạn Java, chạy thử hay nộp mã nguồn.
 
 - **Nội dung:** linh thú BA nhỏ cạnh tiêu đề; chip Mã câu hỏi (8 ký tự), Exam Server (`EXAM_PUBLIC_HOST`) và Cổng nếu có. Có nút sao chép và phản hồi “Đã sao chép”. Người học chạy Java trên máy mình và dùng MSV trong Hồ sơ.
 - **Văn bản đề:** ưu tiên `statementMarkdown`; hỗ trợ đoạn văn, tiêu đề, in đậm/nghiêng, danh sách và blockquote cho ghi chú. Mã inline không có nút sao chép; khối mã có nút ở góc phải. Dùng chung renderer với diễn đàn: không HTML thô hoặc ảnh, chỉ liên kết Markdown `http`/`https`, mở tab mới với `nofollow noopener noreferrer`. Nếu chưa có Markdown, hiển thị văn bản cũ; IP máy thi được thay bằng ký hiệu `EXAM_PUBLIC_HOST`.
@@ -20,13 +21,14 @@
 
 ## Bình luận, diễn đàn và thông báo
 
-- **Bình luận (BA):** dưới Lịch sử giao tiếp. Sắp xếp mới nhất/cũ nhất; mỗi luồng xem trước tối đa 5 trả lời và có thể mở trang riêng. Trả lời một trả lời vẫn cùng cấp và tự thêm `@tên`. Bình luận “Có lời giải” luôn thu gọn khi mở trang. Bình luận gốc bị xoá chỉ còn dòng giữ chỗ khi có trả lời.
+- **Thảo luận (BA):** dùng cùng kiểu khung với Lịch sử giao tiếp, có số bình luận chưa bị xoá và dropdown Mới nhất/Cũ nhất. Mỗi luồng xem trước tối đa 5 trả lời và có thể mở riêng. Trả lời chỉ lồng một cấp, có đường kẻ dọc; trả lời một trả lời vẫn cùng cấp và tự thêm `@tên`. Bình luận “Có lời giải” mặc định thu gọn, mở bằng “Hiện lời giải”. Bình luận gốc bị xoá chỉ còn dòng giữ chỗ khi có trả lời.
+- **Soạn và đọc:** bình luận và trả lời diễn đàn dùng chung ô nhập tự giãn, thanh định dạng Markdown, chế độ Xem trước dùng renderer an toàn, và bộ đếm ký tự. Bình luận có công tắc “Có lời giải”. Mỗi mục có avatar chữ cái đầu với màu ổn định theo tên, nhãn Admin nếu có, thời gian tương đối (rê chuột để xem giờ đầy đủ) và dấu “(đã sửa)”. Sửa tại chỗ, xoá qua hộp thoại xác nhận; khách ở diễn đàn thấy lời mời đăng nhập.
 - **Diễn đàn (PM):** `/forum` có 4 chuyên mục cố định, lọc và tìm tiêu đề không phân biệt hoa thường. Hiển thị ghim, khoá, tác giả, số trả lời và thời điểm hoạt động. Khách đọc được, đăng nhập mới đăng; chỉ admin mở chủ đề Thông báo. Chủ đề khoá ẩn form trả lời; chủ bài sửa/xoá, admin có thể ghim, khoá và xoá. Các hướng dẫn ghim nằm ở Chuẩn bị thi.
 - **Thông báo (PM):** chuông cạnh tài khoản hiển thị số chưa đọc khi tải/làm mới trang. `/notifications` liệt kê lượt trả lời và nhắc tên, có liên kết đến đúng nội dung, đánh dấu đã đọc từng mục hoặc tất cả; không gửi email.
 
 ## Điều hướng, Phân trang
 
-- Dropdown dùng chung có `listbox`, hỗ trợ Tab, phím mũi tên, Home/End, Enter/Space, Esc và tìm theo chữ gõ. Dạng bài hỗ trợ chọn nhiều với ô đánh dấu và chip.
+- Dropdown dùng chung có `listbox`, hỗ trợ Tab, phím mũi tên, Home/End, Enter/Space, Esc và tìm theo chữ gõ. Nhãn của bộ lọc, sắp xếp thảo luận và cỡ trang đặt bên trái ô chọn. Thanh phân trang căn giữa theo chiều dọc, mọi nút cùng chiều cao; ở màn hẹp, khoảng mục và cỡ trang ở hàng trên, các nút điều hướng ở hàng dưới.
 - Bài tập, diễn đàn, thảo luận, thông báo và lịch sử dùng nút Trước/Sau, số trang, dấu lược và khoảng mục hiện tại; chọn 25/50/Tất cả. Bộ lọc, thứ tự, trang và cỡ trang nằm trong URL. Lịch sử dùng `attemptPage`/`attemptSize` độc lập với phần bình luận.
 - Mascot TEST là logo, favicon và apple-touch icon. Footer có Exam Server để sao chép, GitHub, liên kết nhanh và bài hướng dẫn ghim đầu tiên (trở về chuyên mục Chuẩn bị thi nếu chưa có bài ghim). `node scripts/compose-up.mjs` truyền Git hash ngắn qua `NEXT_PUBLIC_APP_VERSION`, mặc định `dev`.
 - Trang mới fade-in, dùng skeleton khi tải; chuyển động và đổi tư thế logo tắt với `prefers-reduced-motion: reduce`.

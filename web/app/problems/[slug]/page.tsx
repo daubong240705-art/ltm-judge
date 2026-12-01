@@ -8,7 +8,8 @@ import { Statement } from '@/components/Statement';
 import { viewer } from '@/lib/account';
 import { problemHistoryPage } from '@/lib/attempts';
 import { pageSize, param } from '@/lib/pagination';
-import { getProblem, problemType, storeQuestionCode, statusLabels } from '@/lib/problems';
+import { getProblem, storeQuestionCode, statusLabels } from '@/lib/problems';
+import { problemGroup } from '@/lib/problem-groups';
 
 function Chip({ label, value, unavailable }: { label: string; value?: string | null; unavailable?: string }) {
   return <div className="exam-chip"><span>{label}</span>{value ? <><code>{value}</code><CopyButton label={label} value={value} /></>
@@ -22,6 +23,7 @@ export default async function ProblemPage({ params, searchParams }: { params: Pr
   const problem = await getProblem(slug, user);
   if (!problem) notFound();
   const { content, port, variant } = problem;
+  const group = problemGroup(variant, port);
   const search = await searchParams;
   const path = `/problems/${encodeURIComponent(slug)}`;
   const attemptPage = Number(param(search, 'attemptPage'));
@@ -35,7 +37,7 @@ export default async function ProblemPage({ params, searchParams }: { params: Pr
   return <div className="exam-page">
     <nav className="breadcrumb line" aria-label="Đường dẫn"><Link className="button quiet" href="/problems">Bài tập</Link><span aria-hidden="true">›</span>
       <span aria-current="page">{problem.title}</span></nav>
-    <div className="line problem-tags"><span className="tag">{problemType(variant)}</span>
+    <div className="line problem-tags"><span className="tag protocol-pill" data-protocol={group.protocol}>{group.label}</span>
       {problem.status !== 'published' && <span className="tag">{statusLabels[problem.status]}</span>}</div>
     <h1>{problem.title}</h1>
     <article className="panel exam-panel" aria-labelledby="statement-title">
@@ -52,9 +54,6 @@ export default async function ProblemPage({ params, searchParams }: { params: Pr
       </div>
     </article>
     <AttemptHistory key={`${slug}:${param(search, 'attemptPage') ?? ''}:${attemptSize}`} slug={slug} path={path} search={search} initial={initial} />
-    {problem.status === 'published' && <section className="panel community-panel" id="discussion">
-      <header className="line"><Mascot code="BA" /><h2>Bình luận</h2></header>
-      <Discussion type="comment" scopeId={problem.problem_id} path={path} search={search} user={user} />
-    </section>}
+    {problem.status === 'published' && <Discussion type="comment" scopeId={problem.problem_id} path={path} search={search} user={user} />}
   </div>;
 }

@@ -9,7 +9,7 @@ import { pageWindow, type PageSize } from './pagination';
 
 export type Ref = 'comment' | 'thread' | 'post';
 export type Entry = { id: string; parent_id: string | null; user_id: string; username: string; body: string;
-  has_spoiler: boolean; created_at: Date; edited_at: Date | null; deleted_at: Date | null };
+  has_spoiler: boolean; created_at: Date; edited_at: Date | null; deleted_at: Date | null; author_role?: Viewer['role'] };
 export type Thread = Omit<Entry, 'parent_id' | 'has_spoiler'> & { title: string; category: Category; pinned: boolean;
   locked: boolean; last_activity_at: Date; replies: number };
 const discussion = {
@@ -131,12 +131,14 @@ export async function mutateCommunity(sessionUser: Viewer, payload: unknown) {
 export async function listDiscussion(type: 'comment' | 'post', scopeId: string, page: number, size: PageSize, oldest: boolean, root?: string, target?: string) {
   const { table, scopeColumn, extra } = discussion[type];
   const direction = oldest ? 'ASC' : 'DESC';
-  const fields = `entry.*, users.username${extra}`;
+  const fields = `entry.*, users.username, users.role AS author_role${extra}`;
   const rootFilter = `FROM ${table} entry JOIN users ON users.id=entry.user_id
     WHERE entry.${scopeColumn}=$1 AND entry.parent_id IS NULL AND ($2::uuid IS NULL OR entry.id=$2)
     AND (entry.deleted_at IS NULL OR EXISTS (SELECT 1 FROM ${table} child WHERE child.${scopeColumn}=$1 AND child.parent_id=entry.id AND child.deleted_at IS NULL))`;
-  const { rows: [count] } = await db.query<{ total: number }>(root ? `SELECT count(*)::int AS total FROM ${table}
-    WHERE ${scopeColumn}=$1 AND parent_id=$2 AND deleted_at IS NULL` : `SELECT count(*)::int AS total ${rootFilter}`, [scopeId, root ?? null]);
+  const { rows: [count] } = await db.query<{ total: number; visible: number }>(`SELECT
+    (${root ? `SELECT count(*)::int FROM ${table} WHERE ${scopeColumn}=$1 AND parent_id=$2 AND deleted_at IS NULL` : `SELECT count(*)::int ${rootFilter}`}) AS total,
+    (SELECT count(*)::int FROM ${table} WHERE ${scopeColumn}=$1 AND deleted_at IS NULL
+      AND ($2::uuid IS NULL OR id=$2 OR parent_id=$2)) AS visible`, [scopeId, root ?? null]);
   const window = pageWindow(count.total, page, size);
   const { rows: roots } = await db.query<Entry>(`SELECT ${fields} ${rootFilter}
     ORDER BY entry.created_at ${direction}, entry.id ${direction} LIMIT $3 OFFSET $4`,
@@ -147,7 +149,7 @@ export async function listDiscussion(type: 'comment' | 'post', scopeId: string, 
       ORDER BY (entry.id IS NOT DISTINCT FROM $3::uuid) DESC, entry.created_at ${direction}, entry.id ${direction} LIMIT $4 OFFSET $5) child
     ORDER BY (child.id IS NOT DISTINCT FROM $3::uuid) DESC, child.created_at ${direction}, child.id ${direction}`,
   [roots.map(entry => entry.id), scopeId, target ?? null, root ? window.limit : 6, root ? window.offset : 0]);
-  return { window, groups: roots.map(entry => {
+  return { window, count: count.visible, groups: roots.map(entry => {
     const children = replies.filter(reply => reply.parent_id === entry.id);
     return { entry, replies: root ? children : children.slice(0, 5), more: !root && children.length > 5 };
   }) };
