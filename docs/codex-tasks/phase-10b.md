@@ -32,12 +32,10 @@ nộp bài, mục "Quy trình Client–Server", mục "Giả định", trang lan
    - Header: chip **Mã câu hỏi** (qCode 8 ký tự của user) và chip **Exam Server** (`EXAM_PUBLIC_HOST`), mỗi chip có
      nút **sao chép** (clipboard, có phản hồi "Đã sao chép"). Thêm chip **Cổng** nếu đề có cổng. Mọi đoạn `code`
      (định dạng, ví dụ) cũng có nút sao chép khi rê chuột.
-   - **Nội dung đề**: dùng một bản **đề đọc được** cho mỗi đề, viết lại từ đề gốc (`sources/raw` + `originalStatement`):
-     sửa lỗi tách dấu do trích PDF ("giao th ức" → "giao thức"), giữ **nguyên ý, số liệu, cổng, định dạng, ví dụ** của đề gốc,
-     trình bày a/b/c/d, ví dụ trong khung `code`, model class (package, tên, `serialVersionUID`, thuộc tính) trong khung code.
-     Không chèn IP cụ thể của trường (thay bằng "Exam Server" ở header). Lưu vào metadata trường mới
-     `statementMarkdown` (Markdown đơn giản) cho **tất cả đề published**; loader nạp trường này; web render Markdown an toàn
-     (không cho HTML thô). Nếu đề gốc có chỗ mơ hồ đã được giả định, thêm **một dòng ghi chú nhỏ** cuối đề (không phải mục riêng).
+   - **Nội dung đề**: render trường `statementMarkdown` trong metadata (Markdown đơn giản, an toàn — không cho HTML thô).
+     Trường này do **một agent khác viết song song** (giai đoạn 10c) cho từng đề; KHÔNG tự viết lại nội dung đề và KHÔNG sửa
+     `problems/*/metadata.json`. Loader nạp `statementMarkdown`; nếu đề chưa có thì tạm hiển thị `statement` hiện có.
+     Không hiện IP cụ thể của trường trong nội dung (IP ở chip "Exam Server").
    - **Lịch sử giao tiếp**: danh sách attempt mới nhất trước (verdict badge màu, thời gian tới mili-giây, Input/Expected/Submitted
      font mono, xuống dòng hợp lý), nút làm mới + tự làm mới mỗi 5s khi tab đang mở; trạng thái rỗng thân thiện
      ("Chưa có lần kết nối nào — chạy chương trình của bạn với mã câu hỏi ở trên").
@@ -51,6 +49,6 @@ nộp bài, mục "Quy trình Client–Server", mục "Giả định", trang lan
 ## Kiểm thử
 - `npm --prefix web run typecheck`, `npm --prefix web test` (thêm test: render Markdown không lọt HTML; quyền xem lịch sử;
   loader nạp `statementMarkdown`), `npm --prefix web run build` — chạy thật, phải pass.
-- `node scripts/load-problems.mjs --check` báo mọi đề published đều có `statementMarkdown`.
+- `node scripts/load-problems.mjs --check` báo đề nào đã/chưa có `statementMarkdown` (không bắt buộc đủ ở giai đoạn này).
 
 Cập nhật `docs/UI_DESIGN.md`, `README.md`. Báo cáo theo mẫu trong `AGENTS.md`.
